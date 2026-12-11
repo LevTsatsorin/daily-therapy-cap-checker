@@ -1,7 +1,8 @@
 import type { CapRule } from '../daily-cap'
 
 const dateFormat = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
-const wholeNumber = new Intl.NumberFormat('en-US')
+const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
+const dollarsNoZeroCents = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', trailingZeroDisplay: 'stripIfInteger' })
 const list = new Intl.ListFormat('en', { type: 'conjunction' })
 
 export const formatDuration = (minutes: number): string => {
@@ -11,8 +12,7 @@ export const formatDuration = (minutes: number): string => {
   return min === 0 ? `${hours} h` : `${hours} h ${min} min`
 }
 
-export const formatAmount = (cents: number): string =>
-  `$${wholeNumber.format(Math.floor(cents / 100))}.${String(cents % 100).padStart(2, '0')}`
+export const formatAmount = (cents: number): string => dollars.format(cents / 100)
 
 export const formatDate = (isoDate: string): string => dateFormat.format(new Date(`${isoDate}T00:00:00Z`)).replace(',', '')
 
@@ -43,7 +43,7 @@ export const ruleStatement = (rules: Readonly<Record<string, CapRule>>, rateCent
       `${list.format(uncapped)} ${uncapped.length === 1 ? 'has' : 'have'} no daily cap, so client-days on ${uncapped.length === 1 ? 'it' : 'them'} are never listed, however long.`,
     )
   }
-  const rate = rateCentsPerHour % 100 === 0 ? `$${wholeNumber.format(rateCentsPerHour / 100)}` : formatAmount(rateCentsPerHour)
+  const rate = dollarsNoZeroCents.format(rateCentsPerHour / 100)
   sentences.push(`Time over the cap is valued at the hourly rate, ${rate} an hour.`)
   return sentences
 }
