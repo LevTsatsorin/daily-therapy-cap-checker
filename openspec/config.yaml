@@ -1,0 +1,4 @@
+schema: spec-driven
+context: |
+  Terms: GLOSSARY.md. Workflow: CLAUDE.md.
+  Specs are read by non-engineers: plain words, no library or function names.

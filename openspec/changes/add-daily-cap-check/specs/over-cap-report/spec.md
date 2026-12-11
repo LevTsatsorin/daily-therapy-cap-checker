@@ -1,0 +1,60 @@
+## Purpose
+
+Let a scheduler see, without training, which clients are over their plan's daily cap and by how much, and let a biller read the same list for days already delivered.
+
+## ADDED Requirements
+
+### Requirement: Over-the-cap list
+
+The system SHALL list every client-day over the cap in one table, earliest date first, with date, client, plan, counted time, time over the cap and amount over the cap. Above it, the system SHALL show the number of client-days over the cap, the total time over the cap and the total amount. Durations SHALL be shown as hours and minutes, amounts as dollars and cents. The scheduler SHALL be able to narrow the list to one plan.
+
+#### Scenario: Sample data
+
+- **WHEN** the sample data is shown
+- **THEN** the summary shows the day count, time and amount required by `daily-cap-check` for the provided data
+
+#### Scenario: One plan
+
+- **WHEN** a scheduler narrows to one plan
+- **THEN** the table and the summary cover that plan only
+
+#### Scenario: Nothing over the cap
+
+- **WHEN** sessions were read and no client-day is over the cap
+- **THEN** the page says so in words and states how many client-days on plans with a daily cap were checked
+
+### Requirement: Day detail
+
+For a listed client-day the system SHALL show its sessions in time order with service, provider, start, end, length and status, and SHALL state how much time must come off the sessions that count to bring the client-day to its daily cap. A session that does not count SHALL be marked as not counted, with the reason: cancelled, or service not counted for this plan.
+
+#### Scenario: Supervision on a full day
+
+- **WHEN** a scheduler opens a Bluebonnet Health Plan client-day with Direct therapy 08:00–16:00, Supervision 10:00–11:00 and Group session 16:00–17:00
+- **THEN** the detail says the client-day is 1 h over the cap, marks the Group session as not counted, and says that 1 h must come off Direct therapy or Supervision
+
+### Requirement: The rule is stated on the page
+
+The system SHALL state in plain sentences which plans have a daily cap and what it is, which services count, that a supervisor's time inside a therapist's session counts as well, that cancelled sessions do not count, and the hourly rate used. The statement SHALL be produced from the same cap rules the check uses.
+
+#### Scenario: Reader asks why a day is flagged
+
+- **WHEN** a scheduler reads the rule statement
+- **THEN** they can tell why a client-day with 8 hours of Direct therapy and 1 hour of Supervision is over the cap, and why a 10-hour day under a plan with no daily cap is not listed
+
+### Requirement: Plans that were not checked
+
+The system SHALL name, next to the results, every plan in the schedule export that has no cap rule, and say that its sessions were not checked.
+
+#### Scenario: New plan in an export
+
+- **WHEN** a schedule export contains a plan that has no cap rule
+- **THEN** a notice names the plan and says its sessions were not checked
+
+### Requirement: Usable without help
+
+The page SHALL use native controls with visible labels, SHALL be usable on a 375-pixel-wide screen without horizontal scrolling of the page, and SHALL pass an automated WCAG 2.1 AA scan. Wording SHALL avoid engineering and billing-code terms.
+
+#### Scenario: Automated accessibility check
+
+- **WHEN** the page with sample data is scanned at 375 and 1280 pixels wide
+- **THEN** no WCAG 2.1 AA violations are reported and the page body does not scroll sideways

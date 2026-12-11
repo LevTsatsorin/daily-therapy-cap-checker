@@ -1,0 +1,1502 @@
+session_id,date,client_id,plan,service,provider_id,provider_role,start_time,end_time,status
+S-00001,2026-11-02,C-002,Pecan Valley Care,Direct therapy,T-19,Therapist,08:00,15:30,Completed
+S-00002,2026-11-02,C-016,Texas Standard Medicaid,Direct therapy,T-27,Therapist,08:00,12:30,Completed
+S-00003,2026-11-02,C-030,Prairie Employer Health,Direct therapy,T-35,Therapist,08:00,10:30,Completed
+S-00004,2026-11-02,C-035,Hill Country Commercial,Direct therapy,T-25,Therapist,08:00,11:30,Completed
+S-00005,2026-11-02,C-004,Texas Standard Medicaid,Direct therapy,T-33,Therapist,08:15,16:15,Completed
+S-00006,2026-11-02,C-006,Prairie Employer Health,Direct therapy,T-02,Therapist,08:15,13:45,Completed
+S-00007,2026-11-02,C-025,Bluebonnet Health Plan,Direct therapy,T-45,Therapist,08:15,11:45,Completed
+S-00008,2026-11-02,C-036,Prairie Employer Health,Direct therapy,T-32,Therapist,08:15,16:15,Completed
+S-00009,2026-11-02,C-008,Pecan Valley Care,Direct therapy,T-16,Therapist,08:30,11:15,Completed
+S-00010,2026-11-02,C-009,Gulf Coast Kids Plan,Direct therapy,T-23,Therapist,08:30,12:00,Completed
+S-00011,2026-11-02,C-022,Texas Standard Medicaid,Direct therapy,T-24,Therapist,08:30,15:30,Completed
+S-00012,2026-11-02,C-032,Pecan Valley Care,Direct therapy,T-04,Therapist,08:30,15:00,Completed
+S-00013,2026-11-02,C-013,Bluebonnet Health Plan,Direct therapy,T-06,Therapist,08:45,15:45,Completed
+S-00014,2026-11-02,C-021,Gulf Coast Kids Plan,Direct therapy,T-17,Therapist,08:45,15:15,Completed
+S-00015,2026-11-02,C-026,Pecan Valley Care,Direct therapy,T-07,Therapist,08:45,12:30,Completed
+S-00016,2026-11-02,C-036,Prairie Employer Health,Supervision,B-11,Supervisor,08:45,09:45,Completed
+S-00017,2026-11-02,C-037,Bluebonnet Health Plan,Direct therapy,T-39,Therapist,08:45,12:30,Completed
+S-00018,2026-11-02,C-019,Bluebonnet Health Plan,Direct therapy,T-03,Therapist,09:00,14:30,Completed
+S-00019,2026-11-02,C-026,Pecan Valley Care,Supervision,B-09,Supervisor,09:00,10:00,Completed
+S-00020,2026-11-02,C-031,Bluebonnet Health Plan,Direct therapy,T-42,Therapist,09:00,11:00,Completed
+S-00021,2026-11-02,C-005,Hill Country Commercial,Direct therapy,T-40,Therapist,09:15,15:30,Completed
+S-00022,2026-11-02,C-011,Hill Country Commercial,Direct therapy,T-37,Therapist,09:15,11:45,Completed
+S-00023,2026-11-02,C-014,Pecan Valley Care,Direct therapy,T-13,Therapist,09:15,16:15,Completed
+S-00024,2026-11-02,C-015,Gulf Coast Kids Plan,Supervision,B-02,Supervisor,09:15,11:15,Completed
+S-00025,2026-11-02,C-015,Gulf Coast Kids Plan,Direct therapy,T-20,Therapist,09:15,12:30,Completed
+S-00026,2026-11-02,C-029,Hill Country Commercial,Direct therapy,T-28,Therapist,09:15,12:00,Completed
+S-00027,2026-11-02,C-031,Bluebonnet Health Plan,Supervision,B-10,Supervisor,09:15,10:15,Completed
+S-00028,2026-11-02,C-038,Pecan Valley Care,Direct therapy,T-01,Therapist,09:15,16:15,Completed
+S-00029,2026-11-02,C-007,Bluebonnet Health Plan,Direct therapy,T-09,Therapist,09:30,13:45,Completed
+S-00030,2026-11-02,C-011,Hill Country Commercial,Supervision,B-06,Supervisor,09:30,11:30,Completed
+S-00031,2026-11-02,C-023,Hill Country Commercial,Direct therapy,T-31,Therapist,09:30,15:15,Completed
+S-00032,2026-11-02,C-024,Prairie Employer Health,Direct therapy,T-38,Therapist,09:30,14:00,Completed
+S-00033,2026-11-02,C-039,Gulf Coast Kids Plan,Direct therapy,T-08,Therapist,09:30,12:15,Completed
+S-00034,2026-11-02,C-012,Prairie Employer Health,Direct therapy,T-44,Therapist,09:45,16:00,Completed
+S-00035,2026-11-02,C-017,Hill Country Commercial,Supervision,B-12,Supervisor,09:45,10:45,Completed
+S-00036,2026-11-02,C-017,Hill Country Commercial,Direct therapy,T-34,Therapist,09:45,17:15,Completed
+S-00037,2026-11-02,C-027,Gulf Coast Kids Plan,Direct therapy,T-14,Therapist,09:45,12:00,Completed
+S-00038,2026-11-02,C-001,Bluebonnet Health Plan,Direct therapy,T-12,Therapist,10:00,15:00,Completed
+S-00039,2026-11-02,C-024,Prairie Employer Health,Supervision,B-11,Supervisor,10:00,11:00,Completed
+S-00040,2026-11-02,C-025,Bluebonnet Health Plan,Supervision,B-04,Supervisor,10:00,11:00,Completed
+S-00041,2026-11-02,C-028,Texas Standard Medicaid,Direct therapy,T-21,Therapist,10:00,15:15,Completed
+S-00042,2026-11-02,C-033,Gulf Coast Kids Plan,Direct therapy,T-11,Therapist,10:00,13:30,Completed
+S-00043,2026-11-02,C-034,Texas Standard Medicaid,Direct therapy,T-18,Therapist,10:00,15:00,Completed
+S-00044,2026-11-02,C-006,Prairie Employer Health,Supervision,B-05,Supervisor,10:15,11:15,Completed
+S-00045,2026-11-02,C-029,Hill Country Commercial,Supervision,B-01,Supervisor,10:15,11:15,Completed
+S-00046,2026-11-02,C-027,Gulf Coast Kids Plan,Supervision,B-03,Supervisor,10:30,11:30,Completed
+S-00047,2026-11-02,C-028,Texas Standard Medicaid,Supervision,B-07,Supervisor,11:15,12:45,Completed
+S-00048,2026-11-02,C-030,Prairie Employer Health,Direct therapy,T-35,Therapist,11:15,16:15,Completed
+S-00049,2026-11-02,C-019,Bluebonnet Health Plan,Supervision,B-10,Supervisor,11:30,12:30,Completed
+S-00050,2026-11-02,C-022,Texas Standard Medicaid,Supervision,B-01,Supervisor,11:30,12:30,Completed
+S-00051,2026-11-02,C-031,Bluebonnet Health Plan,Parent training,B-08,Supervisor,11:30,12:30,Completed
+S-00052,2026-11-02,C-035,Hill Country Commercial,Parent training,B-12,Supervisor,12:00,13:00,Completed
+S-00053,2026-11-02,C-025,Bluebonnet Health Plan,Parent training,B-02,Supervisor,12:30,13:30,Completed
+S-00054,2026-11-02,C-026,Pecan Valley Care,Direct therapy,T-07,Therapist,12:30,14:45,Completed
+S-00055,2026-11-02,C-029,Hill Country Commercial,Direct therapy,T-28,Therapist,12:30,16:45,Completed
+S-00056,2026-11-02,C-009,Gulf Coast Kids Plan,Direct therapy,T-25,Therapist,12:45,16:45,Completed
+S-00057,2026-11-02,C-027,Gulf Coast Kids Plan,Direct therapy,T-14,Therapist,12:45,16:15,Completed
+S-00058,2026-11-02,C-013,Bluebonnet Health Plan,Supervision,B-04,Supervisor,13:00,14:00,Completed
+S-00059,2026-11-02,C-015,Gulf Coast Kids Plan,Group session,T-43,Therapist,13:00,14:00,Completed
+S-00060,2026-11-02,C-034,Texas Standard Medicaid,Supervision,B-03,Supervisor,13:00,15:00,Completed
+S-00061,2026-11-02,C-014,Pecan Valley Care,Supervision,B-09,Supervisor,13:30,15:00,Completed
+S-00062,2026-11-02,C-023,Hill Country Commercial,Supervision,B-06,Supervisor,13:30,14:30,Completed
+S-00063,2026-11-02,C-007,Bluebonnet Health Plan,Direct therapy,T-09,Therapist,14:00,16:30,Completed
+S-00064,2026-11-02,C-006,Prairie Employer Health,Parent training,B-01,Supervisor,14:15,15:15,Completed
+S-00065,2026-11-02,C-024,Prairie Employer Health,Parent training,B-07,Supervisor,14:15,15:15,Completed
+S-00066,2026-11-02,C-015,Gulf Coast Kids Plan,Supervision,B-02,Supervisor,14:30,15:30,Cancelled
+S-00067,2026-11-02,C-032,Pecan Valley Care,Supervision,B-03,Supervisor,15:00,16:30,Cancelled
+S-00068,2026-11-02,C-021,Gulf Coast Kids Plan,Parent training,B-10,Supervisor,15:30,16:30,Completed
+S-00069,2026-11-02,C-026,Pecan Valley Care,Parent training,B-09,Supervisor,15:30,16:30,Cancelled
+S-00070,2026-11-02,C-001,Bluebonnet Health Plan,Group session,T-24,Therapist,15:45,16:45,Completed
+S-00071,2026-11-02,C-022,Texas Standard Medicaid,Group session,T-30,Therapist,15:45,17:15,Completed
+S-00072,2026-11-02,C-005,Hill Country Commercial,Group session,T-23,Therapist,16:00,17:30,Completed
+S-00073,2026-11-02,C-036,Prairie Employer Health,Group session,T-04,Therapist,16:45,18:00,Completed
+S-00074,2026-11-02,C-007,Bluebonnet Health Plan,Group session,T-45,Therapist,17:15,18:30,Completed
+S-00075,2026-11-02,C-009,Gulf Coast Kids Plan,Parent training,B-10,Supervisor,17:15,18:15,Completed
+S-00076,2026-11-02,C-026,Pecan Valley Care,Group session,T-29,Therapist,17:15,18:30,Completed
+S-00077,2026-11-02,C-017,Hill Country Commercial,Parent training,B-06,Supervisor,17:30,18:30,Completed
+S-00078,2026-11-02,C-029,Hill Country Commercial,Group session,T-17,Therapist,17:30,18:30,Completed
+S-00079,2026-11-03,C-002,Pecan Valley Care,Direct therapy,T-19,Therapist,08:00,13:30,Completed
+S-00080,2026-11-03,C-021,Gulf Coast Kids Plan,Direct therapy,T-17,Therapist,08:00,11:00,Completed
+S-00081,2026-11-03,C-023,Hill Country Commercial,Direct therapy,T-31,Therapist,08:00,13:15,Completed
+S-00082,2026-11-03,C-030,Prairie Employer Health,Direct therapy,T-35,Therapist,08:00,10:15,Completed
+S-00083,2026-11-03,C-033,Gulf Coast Kids Plan,Direct therapy,T-11,Therapist,08:00,13:15,Completed
+S-00084,2026-11-03,C-015,Gulf Coast Kids Plan,Direct therapy,T-20,Therapist,08:15,11:30,Completed
+S-00085,2026-11-03,C-007,Bluebonnet Health Plan,Direct therapy,T-09,Therapist,08:30,16:30,Completed
+S-00086,2026-11-03,C-012,Prairie Employer Health,Direct therapy,T-44,Therapist,08:30,13:15,Completed
+S-00087,2026-11-03,C-013,Bluebonnet Health Plan,Direct therapy,T-06,Therapist,08:30,10:30,Completed
+S-00088,2026-11-03,C-014,Pecan Valley Care,Direct therapy,T-13,Therapist,08:30,11:00,Completed
+S-00089,2026-11-03,C-026,Pecan Valley Care,Direct therapy,T-07,Therapist,08:30,11:30,Completed
+S-00090,2026-11-03,C-038,Pecan Valley Care,Direct therapy,T-01,Therapist,08:30,15:30,Completed
+S-00091,2026-11-03,C-006,Prairie Employer Health,Direct therapy,T-02,Therapist,08:45,11:15,Cancelled
+S-00092,2026-11-03,C-022,Texas Standard Medicaid,Direct therapy,T-24,Therapist,08:45,15:30,Completed
+S-00093,2026-11-03,C-025,Bluebonnet Health Plan,Direct therapy,T-45,Therapist,08:45,11:00,Completed
+S-00094,2026-11-03,C-027,Gulf Coast Kids Plan,Direct therapy,T-14,Therapist,08:45,15:00,Completed
+S-00095,2026-11-03,C-011,Hill Country Commercial,Direct therapy,T-37,Therapist,09:00,14:15,Completed
+S-00096,2026-11-03,C-014,Pecan Valley Care,Supervision,B-09,Supervisor,09:00,11:00,Completed
+S-00097,2026-11-03,C-018,Prairie Employer Health,Direct therapy,T-41,Therapist,09:00,16:00,Completed
+S-00098,2026-11-03,C-025,Bluebonnet Health Plan,Supervision,B-04,Supervisor,09:00,10:00,Completed
+S-00099,2026-11-03,C-029,Hill Country Commercial,Direct therapy,T-28,Therapist,09:00,17:00,Completed
+S-00100,2026-11-03,C-032,Pecan Valley Care,Direct therapy,T-04,Therapist,09:00,12:30,Cancelled
+S-00101,2026-11-03,C-035,Hill Country Commercial,Direct therapy,T-25,Therapist,09:00,11:45,Completed
+S-00102,2026-11-03,C-011,Hill Country Commercial,Supervision,B-06,Supervisor,09:15,10:15,Completed
+S-00103,2026-11-03,C-036,Prairie Employer Health,Direct therapy,T-36,Therapist,09:15,11:45,Completed
+S-00104,2026-11-03,C-008,Pecan Valley Care,Direct therapy,T-16,Therapist,09:30,11:30,Completed
+S-00105,2026-11-03,C-009,Gulf Coast Kids Plan,Direct therapy,T-23,Therapist,09:30,16:30,Completed
+S-00106,2026-11-03,C-020,Pecan Valley Care,Direct therapy,T-10,Therapist,09:30,16:30,Completed
+S-00107,2026-11-03,C-029,Hill Country Commercial,Supervision,B-01,Supervisor,09:30,10:30,Cancelled
+S-00108,2026-11-03,C-037,Bluebonnet Health Plan,Direct therapy,T-39,Therapist,09:30,14:30,Completed
+S-00109,2026-11-03,C-001,Bluebonnet Health Plan,Direct therapy,T-12,Therapist,09:45,13:15,Completed
+S-00110,2026-11-03,C-004,Texas Standard Medicaid,Direct therapy,T-33,Therapist,09:45,12:15,Completed
+S-00111,2026-11-03,C-010,Texas Standard Medicaid,Direct therapy,T-30,Therapist,09:45,14:45,Completed
+S-00112,2026-11-03,C-016,Texas Standard Medicaid,Direct therapy,T-27,Therapist,09:45,15:00,Completed
+S-00113,2026-11-03,C-019,Bluebonnet Health Plan,Direct therapy,T-03,Therapist,09:45,16:45,Completed
+S-00114,2026-11-03,C-026,Pecan Valley Care,Supervision,B-11,Supervisor,09:45,11:15,Completed
+S-00115,2026-11-03,C-005,Hill Country Commercial,Supervision,B-12,Supervisor,10:00,11:30,Completed
+S-00116,2026-11-03,C-005,Hill Country Commercial,Direct therapy,T-40,Therapist,10:00,12:45,Completed
+S-00117,2026-11-03,C-017,Hill Country Commercial,Direct therapy,T-34,Therapist,10:00,18:00,Completed
+S-00118,2026-11-03,C-018,Prairie Employer Health,Supervision,B-05,Supervisor,10:00,11:00,Completed
+S-00119,2026-11-03,C-040,Texas Standard Medicaid,Direct therapy,T-15,Therapist,10:00,16:00,Completed
+S-00120,2026-11-03,C-033,Gulf Coast Kids Plan,Supervision,B-08,Supervisor,10:15,11:15,Completed
+S-00121,2026-11-03,C-013,Bluebonnet Health Plan,Supervision,B-04,Supervisor,10:30,11:30,Completed
+S-00122,2026-11-03,C-013,Bluebonnet Health Plan,Direct therapy,T-06,Therapist,10:30,15:30,Completed
+S-00123,2026-11-03,C-017,Hill Country Commercial,Supervision,B-01,Supervisor,10:45,11:45,Completed
+S-00124,2026-11-03,C-032,Pecan Valley Care,Supervision,B-03,Supervisor,10:45,12:15,Cancelled
+S-00125,2026-11-03,C-007,Bluebonnet Health Plan,Supervision,B-10,Supervisor,11:00,13:00,Completed
+S-00126,2026-11-03,C-021,Gulf Coast Kids Plan,Group session,T-21,Therapist,11:00,12:15,Completed
+S-00127,2026-11-03,C-014,Pecan Valley Care,Group session,T-32,Therapist,11:15,12:45,Completed
+S-00128,2026-11-03,C-008,Pecan Valley Care,Direct therapy,T-16,Therapist,11:45,14:30,Completed
+S-00129,2026-11-03,C-025,Bluebonnet Health Plan,Group session,T-18,Therapist,11:45,13:00,Completed
+S-00130,2026-11-03,C-035,Hill Country Commercial,Group session,T-38,Therapist,12:00,13:15,Completed
+S-00131,2026-11-03,C-021,Gulf Coast Kids Plan,Parent training,B-11,Supervisor,12:15,13:15,Completed
+S-00132,2026-11-03,C-004,Texas Standard Medicaid,Direct therapy,T-33,Therapist,12:30,17:00,Completed
+S-00133,2026-11-03,C-009,Gulf Coast Kids Plan,Supervision,B-08,Supervisor,12:30,14:00,Completed
+S-00134,2026-11-03,C-016,Texas Standard Medicaid,Supervision,B-07,Supervisor,13:00,15:00,Completed
+S-00135,2026-11-03,C-032,Pecan Valley Care,Parent training,B-04,Supervisor,13:00,14:00,Completed
+S-00136,2026-11-03,C-040,Texas Standard Medicaid,Supervision,B-09,Supervisor,13:00,14:00,Completed
+S-00137,2026-11-03,C-001,Bluebonnet Health Plan,Parent training,B-02,Supervisor,13:15,14:15,Completed
+S-00138,2026-11-03,C-005,Hill Country Commercial,Direct therapy,T-40,Therapist,13:15,18:00,Completed
+S-00139,2026-11-03,C-012,Prairie Employer Health,Direct therapy,T-44,Therapist,13:30,17:00,Completed
+S-00140,2026-11-03,C-025,Bluebonnet Health Plan,Parent training,B-03,Supervisor,13:30,14:30,Completed
+S-00141,2026-11-03,C-033,Gulf Coast Kids Plan,Parent training,B-10,Supervisor,13:45,14:45,Completed
+S-00142,2026-11-03,C-023,Hill Country Commercial,Group session,T-42,Therapist,14:00,15:15,Completed
+S-00143,2026-11-03,C-002,Pecan Valley Care,Parent training,B-09,Supervisor,14:15,15:15,Completed
+S-00144,2026-11-03,C-037,Bluebonnet Health Plan,Direct therapy,T-39,Therapist,14:45,17:15,Completed
+S-00145,2026-11-03,C-027,Gulf Coast Kids Plan,Parent training,B-04,Supervisor,15:30,16:30,Completed
+S-00146,2026-11-03,C-013,Bluebonnet Health Plan,Group session,T-21,Therapist,15:45,17:00,Completed
+S-00147,2026-11-03,C-038,Pecan Valley Care,Parent training,B-09,Supervisor,16:15,17:15,Completed
+S-00148,2026-11-03,C-018,Prairie Employer Health,Group session,T-31,Therapist,16:30,17:30,Completed
+S-00149,2026-11-03,C-019,Bluebonnet Health Plan,Parent training,B-08,Supervisor,16:45,17:45,Completed
+S-00150,2026-11-03,C-020,Pecan Valley Care,Group session,T-08,Therapist,16:45,18:00,Completed
+S-00151,2026-11-03,C-012,Prairie Employer Health,Group session,T-10,Therapist,17:00,18:15,Completed
+S-00152,2026-11-03,C-027,Gulf Coast Kids Plan,Group session,T-41,Therapist,17:15,18:30,Completed
+S-00153,2026-11-03,C-029,Hill Country Commercial,Parent training,B-06,Supervisor,17:15,18:15,Completed
+S-00154,2026-11-03,C-037,Bluebonnet Health Plan,Group session,T-15,Therapist,17:45,19:00,Completed
+S-00155,2026-11-04,C-006,Prairie Employer Health,Direct therapy,T-02,Therapist,08:00,11:30,Completed
+S-00156,2026-11-04,C-019,Bluebonnet Health Plan,Direct therapy,T-03,Therapist,08:00,11:00,Completed
+S-00157,2026-11-04,C-025,Bluebonnet Health Plan,Direct therapy,T-45,Therapist,08:00,14:45,Completed
+S-00158,2026-11-04,C-028,Texas Standard Medicaid,Direct therapy,T-21,Therapist,08:00,16:00,Completed
+S-00159,2026-11-04,C-036,Prairie Employer Health,Direct therapy,T-34,Therapist,08:00,11:00,Completed
+S-00160,2026-11-04,C-012,Prairie Employer Health,Direct therapy,T-44,Therapist,08:15,11:15,Completed
+S-00161,2026-11-04,C-029,Hill Country Commercial,Direct therapy,T-28,Therapist,08:15,15:15,Completed
+S-00162,2026-11-04,C-039,Gulf Coast Kids Plan,Direct therapy,T-08,Therapist,08:15,12:30,Completed
+S-00163,2026-11-04,C-004,Texas Standard Medicaid,Direct therapy,T-33,Therapist,08:30,16:00,Completed
+S-00164,2026-11-04,C-009,Gulf Coast Kids Plan,Direct therapy,T-23,Therapist,08:30,11:15,Completed
+S-00165,2026-11-04,C-023,Hill Country Commercial,Direct therapy,T-32,Therapist,08:30,16:30,Completed
+S-00166,2026-11-04,C-032,Pecan Valley Care,Direct therapy,T-04,Therapist,08:30,16:30,Completed
+S-00167,2026-11-04,C-001,Bluebonnet Health Plan,Direct therapy,T-12,Therapist,08:45,10:45,Completed
+S-00168,2026-11-04,C-018,Prairie Employer Health,Supervision,B-05,Supervisor,08:45,10:45,Completed
+S-00169,2026-11-04,C-018,Prairie Employer Health,Direct therapy,T-41,Therapist,08:45,11:00,Completed
+S-00170,2026-11-04,C-020,Pecan Valley Care,Direct therapy,T-11,Therapist,08:45,16:45,Completed
+S-00171,2026-11-04,C-040,Texas Standard Medicaid,Direct therapy,T-15,Therapist,08:45,12:15,Completed
+S-00172,2026-11-04,C-021,Gulf Coast Kids Plan,Direct therapy,T-17,Therapist,09:00,14:00,Completed
+S-00173,2026-11-04,C-022,Texas Standard Medicaid,Direct therapy,T-24,Therapist,09:00,11:15,Completed
+S-00174,2026-11-04,C-026,Pecan Valley Care,Direct therapy,T-07,Therapist,09:00,13:45,Completed
+S-00175,2026-11-04,C-030,Prairie Employer Health,Direct therapy,T-35,Therapist,09:00,16:00,Completed
+S-00176,2026-11-04,C-035,Hill Country Commercial,Direct therapy,T-25,Therapist,09:00,16:45,Completed
+S-00177,2026-11-04,C-040,Texas Standard Medicaid,Supervision,B-08,Supervisor,09:00,11:00,Completed
+S-00178,2026-11-04,C-003,Gulf Coast Kids Plan,Supervision,B-02,Supervisor,09:15,10:15,Completed
+S-00179,2026-11-04,C-003,Gulf Coast Kids Plan,Direct therapy,T-26,Therapist,09:15,11:30,Completed
+S-00180,2026-11-04,C-010,Texas Standard Medicaid,Direct therapy,T-30,Therapist,09:15,13:00,Completed
+S-00181,2026-11-04,C-014,Pecan Valley Care,Direct therapy,T-13,Therapist,09:15,16:00,Completed
+S-00182,2026-11-04,C-027,Gulf Coast Kids Plan,Direct therapy,T-14,Therapist,09:15,15:30,Completed
+S-00183,2026-11-04,C-005,Hill Country Commercial,Direct therapy,T-40,Therapist,09:30,16:30,Completed
+S-00184,2026-11-04,C-011,Hill Country Commercial,Direct therapy,T-37,Therapist,09:30,17:15,Completed
+S-00185,2026-11-04,C-013,Bluebonnet Health Plan,Direct therapy,T-06,Therapist,09:30,15:15,Completed
+S-00186,2026-11-04,C-008,Pecan Valley Care,Direct therapy,T-16,Therapist,09:45,16:00,Cancelled
+S-00187,2026-11-04,C-015,Gulf Coast Kids Plan,Direct therapy,T-20,Therapist,09:45,16:45,Completed
+S-00188,2026-11-04,C-024,Prairie Employer Health,Direct therapy,T-38,Therapist,09:45,16:45,Completed
+S-00189,2026-11-04,C-038,Pecan Valley Care,Direct therapy,T-05,Therapist,09:45,16:45,Completed
+S-00190,2026-11-04,C-013,Bluebonnet Health Plan,Supervision,B-04,Supervisor,10:00,11:00,Completed
+S-00191,2026-11-04,C-016,Texas Standard Medicaid,Direct therapy,T-27,Therapist,10:00,17:00,Completed
+S-00192,2026-11-04,C-031,Bluebonnet Health Plan,Direct therapy,T-42,Therapist,10:00,12:45,Completed
+S-00193,2026-11-04,C-016,Texas Standard Medicaid,Supervision,B-07,Supervisor,10:45,12:45,Completed
+S-00194,2026-11-04,C-036,Prairie Employer Health,Direct therapy,T-34,Therapist,11:00,13:45,Completed
+S-00195,2026-11-04,C-012,Prairie Employer Health,Direct therapy,T-44,Therapist,11:15,13:45,Completed
+S-00196,2026-11-04,C-003,Gulf Coast Kids Plan,Group session,T-01,Therapist,11:30,13:00,Completed
+S-00197,2026-11-04,C-018,Prairie Employer Health,Parent training,B-02,Supervisor,11:30,12:30,Completed
+S-00198,2026-11-04,C-008,Pecan Valley Care,Supervision,B-03,Supervisor,11:45,13:15,Cancelled
+S-00199,2026-11-04,C-009,Gulf Coast Kids Plan,Direct therapy,T-23,Therapist,11:45,14:45,Completed
+S-00200,2026-11-04,C-010,Texas Standard Medicaid,Supervision,B-01,Supervisor,11:45,12:45,Completed
+S-00201,2026-11-04,C-022,Texas Standard Medicaid,Group session,T-31,Therapist,11:45,13:00,Completed
+S-00202,2026-11-04,C-031,Bluebonnet Health Plan,Supervision,B-10,Supervisor,11:45,12:45,Completed
+S-00203,2026-11-04,C-040,Texas Standard Medicaid,Parent training,B-11,Supervisor,12:15,13:15,Completed
+S-00204,2026-11-04,C-027,Gulf Coast Kids Plan,Supervision,B-04,Supervisor,13:00,14:30,Completed
+S-00205,2026-11-04,C-039,Gulf Coast Kids Plan,Direct therapy,T-08,Therapist,13:00,15:15,Completed
+S-00206,2026-11-04,C-031,Bluebonnet Health Plan,Parent training,B-08,Supervisor,13:15,14:15,Completed
+S-00207,2026-11-04,C-015,Gulf Coast Kids Plan,Supervision,B-02,Supervisor,13:45,15:15,Completed
+S-00208,2026-11-04,C-012,Prairie Employer Health,Group session,T-10,Therapist,14:30,15:45,Completed
+S-00209,2026-11-04,C-026,Pecan Valley Care,Direct therapy,T-07,Therapist,14:30,17:30,Completed
+S-00210,2026-11-04,C-038,Pecan Valley Care,Supervision,B-09,Supervisor,14:30,15:30,Completed
+S-00211,2026-11-04,C-004,Texas Standard Medicaid,Supervision,B-07,Supervisor,14:45,15:45,Completed
+S-00212,2026-11-04,C-009,Gulf Coast Kids Plan,Group session,T-22,Therapist,14:45,15:45,Completed
+S-00213,2026-11-04,C-021,Gulf Coast Kids Plan,Parent training,B-10,Supervisor,14:45,15:45,Completed
+S-00214,2026-11-04,C-031,Bluebonnet Health Plan,Group session,T-39,Therapist,14:45,16:15,Completed
+S-00215,2026-11-04,C-023,Hill Country Commercial,Supervision,B-06,Supervisor,15:15,16:15,Completed
+S-00216,2026-11-04,C-025,Bluebonnet Health Plan,Parent training,B-03,Supervisor,15:15,16:15,Completed
+S-00217,2026-11-04,C-013,Bluebonnet Health Plan,Parent training,B-02,Supervisor,15:45,16:45,Completed
+S-00218,2026-11-04,C-014,Pecan Valley Care,Parent training,B-09,Supervisor,16:00,17:00,Completed
+S-00219,2026-11-04,C-029,Hill Country Commercial,Group session,T-17,Therapist,16:00,17:30,Completed
+S-00220,2026-11-04,C-030,Prairie Employer Health,Parent training,B-01,Supervisor,16:15,17:15,Completed
+S-00221,2026-11-04,C-023,Hill Country Commercial,Parent training,B-12,Supervisor,16:30,17:30,Completed
+S-00222,2026-11-04,C-028,Texas Standard Medicaid,Parent training,B-11,Supervisor,16:30,17:30,Completed
+S-00223,2026-11-04,C-008,Pecan Valley Care,Group session,T-11,Therapist,16:45,17:45,Completed
+S-00224,2026-11-04,C-024,Prairie Employer Health,Parent training,B-07,Supervisor,16:45,17:45,Completed
+S-00225,2026-11-04,C-035,Hill Country Commercial,Parent training,B-02,Supervisor,16:45,17:45,Completed
+S-00226,2026-11-04,C-005,Hill Country Commercial,Parent training,B-06,Supervisor,17:00,18:00,Completed
+S-00227,2026-11-04,C-013,Bluebonnet Health Plan,Supervision,B-04,Supervisor,17:00,18:30,Cancelled
+S-00228,2026-11-04,C-011,Hill Country Commercial,Group session,T-44,Therapist,17:45,18:45,Completed
+S-00229,2026-11-04,C-016,Texas Standard Medicaid,Parent training,B-11,Supervisor,17:45,18:45,Completed
+S-00230,2026-11-04,C-008,Pecan Valley Care,Parent training,B-03,Supervisor,18:00,19:00,Completed
+S-00231,2026-11-04,C-029,Hill Country Commercial,Parent training,B-06,Supervisor,18:00,19:00,Completed
+S-00232,2026-11-05,C-014,Pecan Valley Care,Direct therapy,T-13,Therapist,08:00,16:00,Completed
+S-00233,2026-11-05,C-021,Gulf Coast Kids Plan,Direct therapy,T-17,Therapist,08:00,15:30,Completed
+S-00234,2026-11-05,C-024,Prairie Employer Health,Direct therapy,T-38,Therapist,08:00,16:00,Completed
+S-00235,2026-11-05,C-027,Gulf Coast Kids Plan,Direct therapy,T-14,Therapist,08:00,11:15,Completed
+S-00236,2026-11-05,C-040,Texas Standard Medicaid,Direct therapy,T-15,Therapist,08:00,16:00,Completed
+S-00237,2026-11-05,C-005,Hill Country Commercial,Direct therapy,T-40,Therapist,08:15,16:00,Completed
+S-00238,2026-11-05,C-013,Bluebonnet Health Plan,Direct therapy,T-06,Therapist,08:15,15:30,Completed
+S-00239,2026-11-05,C-015,Gulf Coast Kids Plan,Direct therapy,T-20,Therapist,08:15,11:15,Completed
+S-00240,2026-11-05,C-001,Bluebonnet Health Plan,Direct therapy,T-12,Therapist,08:30,16:30,Completed
+S-00241,2026-11-05,C-003,Gulf Coast Kids Plan,Direct therapy,T-26,Therapist,08:30,12:00,Completed
+S-00242,2026-11-05,C-007,Bluebonnet Health Plan,Direct therapy,T-09,Therapist,08:30,16:30,Completed
+S-00243,2026-11-05,C-009,Gulf Coast Kids Plan,Direct therapy,T-23,Therapist,08:30,14:15,Completed
+S-00244,2026-11-05,C-011,Hill Country Commercial,Direct therapy,T-37,Therapist,08:30,13:15,Completed
+S-00245,2026-11-05,C-016,Texas Standard Medicaid,Direct therapy,T-27,Therapist,08:30,12:45,Completed
+S-00246,2026-11-05,C-010,Texas Standard Medicaid,Direct therapy,T-30,Therapist,08:45,10:45,Completed
+S-00247,2026-11-05,C-011,Hill Country Commercial,Supervision,B-06,Supervisor,08:45,10:45,Completed
+S-00248,2026-11-05,C-016,Texas Standard Medicaid,Supervision,B-08,Supervisor,08:45,10:45,Completed
+S-00249,2026-11-05,C-023,Hill Country Commercial,Direct therapy,T-31,Therapist,08:45,16:15,Completed
+S-00250,2026-11-05,C-026,Pecan Valley Care,Direct therapy,T-07,Therapist,08:45,15:45,Completed
+S-00251,2026-11-05,C-006,Prairie Employer Health,Direct therapy,T-02,Therapist,09:00,13:30,Completed
+S-00252,2026-11-05,C-008,Pecan Valley Care,Direct therapy,T-16,Therapist,09:00,13:15,Completed
+S-00253,2026-11-05,C-018,Prairie Employer Health,Direct therapy,T-41,Therapist,09:00,15:45,Completed
+S-00254,2026-11-05,C-033,Gulf Coast Kids Plan,Direct therapy,T-11,Therapist,09:00,16:00,Completed
+S-00255,2026-11-05,C-034,Texas Standard Medicaid,Direct therapy,T-18,Therapist,09:00,12:00,Completed
+S-00256,2026-11-05,C-012,Prairie Employer Health,Direct therapy,T-44,Therapist,09:15,12:00,Completed
+S-00257,2026-11-05,C-019,Bluebonnet Health Plan,Direct therapy,T-03,Therapist,09:15,11:45,Completed
+S-00258,2026-11-05,C-031,Bluebonnet Health Plan,Direct therapy,T-42,Therapist,09:15,11:45,Completed
+S-00259,2026-11-05,C-030,Prairie Employer Health,Direct therapy,T-35,Therapist,09:30,15:45,Completed
+S-00260,2026-11-05,C-038,Pecan Valley Care,Direct therapy,T-05,Therapist,09:30,16:30,Completed
+S-00261,2026-11-05,C-004,Texas Standard Medicaid,Supervision,B-07,Supervisor,09:45,11:15,Completed
+S-00262,2026-11-05,C-004,Texas Standard Medicaid,Direct therapy,T-33,Therapist,09:45,11:45,Completed
+S-00263,2026-11-05,C-025,Bluebonnet Health Plan,Supervision,B-04,Supervisor,09:45,10:45,Completed
+S-00264,2026-11-05,C-025,Bluebonnet Health Plan,Direct therapy,T-45,Therapist,09:45,11:45,Completed
+S-00265,2026-11-05,C-029,Hill Country Commercial,Direct therapy,T-28,Therapist,09:45,16:00,Cancelled
+S-00266,2026-11-05,C-035,Hill Country Commercial,Direct therapy,T-25,Therapist,09:45,15:00,Completed
+S-00267,2026-11-05,C-026,Pecan Valley Care,Supervision,B-10,Supervisor,10:00,11:00,Completed
+S-00268,2026-11-05,C-032,Pecan Valley Care,Direct therapy,T-04,Therapist,10:00,13:30,Completed
+S-00269,2026-11-05,C-012,Prairie Employer Health,Supervision,B-11,Supervisor,10:15,11:15,Cancelled
+S-00270,2026-11-05,C-023,Hill Country Commercial,Supervision,B-09,Supervisor,10:15,11:15,Completed
+S-00271,2026-11-05,C-019,Bluebonnet Health Plan,Supervision,B-12,Supervisor,10:30,11:30,Completed
+S-00272,2026-11-05,C-007,Bluebonnet Health Plan,Supervision,B-10,Supervisor,11:00,13:00,Completed
+S-00273,2026-11-05,C-009,Gulf Coast Kids Plan,Supervision,B-08,Supervisor,11:15,12:15,Completed
+S-00274,2026-11-05,C-010,Texas Standard Medicaid,Direct therapy,T-30,Therapist,11:15,14:00,Completed
+S-00275,2026-11-05,C-015,Gulf Coast Kids Plan,Direct therapy,T-20,Therapist,11:15,14:00,Completed
+S-00276,2026-11-05,C-032,Pecan Valley Care,Supervision,B-03,Supervisor,11:15,13:15,Completed
+S-00277,2026-11-05,C-025,Bluebonnet Health Plan,Parent training,B-02,Supervisor,11:45,12:45,Completed
+S-00278,2026-11-05,C-003,Gulf Coast Kids Plan,Group session,T-01,Therapist,12:00,13:15,Completed
+S-00279,2026-11-05,C-004,Texas Standard Medicaid,Parent training,B-11,Supervisor,12:00,13:00,Completed
+S-00280,2026-11-05,C-010,Texas Standard Medicaid,Supervision,B-01,Supervisor,12:00,13:00,Completed
+S-00281,2026-11-05,C-027,Gulf Coast Kids Plan,Direct therapy,T-14,Therapist,12:00,16:15,Completed
+S-00282,2026-11-05,C-031,Bluebonnet Health Plan,Direct therapy,T-42,Therapist,12:00,16:30,Completed
+S-00283,2026-11-05,C-012,Prairie Employer Health,Parent training,B-07,Supervisor,12:15,13:15,Completed
+S-00284,2026-11-05,C-001,Bluebonnet Health Plan,Supervision,B-04,Supervisor,13:15,14:15,Completed
+S-00285,2026-11-05,C-006,Prairie Employer Health,Parent training,B-01,Supervisor,13:30,14:30,Completed
+S-00286,2026-11-05,C-008,Pecan Valley Care,Direct therapy,T-16,Therapist,13:30,16:30,Completed
+S-00287,2026-11-05,C-012,Prairie Employer Health,Group session,T-10,Therapist,14:00,15:15,Completed
+S-00288,2026-11-05,C-015,Gulf Coast Kids Plan,Parent training,B-05,Supervisor,14:00,15:00,Completed
+S-00289,2026-11-05,C-009,Gulf Coast Kids Plan,Supervision,B-08,Supervisor,14:45,16:45,Cancelled
+S-00290,2026-11-05,C-035,Hill Country Commercial,Group session,T-39,Therapist,15:45,17:15,Completed
+S-00291,2026-11-05,C-040,Texas Standard Medicaid,Parent training,B-11,Supervisor,16:00,17:00,Completed
+S-00292,2026-11-05,C-021,Gulf Coast Kids Plan,Group session,T-19,Therapist,16:15,17:15,Completed
+S-00293,2026-11-05,C-029,Hill Country Commercial,Group session,T-17,Therapist,16:15,17:45,Completed
+S-00294,2026-11-05,C-030,Prairie Employer Health,Parent training,B-01,Supervisor,16:15,17:15,Completed
+S-00295,2026-11-05,C-014,Pecan Valley Care,Parent training,B-09,Supervisor,16:30,17:30,Completed
+S-00296,2026-11-05,C-024,Prairie Employer Health,Parent training,B-07,Supervisor,16:45,17:45,Completed
+S-00297,2026-11-05,C-031,Bluebonnet Health Plan,Group session,T-39,Therapist,17:15,18:30,Completed
+S-00298,2026-11-05,C-021,Gulf Coast Kids Plan,Parent training,B-10,Supervisor,18:00,19:00,Completed
+S-00299,2026-11-06,C-003,Gulf Coast Kids Plan,Direct therapy,T-26,Therapist,08:00,12:15,Completed
+S-00300,2026-11-06,C-005,Hill Country Commercial,Direct therapy,T-40,Therapist,08:00,16:00,Completed
+S-00301,2026-11-06,C-025,Bluebonnet Health Plan,Direct therapy,T-45,Therapist,08:00,11:30,Completed
+S-00302,2026-11-06,C-028,Texas Standard Medicaid,Direct therapy,T-21,Therapist,08:00,11:00,Completed
+S-00303,2026-11-06,C-029,Hill Country Commercial,Direct therapy,T-28,Therapist,08:00,10:15,Completed
+S-00304,2026-11-06,C-004,Texas Standard Medicaid,Direct therapy,T-33,Therapist,08:15,11:15,Completed
+S-00305,2026-11-06,C-008,Pecan Valley Care,Direct therapy,T-16,Therapist,08:15,12:00,Completed
+S-00306,2026-11-06,C-034,Texas Standard Medicaid,Direct therapy,T-22,Therapist,08:15,13:30,Completed
+S-00307,2026-11-06,C-008,Pecan Valley Care,Supervision,B-03,Supervisor,08:30,10:30,Completed
+S-00308,2026-11-06,C-009,Gulf Coast Kids Plan,Direct therapy,T-23,Therapist,08:30,15:00,Completed
+S-00309,2026-11-06,C-011,Hill Country Commercial,Direct therapy,T-37,Therapist,08:30,15:30,Completed
+S-00310,2026-11-06,C-024,Prairie Employer Health,Direct therapy,T-38,Therapist,08:30,15:30,Completed
+S-00311,2026-11-06,C-030,Prairie Employer Health,Direct therapy,T-35,Therapist,08:30,14:00,Completed
+S-00312,2026-11-06,C-034,Texas Standard Medicaid,Supervision,B-01,Supervisor,08:30,10:00,Completed
+S-00313,2026-11-06,C-014,Pecan Valley Care,Direct therapy,T-13,Therapist,08:45,16:15,Completed
+S-00314,2026-11-06,C-037,Bluebonnet Health Plan,Direct therapy,T-39,Therapist,08:45,10:45,Completed
+S-00315,2026-11-06,C-001,Bluebonnet Health Plan,Direct therapy,T-12,Therapist,09:00,13:45,Completed
+S-00316,2026-11-06,C-012,Prairie Employer Health,Direct therapy,T-44,Therapist,09:00,12:00,Completed
+S-00317,2026-11-06,C-027,Gulf Coast Kids Plan,Direct therapy,T-14,Therapist,09:00,16:00,Completed
+S-00318,2026-11-06,C-032,Pecan Valley Care,Direct therapy,T-04,Therapist,09:00,12:45,Completed
+S-00319,2026-11-06,C-035,Hill Country Commercial,Direct therapy,T-25,Therapist,09:00,11:00,Completed
+S-00320,2026-11-06,C-039,Gulf Coast Kids Plan,Direct therapy,T-08,Therapist,09:00,15:45,Completed
+S-00321,2026-11-06,C-013,Bluebonnet Health Plan,Direct therapy,T-06,Therapist,09:15,17:15,Completed
+S-00322,2026-11-06,C-016,Texas Standard Medicaid,Direct therapy,T-27,Therapist,09:15,12:00,Completed
+S-00323,2026-11-06,C-026,Pecan Valley Care,Direct therapy,T-07,Therapist,09:15,17:00,Completed
+S-00324,2026-11-06,C-028,Texas Standard Medicaid,Supervision,B-07,Supervisor,09:15,10:15,Completed
+S-00325,2026-11-06,C-007,Bluebonnet Health Plan,Direct therapy,T-09,Therapist,09:30,15:30,Completed
+S-00326,2026-11-06,C-015,Gulf Coast Kids Plan,Direct therapy,T-20,Therapist,09:30,16:00,Completed
+S-00327,2026-11-06,C-017,Hill Country Commercial,Direct therapy,T-34,Therapist,09:30,12:30,Completed
+S-00328,2026-11-06,C-023,Hill Country Commercial,Direct therapy,T-32,Therapist,09:30,15:15,Completed
+S-00329,2026-11-06,C-035,Hill Country Commercial,Supervision,B-06,Supervisor,09:30,10:30,Completed
+S-00330,2026-11-06,C-010,Texas Standard Medicaid,Direct therapy,T-30,Therapist,09:45,15:15,Completed
+S-00331,2026-11-06,C-020,Pecan Valley Care,Direct therapy,T-11,Therapist,09:45,16:30,Completed
+S-00332,2026-11-06,C-033,Gulf Coast Kids Plan,Direct therapy,T-15,Therapist,09:45,15:30,Completed
+S-00333,2026-11-06,C-002,Pecan Valley Care,Direct therapy,T-19,Therapist,10:00,14:30,Completed
+S-00334,2026-11-06,C-018,Prairie Employer Health,Direct therapy,T-41,Therapist,10:00,12:45,Completed
+S-00335,2026-11-06,C-038,Pecan Valley Care,Direct therapy,T-03,Therapist,10:00,16:15,Completed
+S-00336,2026-11-06,C-040,Texas Standard Medicaid,Direct therapy,T-17,Therapist,10:00,15:15,Completed
+S-00337,2026-11-06,C-007,Bluebonnet Health Plan,Supervision,B-10,Supervisor,10:15,11:15,Completed
+S-00338,2026-11-06,C-016,Texas Standard Medicaid,Supervision,B-07,Supervisor,10:15,11:45,Completed
+S-00339,2026-11-06,C-010,Texas Standard Medicaid,Supervision,B-01,Supervisor,10:30,12:30,Completed
+S-00340,2026-11-06,C-029,Hill Country Commercial,Direct therapy,T-28,Therapist,10:30,14:15,Completed
+S-00341,2026-11-06,C-013,Bluebonnet Health Plan,Supervision,B-04,Supervisor,10:45,12:15,Completed
+S-00342,2026-11-06,C-002,Pecan Valley Care,Supervision,B-09,Supervisor,11:00,12:00,Completed
+S-00343,2026-11-06,C-028,Texas Standard Medicaid,Parent training,B-11,Supervisor,11:00,12:00,Completed
+S-00344,2026-11-06,C-004,Texas Standard Medicaid,Direct therapy,T-33,Therapist,11:15,15:45,Completed
+S-00345,2026-11-06,C-018,Prairie Employer Health,Supervision,B-05,Supervisor,11:30,12:30,Completed
+S-00346,2026-11-06,C-037,Bluebonnet Health Plan,Direct therapy,T-39,Therapist,11:30,16:00,Completed
+S-00347,2026-11-06,C-025,Bluebonnet Health Plan,Group session,T-18,Therapist,12:00,13:15,Completed
+S-00348,2026-11-06,C-029,Hill Country Commercial,Supervision,B-12,Supervisor,12:00,13:00,Completed
+S-00349,2026-11-06,C-008,Pecan Valley Care,Parent training,B-03,Supervisor,12:15,13:15,Completed
+S-00350,2026-11-06,C-012,Prairie Employer Health,Direct therapy,T-02,Therapist,12:15,17:00,Completed
+S-00351,2026-11-06,C-003,Gulf Coast Kids Plan,Group session,T-01,Therapist,12:45,14:15,Completed
+S-00352,2026-11-06,C-016,Texas Standard Medicaid,Group session,T-10,Therapist,12:45,14:15,Completed
+S-00353,2026-11-06,C-018,Prairie Employer Health,Group session,T-31,Therapist,13:30,14:45,Completed
+S-00354,2026-11-06,C-025,Bluebonnet Health Plan,Supervision,B-04,Supervisor,13:45,15:45,Cancelled
+S-00355,2026-11-06,C-038,Pecan Valley Care,Supervision,B-09,Supervisor,13:45,14:45,Completed
+S-00356,2026-11-06,C-001,Bluebonnet Health Plan,Direct therapy,T-12,Therapist,14:30,16:30,Completed
+S-00357,2026-11-06,C-009,Gulf Coast Kids Plan,Parent training,B-10,Supervisor,15:00,16:00,Completed
+S-00358,2026-11-06,C-012,Prairie Employer Health,Supervision,B-11,Supervisor,15:15,16:15,Completed
+S-00359,2026-11-06,C-040,Texas Standard Medicaid,Parent training,B-12,Supervisor,15:15,16:15,Completed
+S-00360,2026-11-06,C-024,Prairie Employer Health,Parent training,B-07,Supervisor,15:30,16:30,Completed
+S-00361,2026-11-06,C-011,Hill Country Commercial,Group session,T-44,Therapist,16:00,17:30,Completed
+S-00362,2026-11-06,C-007,Bluebonnet Health Plan,Group session,T-45,Therapist,16:15,17:45,Completed
+S-00363,2026-11-06,C-027,Gulf Coast Kids Plan,Group session,T-40,Therapist,16:15,17:45,Completed
+S-00364,2026-11-06,C-009,Gulf Coast Kids Plan,Group session,T-22,Therapist,16:30,18:00,Completed
+S-00365,2026-11-06,C-014,Pecan Valley Care,Parent training,B-09,Supervisor,16:30,17:30,Cancelled
+S-00366,2026-11-06,C-001,Bluebonnet Health Plan,Group session,T-24,Therapist,17:00,18:15,Completed
+S-00367,2026-11-09,C-004,Texas Standard Medicaid,Direct therapy,T-33,Therapist,08:00,11:30,Completed
+S-00368,2026-11-09,C-033,Gulf Coast Kids Plan,Direct therapy,T-11,Therapist,08:00,10:45,Completed
+S-00369,2026-11-09,C-034,Texas Standard Medicaid,Direct therapy,T-22,Therapist,08:00,11:00,Completed
+S-00370,2026-11-09,C-039,Gulf Coast Kids Plan,Direct therapy,T-08,Therapist,08:00,11:00,Completed
+S-00371,2026-11-09,C-002,Pecan Valley Care,Direct therapy,T-19,Therapist,08:15,16:15,Completed
+S-00372,2026-11-09,C-003,Gulf Coast Kids Plan,Direct therapy,T-26,Therapist,08:15,11:00,Completed
+S-00373,2026-11-09,C-010,Texas Standard Medicaid,Direct therapy,T-30,Therapist,08:15,15:30,Completed
+S-00374,2026-11-09,C-014,Pecan Valley Care,Direct therapy,T-13,Therapist,08:15,10:15,Completed
+S-00375,2026-11-09,C-017,Hill Country Commercial,Direct therapy,T-34,Therapist,08:15,11:30,Completed
+S-00376,2026-11-09,C-026,Pecan Valley Care,Direct therapy,T-07,Therapist,08:15,15:00,Cancelled
+S-00377,2026-11-09,C-034,Texas Standard Medicaid,Supervision,B-01,Supervisor,08:15,10:15,Completed
+S-00378,2026-11-09,C-018,Prairie Employer Health,Direct therapy,T-41,Therapist,08:30,10:30,Completed
+S-00379,2026-11-09,C-025,Bluebonnet Health Plan,Direct therapy,T-45,Therapist,08:30,11:00,Completed
+S-00380,2026-11-09,C-030,Prairie Employer Health,Direct therapy,T-35,Therapist,08:30,11:30,Completed
+S-00381,2026-11-09,C-031,Bluebonnet Health Plan,Supervision,B-10,Supervisor,08:30,10:00,Completed
+S-00382,2026-11-09,C-031,Bluebonnet Health Plan,Direct therapy,T-42,Therapist,08:30,10:45,Completed
+S-00383,2026-11-09,C-037,Bluebonnet Health Plan,Direct therapy,T-39,Therapist,08:30,10:45,Completed
+S-00384,2026-11-09,C-038,Pecan Valley Care,Direct therapy,T-04,Therapist,08:30,14:00,Completed
+S-00385,2026-11-09,C-004,Texas Standard Medicaid,Supervision,B-07,Supervisor,08:45,10:45,Completed
+S-00386,2026-11-09,C-006,Prairie Employer Health,Direct therapy,T-02,Therapist,08:45,16:00,Completed
+S-00387,2026-11-09,C-021,Gulf Coast Kids Plan,Direct therapy,T-17,Therapist,08:45,16:15,Completed
+S-00388,2026-11-09,C-037,Bluebonnet Health Plan,Supervision,B-04,Supervisor,08:45,10:45,Completed
+S-00389,2026-11-09,C-003,Gulf Coast Kids Plan,Supervision,B-02,Supervisor,09:00,11:00,Completed
+S-00390,2026-11-09,C-005,Hill Country Commercial,Direct therapy,T-40,Therapist,09:00,11:00,Completed
+S-00391,2026-11-09,C-011,Hill Country Commercial,Direct therapy,T-37,Therapist,09:00,17:00,Completed
+S-00392,2026-11-09,C-019,Bluebonnet Health Plan,Direct therapy,T-03,Therapist,09:00,14:30,Completed
+S-00393,2026-11-09,C-033,Gulf Coast Kids Plan,Supervision,B-08,Supervisor,09:00,10:00,Completed
+S-00394,2026-11-09,C-036,Prairie Employer Health,Direct therapy,T-36,Therapist,09:00,13:00,Completed
+S-00395,2026-11-09,C-012,Prairie Employer Health,Direct therapy,T-44,Therapist,09:15,15:15,Completed
+S-00396,2026-11-09,C-024,Prairie Employer Health,Direct therapy,T-38,Therapist,09:15,16:15,Completed
+S-00397,2026-11-09,C-029,Hill Country Commercial,Direct therapy,T-28,Therapist,09:15,14:45,Completed
+S-00398,2026-11-09,C-015,Gulf Coast Kids Plan,Direct therapy,T-20,Therapist,09:30,13:30,Completed
+S-00399,2026-11-09,C-022,Texas Standard Medicaid,Direct therapy,T-24,Therapist,09:30,15:45,Completed
+S-00400,2026-11-09,C-028,Texas Standard Medicaid,Direct therapy,T-21,Therapist,09:30,14:00,Completed
+S-00401,2026-11-09,C-035,Hill Country Commercial,Direct therapy,T-25,Therapist,09:30,11:30,Completed
+S-00402,2026-11-09,C-040,Texas Standard Medicaid,Direct therapy,T-23,Therapist,09:30,13:30,Completed
+S-00403,2026-11-09,C-008,Pecan Valley Care,Direct therapy,T-16,Therapist,09:45,17:45,Completed
+S-00404,2026-11-09,C-017,Hill Country Commercial,Supervision,B-12,Supervisor,09:45,11:15,Completed
+S-00405,2026-11-09,C-012,Prairie Employer Health,Supervision,B-11,Supervisor,10:00,12:00,Completed
+S-00406,2026-11-09,C-023,Hill Country Commercial,Supervision,B-06,Supervisor,10:00,12:00,Completed
+S-00407,2026-11-09,C-023,Hill Country Commercial,Direct therapy,T-31,Therapist,10:00,12:30,Completed
+S-00408,2026-11-09,C-006,Prairie Employer Health,Supervision,B-05,Supervisor,10:15,11:45,Completed
+S-00409,2026-11-09,C-014,Pecan Valley Care,Direct therapy,T-13,Therapist,10:45,13:30,Completed
+S-00410,2026-11-09,C-015,Gulf Coast Kids Plan,Supervision,B-03,Supervisor,10:45,12:45,Completed
+S-00411,2026-11-09,C-022,Texas Standard Medicaid,Supervision,B-01,Supervisor,10:45,12:15,Completed
+S-00412,2026-11-09,C-033,Gulf Coast Kids Plan,Group session,T-18,Therapist,10:45,11:45,Completed
+S-00413,2026-11-09,C-003,Gulf Coast Kids Plan,Group session,T-01,Therapist,11:00,12:30,Completed
+S-00414,2026-11-09,C-025,Bluebonnet Health Plan,Direct therapy,T-45,Therapist,11:00,15:30,Completed
+S-00415,2026-11-09,C-040,Texas Standard Medicaid,Supervision,B-07,Supervisor,11:00,12:00,Completed
+S-00416,2026-11-09,C-005,Hill Country Commercial,Direct therapy,T-40,Therapist,11:15,15:00,Completed
+S-00417,2026-11-09,C-014,Pecan Valley Care,Supervision,B-09,Supervisor,11:15,12:15,Completed
+S-00418,2026-11-09,C-018,Prairie Employer Health,Direct therapy,T-41,Therapist,11:15,13:15,Completed
+S-00419,2026-11-09,C-031,Bluebonnet Health Plan,Direct therapy,T-42,Therapist,11:30,15:45,Completed
+S-00420,2026-11-09,C-034,Texas Standard Medicaid,Direct therapy,T-22,Therapist,11:30,14:15,Cancelled
+S-00421,2026-11-09,C-035,Hill Country Commercial,Group session,T-39,Therapist,11:30,12:45,Completed
+S-00422,2026-11-09,C-037,Bluebonnet Health Plan,Group session,T-15,Therapist,11:30,12:45,Completed
+S-00423,2026-11-09,C-030,Prairie Employer Health,Direct therapy,T-35,Therapist,11:45,14:45,Completed
+S-00424,2026-11-09,C-028,Texas Standard Medicaid,Supervision,B-07,Supervisor,12:00,13:00,Completed
+S-00425,2026-11-09,C-029,Hill Country Commercial,Supervision,B-12,Supervisor,12:00,13:00,Completed
+S-00426,2026-11-09,C-004,Texas Standard Medicaid,Parent training,B-11,Supervisor,12:15,13:15,Completed
+S-00427,2026-11-09,C-017,Hill Country Commercial,Parent training,B-06,Supervisor,12:15,13:15,Completed
+S-00428,2026-11-09,C-023,Hill Country Commercial,Direct therapy,T-32,Therapist,12:30,15:30,Completed
+S-00429,2026-11-09,C-002,Pecan Valley Care,Supervision,B-09,Supervisor,13:00,14:00,Completed
+S-00430,2026-11-09,C-024,Prairie Employer Health,Supervision,B-12,Supervisor,13:00,14:00,Completed
+S-00431,2026-11-09,C-036,Prairie Employer Health,Direct therapy,T-34,Therapist,13:00,16:00,Completed
+S-00432,2026-11-09,C-015,Gulf Coast Kids Plan,Parent training,B-04,Supervisor,13:30,14:30,Completed
+S-00433,2026-11-09,C-040,Texas Standard Medicaid,Direct therapy,T-15,Therapist,13:30,15:45,Completed
+S-00434,2026-11-09,C-010,Texas Standard Medicaid,Supervision,B-01,Supervisor,13:45,15:15,Completed
+S-00435,2026-11-09,C-018,Prairie Employer Health,Group session,T-31,Therapist,13:45,15:15,Completed
+S-00436,2026-11-09,C-014,Pecan Valley Care,Parent training,B-09,Supervisor,14:00,15:00,Completed
+S-00437,2026-11-09,C-028,Texas Standard Medicaid,Group session,T-06,Therapist,14:15,15:15,Completed
+S-00438,2026-11-09,C-030,Prairie Employer Health,Group session,T-28,Therapist,14:45,16:15,Completed
+S-00439,2026-11-09,C-038,Pecan Valley Care,Parent training,B-10,Supervisor,14:45,15:45,Completed
+S-00440,2026-11-09,C-019,Bluebonnet Health Plan,Parent training,B-08,Supervisor,15:15,16:15,Completed
+S-00441,2026-11-09,C-026,Pecan Valley Care,Group session,T-29,Therapist,15:15,16:45,Completed
+S-00442,2026-11-09,C-010,Texas Standard Medicaid,Group session,T-33,Therapist,15:30,17:00,Completed
+S-00443,2026-11-09,C-025,Bluebonnet Health Plan,Parent training,B-02,Supervisor,15:30,16:30,Completed
+S-00444,2026-11-09,C-040,Texas Standard Medicaid,Group session,T-03,Therapist,15:45,17:00,Completed
+S-00445,2026-11-09,C-012,Prairie Employer Health,Parent training,B-07,Supervisor,16:00,17:00,Completed
+S-00446,2026-11-09,C-036,Prairie Employer Health,Parent training,B-09,Supervisor,16:00,17:00,Completed
+S-00447,2026-11-09,C-006,Prairie Employer Health,Parent training,B-01,Supervisor,16:15,17:15,Completed
+S-00448,2026-11-09,C-031,Bluebonnet Health Plan,Group session,T-39,Therapist,16:30,17:45,Completed
+S-00449,2026-11-09,C-021,Gulf Coast Kids Plan,Group session,T-19,Therapist,17:00,18:30,Completed
+S-00450,2026-11-10,C-018,Prairie Employer Health,Direct therapy,T-41,Therapist,08:00,11:00,Completed
+S-00451,2026-11-10,C-022,Texas Standard Medicaid,Direct therapy,T-24,Therapist,08:00,16:00,Completed
+S-00452,2026-11-10,C-038,Pecan Valley Care,Direct therapy,T-01,Therapist,08:00,10:00,Completed
+S-00453,2026-11-10,C-002,Pecan Valley Care,Direct therapy,T-19,Therapist,08:15,13:45,Completed
+S-00454,2026-11-10,C-006,Prairie Employer Health,Direct therapy,T-02,Therapist,08:15,11:45,Completed
+S-00455,2026-11-10,C-040,Texas Standard Medicaid,Direct therapy,T-15,Therapist,08:15,10:30,Completed
+S-00456,2026-11-10,C-003,Gulf Coast Kids Plan,Direct therapy,T-26,Therapist,08:30,13:30,Completed
+S-00457,2026-11-10,C-007,Bluebonnet Health Plan,Direct therapy,T-09,Therapist,08:30,16:30,Completed
+S-00458,2026-11-10,C-009,Gulf Coast Kids Plan,Direct therapy,T-23,Therapist,08:30,16:15,Completed
+S-00459,2026-11-10,C-013,Bluebonnet Health Plan,Direct therapy,T-06,Therapist,08:30,14:00,Completed
+S-00460,2026-11-10,C-024,Prairie Employer Health,Direct therapy,T-38,Therapist,08:30,15:30,Completed
+S-00461,2026-11-10,C-033,Gulf Coast Kids Plan,Direct therapy,T-11,Therapist,08:30,11:15,Completed
+S-00462,2026-11-10,C-004,Texas Standard Medicaid,Direct therapy,T-33,Therapist,08:45,11:15,Completed
+S-00463,2026-11-10,C-012,Prairie Employer Health,Direct therapy,T-44,Therapist,08:45,13:45,Completed
+S-00464,2026-11-10,C-014,Pecan Valley Care,Direct therapy,T-13,Therapist,08:45,13:30,Completed
+S-00465,2026-11-10,C-028,Texas Standard Medicaid,Direct therapy,T-21,Therapist,08:45,16:45,Completed
+S-00466,2026-11-10,C-038,Pecan Valley Care,Supervision,B-09,Supervisor,08:45,09:45,Completed
+S-00467,2026-11-10,C-029,Hill Country Commercial,Direct therapy,T-28,Therapist,09:00,14:00,Completed
+S-00468,2026-11-10,C-031,Bluebonnet Health Plan,Direct therapy,T-42,Therapist,09:00,12:30,Completed
+S-00469,2026-11-10,C-005,Hill Country Commercial,Direct therapy,T-40,Therapist,09:15,16:45,Completed
+S-00470,2026-11-10,C-010,Texas Standard Medicaid,Direct therapy,T-30,Therapist,09:15,11:30,Completed
+S-00471,2026-11-10,C-025,Bluebonnet Health Plan,Direct therapy,T-45,Therapist,09:15,17:15,Completed
+S-00472,2026-11-10,C-035,Hill Country Commercial,Direct therapy,T-25,Therapist,09:15,14:15,Completed
+S-00473,2026-11-10,C-037,Bluebonnet Health Plan,Direct therapy,T-43,Therapist,09:15,17:15,Completed
+S-00474,2026-11-10,C-026,Pecan Valley Care,Direct therapy,T-07,Therapist,09:30,13:00,Completed
+S-00475,2026-11-10,C-027,Gulf Coast Kids Plan,Direct therapy,T-14,Therapist,09:30,16:00,Completed
+S-00476,2026-11-10,C-016,Texas Standard Medicaid,Direct therapy,T-27,Therapist,09:45,17:00,Completed
+S-00477,2026-11-10,C-021,Gulf Coast Kids Plan,Direct therapy,T-17,Therapist,09:45,16:15,Completed
+S-00478,2026-11-10,C-032,Pecan Valley Care,Direct therapy,T-04,Therapist,09:45,13:15,Completed
+S-00479,2026-11-10,C-008,Pecan Valley Care,Direct therapy,T-16,Therapist,10:00,18:00,Completed
+S-00480,2026-11-10,C-020,Pecan Valley Care,Direct therapy,T-10,Therapist,10:00,13:15,Completed
+S-00481,2026-11-10,C-030,Prairie Employer Health,Direct therapy,T-35,Therapist,10:00,12:45,Completed
+S-00482,2026-11-10,C-034,Texas Standard Medicaid,Direct therapy,T-18,Therapist,10:00,12:00,Completed
+S-00483,2026-11-10,C-036,Prairie Employer Health,Direct therapy,T-32,Therapist,10:00,17:00,Completed
+S-00484,2026-11-10,C-010,Texas Standard Medicaid,Supervision,B-01,Supervisor,10:30,11:30,Completed
+S-00485,2026-11-10,C-008,Pecan Valley Care,Supervision,B-03,Supervisor,10:45,12:15,Completed
+S-00486,2026-11-10,C-027,Gulf Coast Kids Plan,Supervision,B-04,Supervisor,10:45,12:15,Completed
+S-00487,2026-11-10,C-007,Bluebonnet Health Plan,Supervision,B-10,Supervisor,11:00,13:00,Completed
+S-00488,2026-11-10,C-024,Prairie Employer Health,Supervision,B-02,Supervisor,11:00,12:30,Completed
+S-00489,2026-11-10,C-034,Texas Standard Medicaid,Supervision,B-06,Supervisor,11:00,12:00,Completed
+S-00490,2026-11-10,C-018,Prairie Employer Health,Direct therapy,T-41,Therapist,11:15,13:45,Completed
+S-00491,2026-11-10,C-033,Gulf Coast Kids Plan,Direct therapy,T-11,Therapist,11:15,13:15,Cancelled
+S-00492,2026-11-10,C-033,Gulf Coast Kids Plan,Supervision,B-08,Supervisor,11:15,13:15,Cancelled
+S-00493,2026-11-10,C-004,Texas Standard Medicaid,Parent training,B-11,Supervisor,11:30,12:30,Completed
+S-00494,2026-11-10,C-010,Texas Standard Medicaid,Direct therapy,T-30,Therapist,11:45,15:30,Completed
+S-00495,2026-11-10,C-018,Prairie Employer Health,Supervision,B-05,Supervisor,11:45,13:15,Completed
+S-00496,2026-11-10,C-029,Hill Country Commercial,Supervision,B-01,Supervisor,11:45,12:45,Completed
+S-00497,2026-11-10,C-012,Prairie Employer Health,Supervision,B-12,Supervisor,12:15,13:45,Completed
+S-00498,2026-11-10,C-032,Pecan Valley Care,Supervision,B-03,Supervisor,12:15,13:15,Completed
+S-00499,2026-11-10,C-006,Prairie Employer Health,Direct therapy,T-02,Therapist,12:30,15:15,Completed
+S-00500,2026-11-10,C-034,Texas Standard Medicaid,Direct therapy,T-20,Therapist,12:30,14:30,Completed
+S-00501,2026-11-10,C-031,Bluebonnet Health Plan,Group session,T-39,Therapist,12:45,14:00,Completed
+S-00502,2026-11-10,C-006,Prairie Employer Health,Supervision,B-05,Supervisor,13:30,15:00,Completed
+S-00503,2026-11-10,C-026,Pecan Valley Care,Direct therapy,T-07,Therapist,13:30,15:45,Completed
+S-00504,2026-11-10,C-030,Prairie Employer Health,Direct therapy,T-36,Therapist,13:30,18:30,Completed
+S-00505,2026-11-10,C-003,Gulf Coast Kids Plan,Parent training,B-04,Supervisor,13:45,14:45,Completed
+S-00506,2026-11-10,C-018,Prairie Employer Health,Parent training,B-01,Supervisor,13:45,14:45,Completed
+S-00507,2026-11-10,C-022,Texas Standard Medicaid,Supervision,B-02,Supervisor,13:45,15:45,Completed
+S-00508,2026-11-10,C-032,Pecan Valley Care,Direct therapy,T-04,Therapist,13:45,16:30,Completed
+S-00509,2026-11-10,C-005,Hill Country Commercial,Supervision,B-12,Supervisor,14:00,15:00,Completed
+S-00510,2026-11-10,C-014,Pecan Valley Care,Direct therapy,T-13,Therapist,14:00,16:15,Completed
+S-00511,2026-11-10,C-020,Pecan Valley Care,Direct therapy,T-10,Therapist,14:00,18:00,Completed
+S-00512,2026-11-10,C-029,Hill Country Commercial,Parent training,B-06,Supervisor,14:00,15:00,Completed
+S-00513,2026-11-10,C-033,Gulf Coast Kids Plan,Group session,T-18,Therapist,14:00,15:15,Completed
+S-00514,2026-11-10,C-021,Gulf Coast Kids Plan,Supervision,B-08,Supervisor,14:15,15:15,Completed
+S-00515,2026-11-10,C-002,Pecan Valley Care,Group session,T-35,Therapist,14:30,16:00,Completed
+S-00516,2026-11-10,C-035,Hill Country Commercial,Direct therapy,T-25,Therapist,14:30,17:00,Completed
+S-00517,2026-11-10,C-034,Texas Standard Medicaid,Group session,T-28,Therapist,15:00,16:00,Completed
+S-00518,2026-11-10,C-024,Prairie Employer Health,Parent training,B-07,Supervisor,15:45,16:45,Completed
+S-00519,2026-11-10,C-033,Gulf Coast Kids Plan,Parent training,B-10,Supervisor,15:45,16:45,Completed
+S-00520,2026-11-10,C-035,Hill Country Commercial,Supervision,B-06,Supervisor,15:45,16:45,Completed
+S-00521,2026-11-10,C-006,Prairie Employer Health,Parent training,B-01,Supervisor,16:00,17:00,Completed
+S-00522,2026-11-10,C-010,Texas Standard Medicaid,Group session,T-33,Therapist,16:00,17:15,Completed
+S-00523,2026-11-10,C-030,Prairie Employer Health,Supervision,B-05,Supervisor,16:00,17:00,Completed
+S-00524,2026-11-10,C-021,Gulf Coast Kids Plan,Group session,T-19,Therapist,16:30,17:45,Completed
+S-00525,2026-11-10,C-009,Gulf Coast Kids Plan,Parent training,B-10,Supervisor,17:00,18:00,Completed
+S-00526,2026-11-10,C-032,Pecan Valley Care,Group session,T-05,Therapist,17:00,18:30,Completed
+S-00527,2026-11-10,C-010,Texas Standard Medicaid,Parent training,B-05,Supervisor,17:15,18:15,Completed
+S-00528,2026-11-10,C-037,Bluebonnet Health Plan,Parent training,B-02,Supervisor,17:45,18:45,Completed
+S-00529,2026-11-10,C-025,Bluebonnet Health Plan,Group session,T-18,Therapist,18:00,19:00,Completed
+S-00530,2026-11-11,C-006,Prairie Employer Health,Direct therapy,T-02,Therapist,08:00,10:15,Completed
+S-00531,2026-11-11,C-024,Prairie Employer Health,Direct therapy,T-38,Therapist,08:00,11:30,Completed
+S-00532,2026-11-11,C-025,Bluebonnet Health Plan,Direct therapy,T-45,Therapist,08:00,13:30,Completed
+S-00533,2026-11-11,C-031,Bluebonnet Health Plan,Direct therapy,T-42,Therapist,08:00,14:30,Completed
+S-00534,2026-11-11,C-037,Bluebonnet Health Plan,Direct therapy,T-39,Therapist,08:00,14:45,Completed
+S-00535,2026-11-11,C-005,Hill Country Commercial,Direct therapy,T-40,Therapist,08:15,16:15,Completed
+S-00536,2026-11-11,C-020,Pecan Valley Care,Direct therapy,T-10,Therapist,08:15,10:30,Completed
+S-00537,2026-11-11,C-021,Gulf Coast Kids Plan,Direct therapy,T-17,Therapist,08:15,15:15,Completed
+S-00538,2026-11-11,C-030,Prairie Employer Health,Direct therapy,T-35,Therapist,08:15,10:15,Completed
+S-00539,2026-11-11,C-034,Texas Standard Medicaid,Direct therapy,T-18,Therapist,08:15,12:15,Completed
+S-00540,2026-11-11,C-038,Pecan Valley Care,Direct therapy,T-01,Therapist,08:15,14:00,Completed
+S-00541,2026-11-11,C-012,Prairie Employer Health,Direct therapy,T-44,Therapist,08:30,10:45,Completed
+S-00542,2026-11-11,C-020,Pecan Valley Care,Supervision,B-03,Supervisor,08:30,09:30,Completed
+S-00543,2026-11-11,C-025,Bluebonnet Health Plan,Supervision,B-04,Supervisor,08:30,10:00,Completed
+S-00544,2026-11-11,C-010,Texas Standard Medicaid,Direct therapy,T-30,Therapist,08:45,16:45,Completed
+S-00545,2026-11-11,C-001,Bluebonnet Health Plan,Direct therapy,T-12,Therapist,09:00,12:45,Completed
+S-00546,2026-11-11,C-011,Hill Country Commercial,Direct therapy,T-37,Therapist,09:00,17:00,Completed
+S-00547,2026-11-11,C-029,Hill Country Commercial,Direct therapy,T-28,Therapist,09:00,11:00,Completed
+S-00548,2026-11-11,C-032,Pecan Valley Care,Direct therapy,T-04,Therapist,09:00,13:45,Completed
+S-00549,2026-11-11,C-040,Texas Standard Medicaid,Direct therapy,T-15,Therapist,09:00,16:30,Completed
+S-00550,2026-11-11,C-004,Texas Standard Medicaid,Direct therapy,T-33,Therapist,09:15,13:00,Completed
+S-00551,2026-11-11,C-008,Pecan Valley Care,Direct therapy,T-16,Therapist,09:15,16:00,Completed
+S-00552,2026-11-11,C-013,Bluebonnet Health Plan,Direct therapy,T-06,Therapist,09:15,11:30,Completed
+S-00553,2026-11-11,C-016,Texas Standard Medicaid,Direct therapy,T-27,Therapist,09:15,17:00,Completed
+S-00554,2026-11-11,C-017,Hill Country Commercial,Direct therapy,T-34,Therapist,09:15,11:30,Completed
+S-00555,2026-11-11,C-019,Bluebonnet Health Plan,Direct therapy,T-03,Therapist,09:15,15:30,Completed
+S-00556,2026-11-11,C-022,Texas Standard Medicaid,Direct therapy,T-25,Therapist,09:15,16:00,Completed
+S-00557,2026-11-11,C-032,Pecan Valley Care,Supervision,B-05,Supervisor,09:15,10:45,Completed
+S-00558,2026-11-11,C-039,Gulf Coast Kids Plan,Direct therapy,T-08,Therapist,09:15,17:15,Completed
+S-00559,2026-11-11,C-002,Pecan Valley Care,Direct therapy,T-19,Therapist,09:30,12:15,Completed
+S-00560,2026-11-11,C-007,Bluebonnet Health Plan,Direct therapy,T-09,Therapist,09:30,16:15,Completed
+S-00561,2026-11-11,C-014,Pecan Valley Care,Direct therapy,T-13,Therapist,09:30,12:15,Completed
+S-00562,2026-11-11,C-015,Gulf Coast Kids Plan,Direct therapy,T-20,Therapist,09:30,12:00,Completed
+S-00563,2026-11-11,C-023,Hill Country Commercial,Direct therapy,T-31,Therapist,09:30,17:30,Completed
+S-00564,2026-11-11,C-033,Gulf Coast Kids Plan,Direct therapy,T-11,Therapist,09:30,17:15,Completed
+S-00565,2026-11-11,C-036,Prairie Employer Health,Direct therapy,T-32,Therapist,09:30,14:15,Completed
+S-00566,2026-11-11,C-004,Texas Standard Medicaid,Supervision,B-07,Supervisor,09:45,10:45,Completed
+S-00567,2026-11-11,C-012,Prairie Employer Health,Supervision,B-11,Supervisor,09:45,10:45,Completed
+S-00568,2026-11-11,C-035,Hill Country Commercial,Direct therapy,T-29,Therapist,09:45,15:00,Completed
+S-00569,2026-11-11,C-003,Gulf Coast Kids Plan,Direct therapy,T-26,Therapist,10:00,18:00,Completed
+S-00570,2026-11-11,C-006,Prairie Employer Health,Direct therapy,T-02,Therapist,10:15,14:45,Completed
+S-00571,2026-11-11,C-016,Texas Standard Medicaid,Supervision,B-08,Supervisor,10:30,11:30,Completed
+S-00572,2026-11-11,C-030,Prairie Employer Health,Direct therapy,T-35,Therapist,10:30,14:30,Completed
+S-00573,2026-11-11,C-022,Texas Standard Medicaid,Supervision,B-01,Supervisor,10:45,11:45,Completed
+S-00574,2026-11-11,C-020,Pecan Valley Care,Parent training,B-03,Supervisor,11:15,12:15,Completed
+S-00575,2026-11-11,C-031,Bluebonnet Health Plan,Supervision,B-10,Supervisor,11:15,12:45,Completed
+S-00576,2026-11-11,C-024,Prairie Employer Health,Group session,T-07,Therapist,11:30,12:30,Completed
+S-00577,2026-11-11,C-029,Hill Country Commercial,Direct therapy,T-28,Therapist,11:30,14:30,Completed
+S-00578,2026-11-11,C-030,Prairie Employer Health,Supervision,B-05,Supervisor,11:30,13:30,Completed
+S-00579,2026-11-11,C-021,Gulf Coast Kids Plan,Supervision,B-08,Supervisor,11:45,12:45,Completed
+S-00580,2026-11-11,C-013,Bluebonnet Health Plan,Direct therapy,T-06,Therapist,12:00,17:00,Completed
+S-00581,2026-11-11,C-002,Pecan Valley Care,Direct therapy,T-19,Therapist,12:15,17:00,Completed
+S-00582,2026-11-11,C-034,Texas Standard Medicaid,Direct therapy,T-21,Therapist,12:15,17:00,Completed
+S-00583,2026-11-11,C-029,Hill Country Commercial,Supervision,B-12,Supervisor,12:30,14:30,Completed
+S-00584,2026-11-11,C-015,Gulf Coast Kids Plan,Direct therapy,T-20,Therapist,12:45,17:15,Completed
+S-00585,2026-11-11,C-001,Bluebonnet Health Plan,Group session,T-24,Therapist,13:00,14:30,Completed
+S-00586,2026-11-11,C-007,Bluebonnet Health Plan,Supervision,B-10,Supervisor,13:00,14:00,Completed
+S-00587,2026-11-11,C-010,Texas Standard Medicaid,Supervision,B-01,Supervisor,13:15,14:15,Completed
+S-00588,2026-11-11,C-037,Bluebonnet Health Plan,Supervision,B-04,Supervisor,13:30,14:30,Completed
+S-00589,2026-11-11,C-003,Gulf Coast Kids Plan,Supervision,B-02,Supervisor,13:45,15:45,Completed
+S-00590,2026-11-11,C-019,Bluebonnet Health Plan,Supervision,B-10,Supervisor,14:00,15:30,Completed
+S-00591,2026-11-11,C-032,Pecan Valley Care,Parent training,B-03,Supervisor,14:15,15:15,Completed
+S-00592,2026-11-11,C-038,Pecan Valley Care,Parent training,B-09,Supervisor,14:30,15:30,Completed
+S-00593,2026-11-11,C-006,Prairie Employer Health,Group session,T-34,Therapist,14:45,16:15,Completed
+S-00594,2026-11-11,C-011,Hill Country Commercial,Supervision,B-06,Supervisor,15:00,16:30,Completed
+S-00595,2026-11-11,C-029,Hill Country Commercial,Group session,T-18,Therapist,15:00,16:00,Completed
+S-00596,2026-11-11,C-037,Bluebonnet Health Plan,Parent training,B-03,Supervisor,15:15,16:15,Completed
+S-00597,2026-11-11,C-019,Bluebonnet Health Plan,Parent training,B-08,Supervisor,15:30,16:30,Completed
+S-00598,2026-11-11,C-007,Bluebonnet Health Plan,Group session,T-45,Therapist,16:30,17:30,Completed
+S-00599,2026-11-11,C-008,Pecan Valley Care,Direct therapy,T-16,Therapist,16:30,18:30,Cancelled
+S-00600,2026-11-11,C-006,Prairie Employer Health,Parent training,B-01,Supervisor,17:00,18:00,Completed
+S-00601,2026-11-11,C-002,Pecan Valley Care,Parent training,B-09,Supervisor,17:15,18:15,Completed
+S-00602,2026-11-11,C-019,Bluebonnet Health Plan,Group session,T-42,Therapist,17:15,18:45,Completed
+S-00603,2026-11-11,C-033,Gulf Coast Kids Plan,Group session,T-17,Therapist,17:15,18:15,Completed
+S-00604,2026-11-11,C-034,Texas Standard Medicaid,Group session,T-27,Therapist,17:15,18:45,Completed
+S-00605,2026-11-11,C-016,Texas Standard Medicaid,Group session,T-09,Therapist,17:30,19:00,Completed
+S-00606,2026-11-11,C-039,Gulf Coast Kids Plan,Group session,T-37,Therapist,17:30,18:30,Completed
+S-00607,2026-11-12,C-013,Bluebonnet Health Plan,Direct therapy,T-06,Therapist,08:00,10:15,Completed
+S-00608,2026-11-12,C-028,Texas Standard Medicaid,Direct therapy,T-22,Therapist,08:00,14:45,Completed
+S-00609,2026-11-12,C-030,Prairie Employer Health,Direct therapy,T-35,Therapist,08:00,14:00,Completed
+S-00610,2026-11-12,C-031,Bluebonnet Health Plan,Direct therapy,T-42,Therapist,08:00,14:30,Completed
+S-00611,2026-11-12,C-039,Gulf Coast Kids Plan,Direct therapy,T-08,Therapist,08:00,10:30,Completed
+S-00612,2026-11-12,C-008,Pecan Valley Care,Direct therapy,T-16,Therapist,08:15,10:45,Completed
+S-00613,2026-11-12,C-009,Gulf Coast Kids Plan,Direct therapy,T-24,Therapist,08:15,16:15,Completed
+S-00614,2026-11-12,C-011,Hill Country Commercial,Direct therapy,T-37,Therapist,08:15,15:30,Completed
+S-00615,2026-11-12,C-017,Hill Country Commercial,Direct therapy,T-34,Therapist,08:15,15:00,Completed
+S-00616,2026-11-12,C-033,Gulf Coast Kids Plan,Direct therapy,T-11,Therapist,08:15,13:15,Completed
+S-00617,2026-11-12,C-007,Bluebonnet Health Plan,Direct therapy,T-09,Therapist,08:30,16:30,Completed
+S-00618,2026-11-12,C-025,Bluebonnet Health Plan,Direct therapy,T-45,Therapist,08:30,13:00,Completed
+S-00619,2026-11-12,C-036,Prairie Employer Health,Direct therapy,T-32,Therapist,08:45,15:45,Completed
+S-00620,2026-11-12,C-014,Pecan Valley Care,Direct therapy,T-13,Therapist,09:00,15:30,Completed
+S-00621,2026-11-12,C-015,Gulf Coast Kids Plan,Direct therapy,T-20,Therapist,09:00,13:45,Completed
+S-00622,2026-11-12,C-019,Bluebonnet Health Plan,Direct therapy,T-03,Therapist,09:00,11:30,Cancelled
+S-00623,2026-11-12,C-034,Texas Standard Medicaid,Direct therapy,T-18,Therapist,09:00,15:30,Completed
+S-00624,2026-11-12,C-039,Gulf Coast Kids Plan,Supervision,B-02,Supervisor,09:00,10:30,Completed
+S-00625,2026-11-12,C-005,Hill Country Commercial,Direct therapy,T-40,Therapist,09:15,14:45,Completed
+S-00626,2026-11-12,C-012,Prairie Employer Health,Direct therapy,T-44,Therapist,09:15,12:00,Completed
+S-00627,2026-11-12,C-021,Gulf Coast Kids Plan,Direct therapy,T-17,Therapist,09:15,15:00,Completed
+S-00628,2026-11-12,C-027,Gulf Coast Kids Plan,Direct therapy,T-14,Therapist,09:15,14:00,Completed
+S-00629,2026-11-12,C-023,Hill Country Commercial,Direct therapy,T-31,Therapist,09:30,15:30,Completed
+S-00630,2026-11-12,C-040,Texas Standard Medicaid,Direct therapy,T-15,Therapist,09:30,13:30,Completed
+S-00631,2026-11-12,C-004,Texas Standard Medicaid,Direct therapy,T-33,Therapist,09:45,13:30,Completed
+S-00632,2026-11-12,C-010,Texas Standard Medicaid,Direct therapy,T-30,Therapist,09:45,14:15,Completed
+S-00633,2026-11-12,C-016,Texas Standard Medicaid,Direct therapy,T-27,Therapist,09:45,12:15,Completed
+S-00634,2026-11-12,C-029,Hill Country Commercial,Direct therapy,T-28,Therapist,09:45,13:45,Completed
+S-00635,2026-11-12,C-037,Bluebonnet Health Plan,Direct therapy,T-39,Therapist,09:45,12:00,Completed
+S-00636,2026-11-12,C-002,Pecan Valley Care,Direct therapy,T-19,Therapist,10:00,15:45,Completed
+S-00637,2026-11-12,C-018,Prairie Employer Health,Direct therapy,T-41,Therapist,10:00,15:00,Completed
+S-00638,2026-11-12,C-019,Bluebonnet Health Plan,Supervision,B-11,Supervisor,10:00,11:30,Cancelled
+S-00639,2026-11-12,C-020,Pecan Valley Care,Direct therapy,T-10,Therapist,10:00,18:00,Completed
+S-00640,2026-11-12,C-026,Pecan Valley Care,Direct therapy,T-07,Therapist,10:00,16:30,Completed
+S-00641,2026-11-12,C-038,Pecan Valley Care,Direct therapy,T-01,Therapist,10:00,15:45,Completed
+S-00642,2026-11-12,C-013,Bluebonnet Health Plan,Group session,T-21,Therapist,10:30,11:45,Completed
+S-00643,2026-11-12,C-039,Gulf Coast Kids Plan,Direct therapy,T-08,Therapist,10:30,14:15,Completed
+S-00644,2026-11-12,C-008,Pecan Valley Care,Direct therapy,T-16,Therapist,10:45,15:15,Completed
+S-00645,2026-11-12,C-037,Bluebonnet Health Plan,Supervision,B-04,Supervisor,10:45,11:45,Completed
+S-00646,2026-11-12,C-007,Bluebonnet Health Plan,Supervision,B-10,Supervisor,11:00,13:00,Completed
+S-00647,2026-11-12,C-034,Texas Standard Medicaid,Supervision,B-01,Supervisor,11:00,12:00,Cancelled
+S-00648,2026-11-12,C-028,Texas Standard Medicaid,Supervision,B-07,Supervisor,11:30,13:30,Completed
+S-00649,2026-11-12,C-012,Prairie Employer Health,Direct therapy,T-44,Therapist,12:00,14:45,Completed
+S-00650,2026-11-12,C-019,Bluebonnet Health Plan,Parent training,B-08,Supervisor,12:00,13:00,Completed
+S-00651,2026-11-12,C-030,Prairie Employer Health,Supervision,B-05,Supervisor,12:00,13:00,Completed
+S-00652,2026-11-12,C-021,Gulf Coast Kids Plan,Supervision,B-09,Supervisor,12:45,14:15,Completed
+S-00653,2026-11-12,C-009,Gulf Coast Kids Plan,Supervision,B-08,Supervisor,13:15,14:45,Completed
+S-00654,2026-11-12,C-025,Bluebonnet Health Plan,Direct therapy,T-45,Therapist,13:15,16:30,Completed
+S-00655,2026-11-12,C-033,Gulf Coast Kids Plan,Parent training,B-10,Supervisor,13:30,14:30,Completed
+S-00656,2026-11-12,C-004,Texas Standard Medicaid,Direct therapy,T-33,Therapist,13:45,18:15,Completed
+S-00657,2026-11-12,C-011,Hill Country Commercial,Supervision,B-06,Supervisor,14:00,15:00,Completed
+S-00658,2026-11-12,C-029,Hill Country Commercial,Parent training,B-07,Supervisor,14:00,15:00,Completed
+S-00659,2026-11-12,C-039,Gulf Coast Kids Plan,Group session,T-38,Therapist,14:15,15:15,Completed
+S-00660,2026-11-12,C-040,Texas Standard Medicaid,Direct therapy,T-15,Therapist,14:15,16:45,Completed
+S-00661,2026-11-12,C-040,Texas Standard Medicaid,Supervision,B-09,Supervisor,14:30,15:30,Completed
+S-00662,2026-11-12,C-005,Hill Country Commercial,Group session,T-23,Therapist,15:00,16:30,Completed
+S-00663,2026-11-12,C-012,Prairie Employer Health,Parent training,B-07,Supervisor,15:00,16:00,Completed
+S-00664,2026-11-12,C-017,Hill Country Commercial,Group session,T-20,Therapist,15:00,16:30,Completed
+S-00665,2026-11-12,C-029,Hill Country Commercial,Group session,T-17,Therapist,15:30,17:00,Completed
+S-00666,2026-11-12,C-034,Texas Standard Medicaid,Parent training,B-05,Supervisor,15:45,16:45,Completed
+S-00667,2026-11-12,C-002,Pecan Valley Care,Group session,T-35,Therapist,16:15,17:45,Completed
+S-00668,2026-11-12,C-014,Pecan Valley Care,Group session,T-32,Therapist,16:15,17:45,Completed
+S-00669,2026-11-12,C-023,Hill Country Commercial,Parent training,B-12,Supervisor,16:15,17:15,Completed
+S-00670,2026-11-12,C-036,Prairie Employer Health,Group session,T-04,Therapist,16:15,17:15,Completed
+S-00671,2026-11-12,C-005,Hill Country Commercial,Parent training,B-06,Supervisor,16:30,17:30,Completed
+S-00672,2026-11-12,C-026,Pecan Valley Care,Group session,T-29,Therapist,16:30,17:30,Completed
+S-00673,2026-11-12,C-040,Texas Standard Medicaid,Parent training,B-11,Supervisor,16:45,17:45,Completed
+S-00674,2026-11-12,C-004,Texas Standard Medicaid,Supervision,B-07,Supervisor,17:00,18:00,Completed
+S-00675,2026-11-12,C-034,Texas Standard Medicaid,Group session,T-27,Therapist,17:15,18:15,Completed
+S-00676,2026-11-12,C-026,Pecan Valley Care,Parent training,B-09,Supervisor,17:45,18:45,Completed
+S-00677,2026-11-12,C-036,Prairie Employer Health,Parent training,B-08,Supervisor,17:45,18:45,Completed
+S-00678,2026-11-13,C-003,Gulf Coast Kids Plan,Direct therapy,T-26,Therapist,08:00,11:00,Completed
+S-00679,2026-11-13,C-024,Prairie Employer Health,Direct therapy,T-38,Therapist,08:00,14:30,Completed
+S-00680,2026-11-13,C-002,Pecan Valley Care,Direct therapy,T-19,Therapist,08:15,14:30,Completed
+S-00681,2026-11-13,C-018,Prairie Employer Health,Direct therapy,T-41,Therapist,08:15,15:30,Completed
+S-00682,2026-11-13,C-034,Texas Standard Medicaid,Direct therapy,T-18,Therapist,08:15,16:15,Completed
+S-00683,2026-11-13,C-035,Hill Country Commercial,Direct therapy,T-29,Therapist,08:15,10:45,Completed
+S-00684,2026-11-13,C-001,Bluebonnet Health Plan,Direct therapy,T-12,Therapist,08:30,12:45,Completed
+S-00685,2026-11-13,C-010,Texas Standard Medicaid,Direct therapy,T-30,Therapist,08:30,13:30,Completed
+S-00686,2026-11-13,C-011,Hill Country Commercial,Direct therapy,T-37,Therapist,08:30,12:30,Completed
+S-00687,2026-11-13,C-016,Texas Standard Medicaid,Direct therapy,T-27,Therapist,08:30,10:30,Completed
+S-00688,2026-11-13,C-019,Bluebonnet Health Plan,Direct therapy,T-03,Therapist,08:30,13:45,Completed
+S-00689,2026-11-13,C-020,Pecan Valley Care,Direct therapy,T-10,Therapist,08:30,11:30,Completed
+S-00690,2026-11-13,C-029,Hill Country Commercial,Direct therapy,T-28,Therapist,08:30,13:15,Completed
+S-00691,2026-11-13,C-005,Hill Country Commercial,Direct therapy,T-40,Therapist,08:45,16:30,Completed
+S-00692,2026-11-13,C-012,Prairie Employer Health,Direct therapy,T-44,Therapist,08:45,12:15,Completed
+S-00693,2026-11-13,C-014,Pecan Valley Care,Direct therapy,T-13,Therapist,08:45,12:30,Completed
+S-00694,2026-11-13,C-015,Gulf Coast Kids Plan,Direct therapy,T-20,Therapist,08:45,13:15,Completed
+S-00695,2026-11-13,C-018,Prairie Employer Health,Supervision,B-05,Supervisor,08:45,09:45,Completed
+S-00696,2026-11-13,C-030,Prairie Employer Health,Direct therapy,T-36,Therapist,08:45,16:45,Completed
+S-00697,2026-11-13,C-037,Bluebonnet Health Plan,Direct therapy,T-39,Therapist,08:45,16:30,Completed
+S-00698,2026-11-13,C-003,Gulf Coast Kids Plan,Supervision,B-02,Supervisor,09:00,11:00,Completed
+S-00699,2026-11-13,C-015,Gulf Coast Kids Plan,Supervision,B-03,Supervisor,09:00,10:00,Completed
+S-00700,2026-11-13,C-023,Hill Country Commercial,Direct therapy,T-31,Therapist,09:00,15:30,Completed
+S-00701,2026-11-13,C-025,Bluebonnet Health Plan,Direct therapy,T-45,Therapist,09:00,16:15,Completed
+S-00702,2026-11-13,C-029,Hill Country Commercial,Supervision,B-12,Supervisor,09:15,11:15,Completed
+S-00703,2026-11-13,C-002,Pecan Valley Care,Supervision,B-09,Supervisor,09:30,10:30,Completed
+S-00704,2026-11-13,C-020,Pecan Valley Care,Supervision,B-04,Supervisor,09:30,11:00,Completed
+S-00705,2026-11-13,C-026,Pecan Valley Care,Direct therapy,T-07,Therapist,09:30,12:45,Completed
+S-00706,2026-11-13,C-028,Texas Standard Medicaid,Direct therapy,T-21,Therapist,09:30,12:15,Completed
+S-00707,2026-11-13,C-038,Pecan Valley Care,Direct therapy,T-04,Therapist,09:30,12:45,Completed
+S-00708,2026-11-13,C-009,Gulf Coast Kids Plan,Direct therapy,T-23,Therapist,09:45,13:30,Completed
+S-00709,2026-11-13,C-021,Gulf Coast Kids Plan,Direct therapy,T-17,Therapist,09:45,11:45,Completed
+S-00710,2026-11-13,C-022,Texas Standard Medicaid,Direct therapy,T-25,Therapist,09:45,17:30,Completed
+S-00711,2026-11-13,C-033,Gulf Coast Kids Plan,Direct therapy,T-11,Therapist,09:45,12:00,Completed
+S-00712,2026-11-13,C-039,Gulf Coast Kids Plan,Direct therapy,T-08,Therapist,09:45,13:30,Completed
+S-00713,2026-11-13,C-006,Prairie Employer Health,Supervision,B-05,Supervisor,10:00,11:30,Completed
+S-00714,2026-11-13,C-006,Prairie Employer Health,Direct therapy,T-02,Therapist,10:00,13:45,Completed
+S-00715,2026-11-13,C-027,Gulf Coast Kids Plan,Direct therapy,T-14,Therapist,10:00,17:00,Completed
+S-00716,2026-11-13,C-031,Bluebonnet Health Plan,Direct therapy,T-42,Therapist,10:00,15:30,Completed
+S-00717,2026-11-13,C-036,Prairie Employer Health,Direct therapy,T-32,Therapist,10:00,13:30,Completed
+S-00718,2026-11-13,C-038,Pecan Valley Care,Supervision,B-10,Supervisor,10:15,12:15,Completed
+S-00719,2026-11-13,C-003,Gulf Coast Kids Plan,Group session,T-01,Therapist,11:00,12:30,Completed
+S-00720,2026-11-13,C-035,Hill Country Commercial,Supervision,B-06,Supervisor,11:00,12:30,Completed
+S-00721,2026-11-13,C-035,Hill Country Commercial,Direct therapy,T-26,Therapist,11:00,13:15,Completed
+S-00722,2026-11-13,C-036,Prairie Employer Health,Supervision,B-11,Supervisor,11:00,12:00,Completed
+S-00723,2026-11-13,C-010,Texas Standard Medicaid,Supervision,B-01,Supervisor,11:15,12:15,Completed
+S-00724,2026-11-13,C-027,Gulf Coast Kids Plan,Supervision,B-02,Supervisor,12:00,13:00,Completed
+S-00725,2026-11-13,C-039,Gulf Coast Kids Plan,Supervision,B-03,Supervisor,12:00,13:00,Completed
+S-00726,2026-11-13,C-012,Prairie Employer Health,Direct therapy,T-44,Therapist,12:45,15:30,Completed
+S-00727,2026-11-13,C-026,Pecan Valley Care,Direct therapy,T-07,Therapist,12:45,14:45,Completed
+S-00728,2026-11-13,C-026,Pecan Valley Care,Supervision,B-09,Supervisor,12:45,14:45,Completed
+S-00729,2026-11-13,C-033,Gulf Coast Kids Plan,Direct therapy,T-11,Therapist,12:45,16:00,Cancelled
+S-00730,2026-11-13,C-001,Bluebonnet Health Plan,Direct therapy,T-12,Therapist,13:00,15:00,Completed
+S-00731,2026-11-13,C-011,Hill Country Commercial,Direct therapy,T-37,Therapist,13:00,17:15,Completed
+S-00732,2026-11-13,C-014,Pecan Valley Care,Direct therapy,T-13,Therapist,13:00,16:45,Completed
+S-00733,2026-11-13,C-028,Texas Standard Medicaid,Group session,T-06,Therapist,13:00,14:15,Completed
+S-00734,2026-11-13,C-012,Prairie Employer Health,Supervision,B-11,Supervisor,13:15,14:45,Completed
+S-00735,2026-11-13,C-010,Texas Standard Medicaid,Parent training,B-05,Supervisor,13:30,14:30,Completed
+S-00736,2026-11-13,C-033,Gulf Coast Kids Plan,Supervision,B-08,Supervisor,13:30,15:00,Cancelled
+S-00737,2026-11-13,C-038,Pecan Valley Care,Group session,T-26,Therapist,13:30,14:30,Completed
+S-00738,2026-11-13,C-039,Gulf Coast Kids Plan,Parent training,B-04,Supervisor,13:30,14:30,Completed
+S-00739,2026-11-13,C-006,Prairie Employer Health,Direct therapy,T-02,Therapist,14:00,17:30,Completed
+S-00740,2026-11-13,C-036,Prairie Employer Health,Direct therapy,T-32,Therapist,14:15,17:30,Completed
+S-00741,2026-11-13,C-002,Pecan Valley Care,Group session,T-35,Therapist,14:30,16:00,Completed
+S-00742,2026-11-13,C-024,Prairie Employer Health,Parent training,B-07,Supervisor,14:45,15:45,Completed
+S-00743,2026-11-13,C-028,Texas Standard Medicaid,Parent training,B-11,Supervisor,14:45,15:45,Completed
+S-00744,2026-11-13,C-030,Prairie Employer Health,Supervision,B-05,Supervisor,15:00,16:00,Completed
+S-00745,2026-11-13,C-001,Bluebonnet Health Plan,Parent training,B-02,Supervisor,15:30,16:30,Completed
+S-00746,2026-11-13,C-002,Pecan Valley Care,Parent training,B-09,Supervisor,16:15,17:15,Completed
+S-00747,2026-11-13,C-018,Prairie Employer Health,Parent training,B-01,Supervisor,16:15,17:15,Completed
+S-00748,2026-11-13,C-023,Hill Country Commercial,Group session,T-41,Therapist,16:15,17:45,Completed
+S-00749,2026-11-13,C-001,Bluebonnet Health Plan,Group session,T-24,Therapist,16:30,17:45,Completed
+S-00750,2026-11-13,C-037,Bluebonnet Health Plan,Parent training,B-02,Supervisor,16:30,17:30,Completed
+S-00751,2026-11-13,C-025,Bluebonnet Health Plan,Group session,T-18,Therapist,16:45,18:00,Completed
+S-00752,2026-11-13,C-033,Gulf Coast Kids Plan,Group session,T-16,Therapist,16:45,18:00,Completed
+S-00753,2026-11-13,C-034,Texas Standard Medicaid,Group session,T-27,Therapist,16:45,18:00,Completed
+S-00754,2026-11-13,C-005,Hill Country Commercial,Parent training,B-06,Supervisor,17:15,18:15,Completed
+S-00755,2026-11-13,C-011,Hill Country Commercial,Group session,T-44,Therapist,17:30,19:00,Completed
+S-00756,2026-11-13,C-022,Texas Standard Medicaid,Group session,T-30,Therapist,17:30,18:45,Completed
+S-00757,2026-11-13,C-030,Prairie Employer Health,Parent training,B-01,Supervisor,17:30,18:30,Completed
+S-00758,2026-11-13,C-023,Hill Country Commercial,Parent training,B-12,Supervisor,17:45,18:45,Completed
+S-00759,2026-11-16,C-002,Pecan Valley Care,Direct therapy,T-19,Therapist,08:00,11:45,Completed
+S-00760,2026-11-16,C-005,Hill Country Commercial,Direct therapy,T-40,Therapist,08:00,13:00,Completed
+S-00761,2026-11-16,C-016,Texas Standard Medicaid,Direct therapy,T-27,Therapist,08:00,11:30,Completed
+S-00762,2026-11-16,C-017,Hill Country Commercial,Direct therapy,T-34,Therapist,08:00,15:00,Completed
+S-00763,2026-11-16,C-035,Hill Country Commercial,Direct therapy,T-25,Therapist,08:00,13:15,Completed
+S-00764,2026-11-16,C-008,Pecan Valley Care,Direct therapy,T-16,Therapist,08:15,14:30,Completed
+S-00765,2026-11-16,C-011,Hill Country Commercial,Direct therapy,T-37,Therapist,08:15,13:00,Completed
+S-00766,2026-11-16,C-016,Texas Standard Medicaid,Supervision,B-07,Supervisor,08:15,09:15,Completed
+S-00767,2026-11-16,C-018,Prairie Employer Health,Direct therapy,T-41,Therapist,08:15,14:45,Completed
+S-00768,2026-11-16,C-021,Gulf Coast Kids Plan,Direct therapy,T-17,Therapist,08:15,10:30,Completed
+S-00769,2026-11-16,C-029,Hill Country Commercial,Direct therapy,T-28,Therapist,08:15,16:15,Completed
+S-00770,2026-11-16,C-009,Gulf Coast Kids Plan,Supervision,B-08,Supervisor,08:30,09:30,Completed
+S-00771,2026-11-16,C-009,Gulf Coast Kids Plan,Direct therapy,T-23,Therapist,08:30,13:15,Completed
+S-00772,2026-11-16,C-025,Bluebonnet Health Plan,Direct therapy,T-45,Therapist,08:30,15:15,Completed
+S-00773,2026-11-16,C-027,Gulf Coast Kids Plan,Direct therapy,T-14,Therapist,08:30,11:30,Completed
+S-00774,2026-11-16,C-034,Texas Standard Medicaid,Direct therapy,T-18,Therapist,08:30,13:45,Completed
+S-00775,2026-11-16,C-001,Bluebonnet Health Plan,Direct therapy,T-12,Therapist,08:45,13:30,Completed
+S-00776,2026-11-16,C-025,Bluebonnet Health Plan,Supervision,B-04,Supervisor,08:45,09:45,Completed
+S-00777,2026-11-16,C-028,Texas Standard Medicaid,Direct therapy,T-21,Therapist,08:45,13:45,Completed
+S-00778,2026-11-16,C-030,Prairie Employer Health,Direct therapy,T-35,Therapist,08:45,16:45,Completed
+S-00779,2026-11-16,C-033,Gulf Coast Kids Plan,Direct therapy,T-11,Therapist,08:45,11:45,Completed
+S-00780,2026-11-16,C-010,Texas Standard Medicaid,Direct therapy,T-30,Therapist,09:00,11:30,Completed
+S-00781,2026-11-16,C-012,Prairie Employer Health,Supervision,B-11,Supervisor,09:00,10:00,Completed
+S-00782,2026-11-16,C-012,Prairie Employer Health,Direct therapy,T-44,Therapist,09:00,15:15,Completed
+S-00783,2026-11-16,C-019,Bluebonnet Health Plan,Direct therapy,T-03,Therapist,09:00,15:15,Completed
+S-00784,2026-11-16,C-021,Gulf Coast Kids Plan,Supervision,B-09,Supervisor,09:00,10:00,Completed
+S-00785,2026-11-16,C-039,Gulf Coast Kids Plan,Direct therapy,T-08,Therapist,09:00,13:45,Completed
+S-00786,2026-11-16,C-020,Pecan Valley Care,Direct therapy,T-10,Therapist,09:15,13:15,Completed
+S-00787,2026-11-16,C-027,Gulf Coast Kids Plan,Supervision,B-03,Supervisor,09:15,10:45,Completed
+S-00788,2026-11-16,C-029,Hill Country Commercial,Supervision,B-12,Supervisor,09:15,10:45,Completed
+S-00789,2026-11-16,C-037,Bluebonnet Health Plan,Direct therapy,T-39,Therapist,09:15,12:30,Completed
+S-00790,2026-11-16,C-040,Texas Standard Medicaid,Direct therapy,T-15,Therapist,09:15,15:30,Completed
+S-00791,2026-11-16,C-010,Texas Standard Medicaid,Supervision,B-01,Supervisor,09:30,10:30,Completed
+S-00792,2026-11-16,C-032,Pecan Valley Care,Direct therapy,T-04,Therapist,09:30,11:30,Completed
+S-00793,2026-11-16,C-004,Texas Standard Medicaid,Direct therapy,T-33,Therapist,09:45,15:30,Completed
+S-00794,2026-11-16,C-015,Gulf Coast Kids Plan,Direct therapy,T-20,Therapist,09:45,13:45,Completed
+S-00795,2026-11-16,C-023,Hill Country Commercial,Direct therapy,T-31,Therapist,09:45,12:15,Completed
+S-00796,2026-11-16,C-024,Prairie Employer Health,Direct therapy,T-38,Therapist,09:45,12:30,Completed
+S-00797,2026-11-16,C-031,Bluebonnet Health Plan,Direct therapy,T-42,Therapist,09:45,17:00,Completed
+S-00798,2026-11-16,C-035,Hill Country Commercial,Supervision,B-06,Supervisor,09:45,10:45,Completed
+S-00799,2026-11-16,C-003,Gulf Coast Kids Plan,Direct therapy,T-26,Therapist,10:00,17:00,Completed
+S-00800,2026-11-16,C-022,Texas Standard Medicaid,Direct therapy,T-24,Therapist,10:00,15:30,Completed
+S-00801,2026-11-16,C-002,Pecan Valley Care,Supervision,B-09,Supervisor,10:15,11:45,Completed
+S-00802,2026-11-16,C-030,Prairie Employer Health,Supervision,B-05,Supervisor,10:15,11:45,Completed
+S-00803,2026-11-16,C-033,Gulf Coast Kids Plan,Supervision,B-08,Supervisor,10:15,11:15,Completed
+S-00804,2026-11-16,C-039,Gulf Coast Kids Plan,Supervision,B-10,Supervisor,10:15,12:15,Completed
+S-00805,2026-11-16,C-015,Gulf Coast Kids Plan,Supervision,B-02,Supervisor,10:30,12:00,Completed
+S-00806,2026-11-16,C-023,Hill Country Commercial,Supervision,B-07,Supervisor,10:45,12:15,Completed
+S-00807,2026-11-16,C-021,Gulf Coast Kids Plan,Direct therapy,T-17,Therapist,11:00,13:30,Cancelled
+S-00808,2026-11-16,C-034,Texas Standard Medicaid,Supervision,B-01,Supervisor,11:00,13:00,Completed
+S-00809,2026-11-16,C-011,Hill Country Commercial,Supervision,B-06,Supervisor,11:30,12:30,Completed
+S-00810,2026-11-16,C-032,Pecan Valley Care,Direct therapy,T-04,Therapist,11:45,14:30,Completed
+S-00811,2026-11-16,C-027,Gulf Coast Kids Plan,Parent training,B-04,Supervisor,12:00,13:00,Completed
+S-00812,2026-11-16,C-010,Texas Standard Medicaid,Parent training,B-05,Supervisor,12:15,13:15,Completed
+S-00813,2026-11-16,C-023,Hill Country Commercial,Direct therapy,T-31,Therapist,12:15,14:30,Cancelled
+S-00814,2026-11-16,C-005,Hill Country Commercial,Direct therapy,T-40,Therapist,13:00,16:00,Completed
+S-00815,2026-11-16,C-011,Hill Country Commercial,Direct therapy,T-37,Therapist,13:00,16:45,Completed
+S-00816,2026-11-16,C-024,Prairie Employer Health,Group session,T-07,Therapist,13:15,14:15,Completed
+S-00817,2026-11-16,C-001,Bluebonnet Health Plan,Direct therapy,T-12,Therapist,13:30,18:00,Completed
+S-00818,2026-11-16,C-035,Hill Country Commercial,Parent training,B-12,Supervisor,13:30,14:30,Completed
+S-00819,2026-11-16,C-009,Gulf Coast Kids Plan,Group session,T-22,Therapist,13:45,14:45,Completed
+S-00820,2026-11-16,C-020,Pecan Valley Care,Direct therapy,T-10,Therapist,13:45,16:30,Completed
+S-00821,2026-11-16,C-039,Gulf Coast Kids Plan,Parent training,B-04,Supervisor,14:15,15:15,Completed
+S-00822,2026-11-16,C-035,Hill Country Commercial,Group session,T-38,Therapist,14:30,15:30,Completed
+S-00823,2026-11-16,C-018,Prairie Employer Health,Group session,T-31,Therapist,15:15,16:45,Completed
+S-00824,2026-11-16,C-025,Bluebonnet Health Plan,Group session,T-18,Therapist,15:15,16:15,Completed
+S-00825,2026-11-16,C-032,Pecan Valley Care,Parent training,B-03,Supervisor,15:15,16:15,Completed
+S-00826,2026-11-16,C-004,Texas Standard Medicaid,Group session,T-13,Therapist,15:30,16:45,Completed
+S-00827,2026-11-16,C-017,Hill Country Commercial,Parent training,B-06,Supervisor,15:45,16:45,Completed
+S-00828,2026-11-16,C-019,Bluebonnet Health Plan,Parent training,B-08,Supervisor,15:45,16:45,Completed
+S-00829,2026-11-16,C-040,Texas Standard Medicaid,Parent training,B-11,Supervisor,16:00,17:00,Completed
+S-00830,2026-11-16,C-025,Bluebonnet Health Plan,Parent training,B-02,Supervisor,16:45,17:45,Completed
+S-00831,2026-11-16,C-029,Hill Country Commercial,Parent training,B-06,Supervisor,17:00,18:00,Completed
+S-00832,2026-11-16,C-030,Prairie Employer Health,Parent training,B-01,Supervisor,17:00,18:00,Completed
+S-00833,2026-11-16,C-040,Texas Standard Medicaid,Group session,T-03,Therapist,17:15,18:30,Completed
+S-00834,2026-11-17,C-029,Hill Country Commercial,Direct therapy,T-28,Therapist,08:00,15:45,Completed
+S-00835,2026-11-17,C-031,Bluebonnet Health Plan,Direct therapy,T-42,Therapist,08:00,15:15,Completed
+S-00836,2026-11-17,C-035,Hill Country Commercial,Direct therapy,T-25,Therapist,08:00,12:00,Completed
+S-00837,2026-11-17,C-010,Texas Standard Medicaid,Direct therapy,T-30,Therapist,08:15,10:30,Completed
+S-00838,2026-11-17,C-023,Hill Country Commercial,Direct therapy,T-31,Therapist,08:15,11:30,Completed
+S-00839,2026-11-17,C-027,Gulf Coast Kids Plan,Direct therapy,T-14,Therapist,08:15,16:00,Completed
+S-00840,2026-11-17,C-030,Prairie Employer Health,Direct therapy,T-35,Therapist,08:15,16:00,Completed
+S-00841,2026-11-17,C-036,Prairie Employer Health,Direct therapy,T-32,Therapist,08:15,14:30,Completed
+S-00842,2026-11-17,C-039,Gulf Coast Kids Plan,Direct therapy,T-08,Therapist,08:15,12:00,Completed
+S-00843,2026-11-17,C-007,Bluebonnet Health Plan,Direct therapy,T-09,Therapist,08:30,16:30,Completed
+S-00844,2026-11-17,C-014,Pecan Valley Care,Direct therapy,T-13,Therapist,08:30,16:30,Completed
+S-00845,2026-11-17,C-040,Texas Standard Medicaid,Direct therapy,T-15,Therapist,08:30,12:15,Completed
+S-00846,2026-11-17,C-023,Hill Country Commercial,Supervision,B-06,Supervisor,08:45,10:15,Completed
+S-00847,2026-11-17,C-001,Bluebonnet Health Plan,Direct therapy,T-12,Therapist,09:00,11:00,Completed
+S-00848,2026-11-17,C-009,Gulf Coast Kids Plan,Direct therapy,T-23,Therapist,09:00,11:45,Completed
+S-00849,2026-11-17,C-012,Prairie Employer Health,Direct therapy,T-44,Therapist,09:00,16:00,Completed
+S-00850,2026-11-17,C-016,Texas Standard Medicaid,Direct therapy,T-27,Therapist,09:00,11:30,Completed
+S-00851,2026-11-17,C-017,Hill Country Commercial,Direct therapy,T-34,Therapist,09:00,13:00,Completed
+S-00852,2026-11-17,C-020,Pecan Valley Care,Direct therapy,T-10,Therapist,09:00,14:45,Completed
+S-00853,2026-11-17,C-028,Texas Standard Medicaid,Direct therapy,T-22,Therapist,09:00,17:00,Completed
+S-00854,2026-11-17,C-003,Gulf Coast Kids Plan,Direct therapy,T-26,Therapist,09:15,14:30,Completed
+S-00855,2026-11-17,C-009,Gulf Coast Kids Plan,Supervision,B-08,Supervisor,09:15,10:15,Completed
+S-00856,2026-11-17,C-018,Prairie Employer Health,Direct therapy,T-41,Therapist,09:15,17:15,Completed
+S-00857,2026-11-17,C-022,Texas Standard Medicaid,Direct therapy,T-24,Therapist,09:15,11:45,Completed
+S-00858,2026-11-17,C-032,Pecan Valley Care,Direct therapy,T-04,Therapist,09:15,12:45,Completed
+S-00859,2026-11-17,C-034,Texas Standard Medicaid,Direct therapy,T-18,Therapist,09:15,12:30,Completed
+S-00860,2026-11-17,C-039,Gulf Coast Kids Plan,Supervision,B-02,Supervisor,09:15,10:15,Completed
+S-00861,2026-11-17,C-004,Texas Standard Medicaid,Direct therapy,T-33,Therapist,09:30,15:15,Completed
+S-00862,2026-11-17,C-011,Hill Country Commercial,Direct therapy,T-37,Therapist,09:30,16:30,Completed
+S-00863,2026-11-17,C-033,Gulf Coast Kids Plan,Direct therapy,T-11,Therapist,09:30,13:00,Completed
+S-00864,2026-11-17,C-005,Hill Country Commercial,Direct therapy,T-40,Therapist,09:45,17:30,Completed
+S-00865,2026-11-17,C-013,Bluebonnet Health Plan,Direct therapy,T-06,Therapist,09:45,13:15,Completed
+S-00866,2026-11-17,C-015,Gulf Coast Kids Plan,Direct therapy,T-20,Therapist,09:45,16:45,Completed
+S-00867,2026-11-17,C-019,Bluebonnet Health Plan,Direct therapy,T-03,Therapist,09:45,14:45,Completed
+S-00868,2026-11-17,C-001,Bluebonnet Health Plan,Supervision,B-04,Supervisor,10:00,11:00,Completed
+S-00869,2026-11-17,C-006,Prairie Employer Health,Direct therapy,T-02,Therapist,10:00,17:00,Completed
+S-00870,2026-11-17,C-036,Prairie Employer Health,Supervision,B-11,Supervisor,10:00,11:00,Completed
+S-00871,2026-11-17,C-020,Pecan Valley Care,Supervision,B-03,Supervisor,10:15,11:45,Completed
+S-00872,2026-11-17,C-013,Bluebonnet Health Plan,Supervision,B-05,Supervisor,10:30,11:30,Completed
+S-00873,2026-11-17,C-001,Bluebonnet Health Plan,Direct therapy,T-12,Therapist,11:00,14:00,Completed
+S-00874,2026-11-17,C-007,Bluebonnet Health Plan,Supervision,B-10,Supervisor,11:00,13:00,Completed
+S-00875,2026-11-17,C-030,Prairie Employer Health,Supervision,B-07,Supervisor,11:00,12:30,Completed
+S-00876,2026-11-17,C-005,Hill Country Commercial,Supervision,B-12,Supervisor,11:15,12:15,Completed
+S-00877,2026-11-17,C-032,Pecan Valley Care,Supervision,B-04,Supervisor,11:30,12:30,Completed
+S-00878,2026-11-17,C-003,Gulf Coast Kids Plan,Supervision,B-02,Supervisor,11:45,12:45,Completed
+S-00879,2026-11-17,C-016,Texas Standard Medicaid,Direct therapy,T-27,Therapist,12:00,15:15,Completed
+S-00880,2026-11-17,C-023,Hill Country Commercial,Direct therapy,T-31,Therapist,12:00,14:00,Completed
+S-00881,2026-11-17,C-039,Gulf Coast Kids Plan,Group session,T-38,Therapist,12:00,13:00,Completed
+S-00882,2026-11-17,C-011,Hill Country Commercial,Supervision,B-06,Supervisor,12:15,13:45,Completed
+S-00883,2026-11-17,C-012,Prairie Employer Health,Supervision,B-11,Supervisor,12:15,14:15,Completed
+S-00884,2026-11-17,C-022,Texas Standard Medicaid,Direct therapy,T-24,Therapist,12:30,15:00,Completed
+S-00885,2026-11-17,C-034,Texas Standard Medicaid,Direct therapy,T-18,Therapist,12:30,16:30,Completed
+S-00886,2026-11-17,C-035,Hill Country Commercial,Direct therapy,T-25,Therapist,12:30,17:00,Completed
+S-00887,2026-11-17,C-032,Pecan Valley Care,Parent training,B-03,Supervisor,12:45,13:45,Completed
+S-00888,2026-11-17,C-040,Texas Standard Medicaid,Direct therapy,T-15,Therapist,12:45,15:00,Completed
+S-00889,2026-11-17,C-004,Texas Standard Medicaid,Supervision,B-07,Supervisor,13:15,14:15,Completed
+S-00890,2026-11-17,C-006,Prairie Employer Health,Supervision,B-05,Supervisor,13:15,14:15,Completed
+S-00891,2026-11-17,C-013,Bluebonnet Health Plan,Group session,T-21,Therapist,13:15,14:45,Completed
+S-00892,2026-11-17,C-033,Gulf Coast Kids Plan,Group session,T-16,Therapist,13:45,15:00,Completed
+S-00893,2026-11-17,C-028,Texas Standard Medicaid,Supervision,B-07,Supervisor,14:15,15:15,Completed
+S-00894,2026-11-17,C-034,Texas Standard Medicaid,Supervision,B-01,Supervisor,14:15,15:15,Completed
+S-00895,2026-11-17,C-003,Gulf Coast Kids Plan,Parent training,B-04,Supervisor,14:30,15:30,Completed
+S-00896,2026-11-17,C-001,Bluebonnet Health Plan,Parent training,B-02,Supervisor,14:45,15:45,Completed
+S-00897,2026-11-17,C-019,Bluebonnet Health Plan,Direct therapy,T-03,Therapist,14:45,18:30,Completed
+S-00898,2026-11-17,C-018,Prairie Employer Health,Supervision,B-05,Supervisor,15:00,16:00,Completed
+S-00899,2026-11-17,C-020,Pecan Valley Care,Parent training,B-03,Supervisor,15:30,16:30,Completed
+S-00900,2026-11-17,C-004,Texas Standard Medicaid,Parent training,B-11,Supervisor,15:45,16:45,Completed
+S-00901,2026-11-17,C-029,Hill Country Commercial,Parent training,B-06,Supervisor,16:00,17:00,Completed
+S-00902,2026-11-17,C-012,Prairie Employer Health,Parent training,B-07,Supervisor,16:15,17:15,Completed
+S-00903,2026-11-17,C-030,Prairie Employer Health,Parent training,B-01,Supervisor,16:15,17:15,Completed
+S-00904,2026-11-17,C-011,Hill Country Commercial,Parent training,B-12,Supervisor,16:45,17:45,Completed
+S-00905,2026-11-17,C-028,Texas Standard Medicaid,Group session,T-06,Therapist,17:00,18:15,Completed
+S-00906,2026-11-17,C-006,Prairie Employer Health,Parent training,B-01,Supervisor,17:15,18:15,Completed
+S-00907,2026-11-17,C-029,Hill Country Commercial,Group session,T-17,Therapist,17:15,18:45,Completed
+S-00908,2026-11-17,C-034,Texas Standard Medicaid,Group session,T-27,Therapist,17:15,18:30,Completed
+S-00909,2026-11-18,C-011,Hill Country Commercial,Direct therapy,T-37,Therapist,08:00,16:00,Completed
+S-00910,2026-11-18,C-012,Prairie Employer Health,Direct therapy,T-44,Therapist,08:00,11:45,Completed
+S-00911,2026-11-18,C-019,Bluebonnet Health Plan,Direct therapy,T-03,Therapist,08:00,15:00,Completed
+S-00912,2026-11-18,C-027,Gulf Coast Kids Plan,Direct therapy,T-14,Therapist,08:00,11:30,Completed
+S-00913,2026-11-18,C-005,Hill Country Commercial,Direct therapy,T-40,Therapist,08:15,11:45,Cancelled
+S-00914,2026-11-18,C-020,Pecan Valley Care,Direct therapy,T-10,Therapist,08:15,14:30,Completed
+S-00915,2026-11-18,C-001,Bluebonnet Health Plan,Direct therapy,T-12,Therapist,08:30,10:30,Completed
+S-00916,2026-11-18,C-001,Bluebonnet Health Plan,Supervision,B-04,Supervisor,08:30,10:30,Completed
+S-00917,2026-11-18,C-004,Texas Standard Medicaid,Direct therapy,T-33,Therapist,08:30,15:45,Completed
+S-00918,2026-11-18,C-008,Pecan Valley Care,Direct therapy,T-16,Therapist,08:30,16:30,Completed
+S-00919,2026-11-18,C-014,Pecan Valley Care,Direct therapy,T-13,Therapist,08:30,14:00,Completed
+S-00920,2026-11-18,C-024,Prairie Employer Health,Direct therapy,T-38,Therapist,08:30,15:15,Completed
+S-00921,2026-11-18,C-025,Bluebonnet Health Plan,Direct therapy,T-45,Therapist,08:30,12:45,Completed
+S-00922,2026-11-18,C-032,Pecan Valley Care,Direct therapy,T-04,Therapist,08:30,15:45,Completed
+S-00923,2026-11-18,C-033,Gulf Coast Kids Plan,Direct therapy,T-11,Therapist,08:30,10:45,Completed
+S-00924,2026-11-18,C-002,Pecan Valley Care,Direct therapy,T-19,Therapist,08:45,13:15,Completed
+S-00925,2026-11-18,C-009,Gulf Coast Kids Plan,Direct therapy,T-23,Therapist,08:45,10:45,Completed
+S-00926,2026-11-18,C-013,Bluebonnet Health Plan,Direct therapy,T-06,Therapist,08:45,12:45,Completed
+S-00927,2026-11-18,C-018,Prairie Employer Health,Direct therapy,T-41,Therapist,08:45,16:45,Completed
+S-00928,2026-11-18,C-027,Gulf Coast Kids Plan,Supervision,B-02,Supervisor,08:45,09:45,Completed
+S-00929,2026-11-18,C-037,Bluebonnet Health Plan,Direct therapy,T-39,Therapist,08:45,16:45,Completed
+S-00930,2026-11-18,C-038,Pecan Valley Care,Direct therapy,T-01,Therapist,08:45,12:45,Completed
+S-00931,2026-11-18,C-016,Texas Standard Medicaid,Direct therapy,T-27,Therapist,09:00,13:45,Completed
+S-00932,2026-11-18,C-020,Pecan Valley Care,Supervision,B-03,Supervisor,09:00,10:00,Completed
+S-00933,2026-11-18,C-022,Texas Standard Medicaid,Direct therapy,T-24,Therapist,09:00,16:00,Completed
+S-00934,2026-11-18,C-035,Hill Country Commercial,Direct therapy,T-25,Therapist,09:00,14:00,Completed
+S-00935,2026-11-18,C-039,Gulf Coast Kids Plan,Direct therapy,T-08,Therapist,09:00,15:00,Completed
+S-00936,2026-11-18,C-003,Gulf Coast Kids Plan,Direct therapy,T-26,Therapist,09:15,16:15,Completed
+S-00937,2026-11-18,C-005,Hill Country Commercial,Supervision,B-12,Supervisor,09:15,10:15,Cancelled
+S-00938,2026-11-18,C-023,Hill Country Commercial,Direct therapy,T-31,Therapist,09:15,15:45,Completed
+S-00939,2026-11-18,C-026,Pecan Valley Care,Direct therapy,T-07,Therapist,09:15,13:00,Completed
+S-00940,2026-11-18,C-030,Prairie Employer Health,Direct therapy,T-35,Therapist,09:15,17:00,Completed
+S-00941,2026-11-18,C-033,Gulf Coast Kids Plan,Supervision,B-09,Supervisor,09:15,10:15,Completed
+S-00942,2026-11-18,C-006,Prairie Employer Health,Direct therapy,T-02,Therapist,09:30,17:30,Completed
+S-00943,2026-11-18,C-007,Bluebonnet Health Plan,Direct therapy,T-09,Therapist,09:30,11:45,Completed
+S-00944,2026-11-18,C-017,Hill Country Commercial,Direct therapy,T-34,Therapist,09:30,14:00,Completed
+S-00945,2026-11-18,C-022,Texas Standard Medicaid,Supervision,B-01,Supervisor,09:30,10:30,Completed
+S-00946,2026-11-18,C-028,Texas Standard Medicaid,Direct therapy,T-21,Therapist,09:30,12:30,Completed
+S-00947,2026-11-18,C-036,Prairie Employer Health,Direct therapy,T-32,Therapist,09:30,13:15,Completed
+S-00948,2026-11-18,C-015,Gulf Coast Kids Plan,Direct therapy,T-20,Therapist,09:45,17:45,Completed
+S-00949,2026-11-18,C-025,Bluebonnet Health Plan,Supervision,B-05,Supervisor,09:45,11:15,Completed
+S-00950,2026-11-18,C-029,Hill Country Commercial,Direct therapy,T-28,Therapist,09:45,13:45,Completed
+S-00951,2026-11-18,C-040,Texas Standard Medicaid,Direct therapy,T-15,Therapist,09:45,17:45,Completed
+S-00952,2026-11-18,C-007,Bluebonnet Health Plan,Supervision,B-10,Supervisor,10:00,11:00,Completed
+S-00953,2026-11-18,C-024,Prairie Employer Health,Supervision,B-11,Supervisor,10:00,11:00,Completed
+S-00954,2026-11-18,C-028,Texas Standard Medicaid,Supervision,B-08,Supervisor,10:00,11:30,Completed
+S-00955,2026-11-18,C-031,Bluebonnet Health Plan,Direct therapy,T-42,Therapist,10:00,12:15,Completed
+S-00956,2026-11-18,C-034,Texas Standard Medicaid,Direct therapy,T-18,Therapist,10:00,14:45,Completed
+S-00957,2026-11-18,C-026,Pecan Valley Care,Supervision,B-12,Supervisor,10:30,12:30,Completed
+S-00958,2026-11-18,C-033,Gulf Coast Kids Plan,Direct therapy,T-11,Therapist,10:45,15:30,Completed
+S-00959,2026-11-18,C-038,Pecan Valley Care,Supervision,B-01,Supervisor,10:45,12:15,Completed
+S-00960,2026-11-18,C-004,Texas Standard Medicaid,Supervision,B-07,Supervisor,11:00,12:00,Completed
+S-00961,2026-11-18,C-003,Gulf Coast Kids Plan,Supervision,B-02,Supervisor,11:15,12:15,Completed
+S-00962,2026-11-18,C-009,Gulf Coast Kids Plan,Group session,T-22,Therapist,11:15,12:15,Completed
+S-00963,2026-11-18,C-005,Hill Country Commercial,Direct therapy,T-40,Therapist,11:45,16:15,Completed
+S-00964,2026-11-18,C-030,Prairie Employer Health,Supervision,B-06,Supervisor,11:45,12:45,Completed
+S-00965,2026-11-18,C-006,Prairie Employer Health,Supervision,B-05,Supervisor,12:00,13:00,Completed
+S-00966,2026-11-18,C-014,Pecan Valley Care,Supervision,B-09,Supervisor,12:00,13:00,Completed
+S-00967,2026-11-18,C-031,Bluebonnet Health Plan,Direct therapy,T-42,Therapist,12:30,14:30,Completed
+S-00968,2026-11-18,C-017,Hill Country Commercial,Supervision,B-12,Supervisor,12:45,13:45,Completed
+S-00969,2026-11-18,C-023,Hill Country Commercial,Supervision,B-06,Supervisor,12:45,13:45,Completed
+S-00970,2026-11-18,C-025,Bluebonnet Health Plan,Parent training,B-02,Supervisor,12:45,13:45,Completed
+S-00971,2026-11-18,C-038,Pecan Valley Care,Group session,T-29,Therapist,13:00,14:00,Completed
+S-00972,2026-11-18,C-034,Texas Standard Medicaid,Supervision,B-01,Supervisor,13:30,14:30,Completed
+S-00973,2026-11-18,C-002,Pecan Valley Care,Direct therapy,T-19,Therapist,13:45,18:30,Completed
+S-00974,2026-11-18,C-036,Prairie Employer Health,Direct therapy,T-32,Therapist,13:45,16:15,Completed
+S-00975,2026-11-18,C-029,Hill Country Commercial,Direct therapy,T-28,Therapist,14:15,16:15,Completed
+S-00976,2026-11-18,C-035,Hill Country Commercial,Direct therapy,T-25,Therapist,14:15,16:15,Completed
+S-00977,2026-11-18,C-020,Pecan Valley Care,Group session,T-08,Therapist,15:00,16:30,Completed
+S-00978,2026-11-18,C-019,Bluebonnet Health Plan,Direct therapy,T-03,Therapist,15:15,17:45,Cancelled
+S-00979,2026-11-18,C-039,Gulf Coast Kids Plan,Parent training,B-04,Supervisor,15:15,16:15,Completed
+S-00980,2026-11-18,C-033,Gulf Coast Kids Plan,Parent training,B-10,Supervisor,15:45,16:45,Completed
+S-00981,2026-11-18,C-022,Texas Standard Medicaid,Group session,T-30,Therapist,16:00,17:30,Completed
+S-00982,2026-11-18,C-004,Texas Standard Medicaid,Parent training,B-11,Supervisor,16:15,17:15,Completed
+S-00983,2026-11-18,C-011,Hill Country Commercial,Group session,T-44,Therapist,16:30,17:30,Completed
+S-00984,2026-11-18,C-036,Prairie Employer Health,Group session,T-04,Therapist,16:30,18:00,Completed
+S-00985,2026-11-18,C-003,Gulf Coast Kids Plan,Parent training,B-04,Supervisor,16:45,17:45,Completed
+S-00986,2026-11-18,C-033,Gulf Coast Kids Plan,Group session,T-16,Therapist,16:45,18:00,Completed
+S-00987,2026-11-18,C-029,Hill Country Commercial,Group session,T-17,Therapist,17:00,18:15,Completed
+S-00988,2026-11-18,C-035,Hill Country Commercial,Group session,T-38,Therapist,17:00,18:30,Completed
+S-00989,2026-11-18,C-037,Bluebonnet Health Plan,Parent training,B-03,Supervisor,17:00,18:00,Completed
+S-00990,2026-11-18,C-008,Pecan Valley Care,Group session,T-11,Therapist,17:15,18:45,Completed
+S-00991,2026-11-18,C-022,Texas Standard Medicaid,Parent training,B-05,Supervisor,17:30,18:30,Completed
+S-00992,2026-11-18,C-011,Hill Country Commercial,Parent training,B-12,Supervisor,17:45,18:45,Completed
+S-00993,2026-11-18,C-015,Gulf Coast Kids Plan,Supervision,B-02,Supervisor,17:45,18:45,Cancelled
+S-00994,2026-11-19,C-012,Prairie Employer Health,Direct therapy,T-44,Therapist,08:00,15:30,Completed
+S-00995,2026-11-19,C-014,Pecan Valley Care,Direct therapy,T-13,Therapist,08:00,12:45,Completed
+S-00996,2026-11-19,C-015,Gulf Coast Kids Plan,Direct therapy,T-20,Therapist,08:00,10:45,Completed
+S-00997,2026-11-19,C-019,Bluebonnet Health Plan,Direct therapy,T-03,Therapist,08:00,14:45,Completed
+S-00998,2026-11-19,C-022,Texas Standard Medicaid,Direct therapy,T-24,Therapist,08:00,15:00,Completed
+S-00999,2026-11-19,C-001,Bluebonnet Health Plan,Direct therapy,T-12,Therapist,08:15,14:45,Completed
+S-01000,2026-11-19,C-005,Hill Country Commercial,Direct therapy,T-40,Therapist,08:15,15:15,Completed
+S-01001,2026-11-19,C-008,Pecan Valley Care,Direct therapy,T-16,Therapist,08:15,10:15,Completed
+S-01002,2026-11-19,C-010,Texas Standard Medicaid,Supervision,B-01,Supervisor,08:15,09:45,Completed
+S-01003,2026-11-19,C-010,Texas Standard Medicaid,Direct therapy,T-30,Therapist,08:15,15:00,Completed
+S-01004,2026-11-19,C-027,Gulf Coast Kids Plan,Direct therapy,T-14,Therapist,08:15,15:15,Completed
+S-01005,2026-11-19,C-029,Hill Country Commercial,Direct therapy,T-28,Therapist,08:15,12:15,Completed
+S-01006,2026-11-19,C-007,Bluebonnet Health Plan,Direct therapy,T-09,Therapist,08:30,16:30,Completed
+S-01007,2026-11-19,C-009,Gulf Coast Kids Plan,Direct therapy,T-23,Therapist,08:30,11:30,Completed
+S-01008,2026-11-19,C-021,Gulf Coast Kids Plan,Direct therapy,T-17,Therapist,08:30,11:00,Completed
+S-01009,2026-11-19,C-037,Bluebonnet Health Plan,Direct therapy,T-39,Therapist,08:30,13:00,Completed
+S-01010,2026-11-19,C-040,Texas Standard Medicaid,Direct therapy,T-18,Therapist,08:30,10:45,Completed
+S-01011,2026-11-19,C-011,Hill Country Commercial,Direct therapy,T-37,Therapist,08:45,16:30,Completed
+S-01012,2026-11-19,C-013,Bluebonnet Health Plan,Direct therapy,T-06,Therapist,08:45,14:00,Completed
+S-01013,2026-11-19,C-021,Gulf Coast Kids Plan,Supervision,B-08,Supervisor,08:45,09:45,Completed
+S-01014,2026-11-19,C-023,Hill Country Commercial,Direct therapy,T-31,Therapist,08:45,14:45,Completed
+S-01015,2026-11-19,C-025,Bluebonnet Health Plan,Direct therapy,T-45,Therapist,08:45,12:00,Completed
+S-01016,2026-11-19,C-040,Texas Standard Medicaid,Supervision,B-07,Supervisor,08:45,10:45,Completed
+S-01017,2026-11-19,C-035,Hill Country Commercial,Direct therapy,T-29,Therapist,09:00,13:15,Completed
+S-01018,2026-11-19,C-039,Gulf Coast Kids Plan,Direct therapy,T-08,Therapist,09:00,17:00,Completed
+S-01019,2026-11-19,C-016,Texas Standard Medicaid,Direct therapy,T-27,Therapist,09:15,14:00,Completed
+S-01020,2026-11-19,C-017,Hill Country Commercial,Direct therapy,T-34,Therapist,09:15,17:00,Completed
+S-01021,2026-11-19,C-031,Bluebonnet Health Plan,Direct therapy,T-42,Therapist,09:15,11:45,Completed
+S-01022,2026-11-19,C-033,Gulf Coast Kids Plan,Direct therapy,T-15,Therapist,09:15,14:00,Completed
+S-01023,2026-11-19,C-006,Prairie Employer Health,Direct therapy,T-02,Therapist,09:30,12:15,Completed
+S-01024,2026-11-19,C-018,Prairie Employer Health,Direct therapy,T-41,Therapist,09:30,15:45,Completed
+S-01025,2026-11-19,C-036,Prairie Employer Health,Direct therapy,T-32,Therapist,09:30,17:15,Completed
+S-01026,2026-11-19,C-038,Pecan Valley Care,Direct therapy,T-01,Therapist,09:30,11:45,Completed
+S-01027,2026-11-19,C-003,Gulf Coast Kids Plan,Direct therapy,T-26,Therapist,09:45,17:00,Completed
+S-01028,2026-11-19,C-028,Texas Standard Medicaid,Direct therapy,T-22,Therapist,09:45,16:30,Completed
+S-01029,2026-11-19,C-034,Texas Standard Medicaid,Direct therapy,T-25,Therapist,09:45,15:30,Completed
+S-01030,2026-11-19,C-013,Bluebonnet Health Plan,Supervision,B-04,Supervisor,10:15,12:15,Completed
+S-01031,2026-11-19,C-035,Hill Country Commercial,Supervision,B-06,Supervisor,10:15,11:15,Completed
+S-01032,2026-11-19,C-012,Prairie Employer Health,Supervision,B-11,Supervisor,10:30,11:30,Completed
+S-01033,2026-11-19,C-019,Bluebonnet Health Plan,Supervision,B-12,Supervisor,10:30,11:30,Completed
+S-01034,2026-11-19,C-033,Gulf Coast Kids Plan,Supervision,B-08,Supervisor,10:30,12:30,Completed
+S-01035,2026-11-19,C-007,Bluebonnet Health Plan,Supervision,B-10,Supervisor,11:00,13:00,Completed
+S-01036,2026-11-19,C-008,Pecan Valley Care,Group session,T-11,Therapist,11:00,12:15,Completed
+S-01037,2026-11-19,C-027,Gulf Coast Kids Plan,Supervision,B-02,Supervisor,11:15,12:15,Completed
+S-01038,2026-11-19,C-040,Texas Standard Medicaid,Parent training,B-01,Supervisor,11:15,12:15,Completed
+S-01039,2026-11-19,C-015,Gulf Coast Kids Plan,Direct therapy,T-20,Therapist,11:30,14:30,Completed
+S-01040,2026-11-19,C-021,Gulf Coast Kids Plan,Group session,T-19,Therapist,11:45,12:45,Completed
+S-01041,2026-11-19,C-038,Pecan Valley Care,Direct therapy,T-01,Therapist,11:45,15:15,Completed
+S-01042,2026-11-19,C-028,Texas Standard Medicaid,Supervision,B-07,Supervisor,12:00,14:00,Completed
+S-01043,2026-11-19,C-029,Hill Country Commercial,Direct therapy,T-28,Therapist,12:15,17:00,Completed
+S-01044,2026-11-19,C-031,Bluebonnet Health Plan,Direct therapy,T-42,Therapist,12:15,16:00,Completed
+S-01045,2026-11-19,C-006,Prairie Employer Health,Direct therapy,T-02,Therapist,12:30,16:15,Cancelled
+S-01046,2026-11-19,C-008,Pecan Valley Care,Parent training,B-03,Supervisor,12:30,13:30,Completed
+S-01047,2026-11-19,C-025,Bluebonnet Health Plan,Group session,T-18,Therapist,12:45,13:45,Completed
+S-01048,2026-11-19,C-014,Pecan Valley Care,Direct therapy,T-13,Therapist,13:15,18:00,Completed
+S-01049,2026-11-19,C-021,Gulf Coast Kids Plan,Parent training,B-10,Supervisor,13:15,14:15,Completed
+S-01050,2026-11-19,C-037,Bluebonnet Health Plan,Parent training,B-02,Supervisor,13:15,14:15,Completed
+S-01051,2026-11-19,C-017,Hill Country Commercial,Supervision,B-12,Supervisor,13:30,14:30,Completed
+S-01052,2026-11-19,C-018,Prairie Employer Health,Supervision,B-05,Supervisor,13:30,14:30,Completed
+S-01053,2026-11-19,C-035,Hill Country Commercial,Group session,T-38,Therapist,13:45,15:15,Completed
+S-01054,2026-11-19,C-025,Bluebonnet Health Plan,Parent training,B-02,Supervisor,14:30,15:30,Completed
+S-01055,2026-11-19,C-033,Gulf Coast Kids Plan,Group session,T-16,Therapist,14:30,15:30,Completed
+S-01056,2026-11-19,C-034,Texas Standard Medicaid,Supervision,B-01,Supervisor,14:30,15:30,Completed
+S-01057,2026-11-19,C-013,Bluebonnet Health Plan,Group session,T-21,Therapist,14:45,15:45,Completed
+S-01058,2026-11-19,C-016,Texas Standard Medicaid,Parent training,B-11,Supervisor,14:45,15:45,Completed
+S-01059,2026-11-19,C-023,Hill Country Commercial,Parent training,B-12,Supervisor,14:45,15:45,Completed
+S-01060,2026-11-19,C-036,Prairie Employer Health,Supervision,B-03,Supervisor,14:45,16:15,Completed
+S-01061,2026-11-19,C-037,Bluebonnet Health Plan,Group session,T-15,Therapist,14:45,16:15,Completed
+S-01062,2026-11-19,C-005,Hill Country Commercial,Group session,T-23,Therapist,15:15,16:15,Completed
+S-01063,2026-11-19,C-010,Texas Standard Medicaid,Parent training,B-05,Supervisor,15:15,16:15,Completed
+S-01064,2026-11-19,C-019,Bluebonnet Health Plan,Direct therapy,T-03,Therapist,15:15,18:00,Cancelled
+S-01065,2026-11-19,C-038,Pecan Valley Care,Parent training,B-09,Supervisor,15:15,16:15,Completed
+S-01066,2026-11-19,C-022,Texas Standard Medicaid,Group session,T-30,Therapist,15:30,17:00,Completed
+S-01067,2026-11-19,C-034,Texas Standard Medicaid,Parent training,B-06,Supervisor,15:30,16:30,Completed
+S-01068,2026-11-19,C-031,Bluebonnet Health Plan,Group session,T-39,Therapist,16:15,17:45,Completed
+S-01069,2026-11-19,C-010,Texas Standard Medicaid,Group session,T-33,Therapist,17:00,18:15,Completed
+S-01070,2026-11-19,C-028,Texas Standard Medicaid,Group session,T-06,Therapist,17:00,18:00,Completed
+S-01071,2026-11-19,C-036,Prairie Employer Health,Group session,T-04,Therapist,17:15,18:15,Completed
+S-01072,2026-11-19,C-003,Gulf Coast Kids Plan,Parent training,B-04,Supervisor,17:45,18:45,Completed
+S-01073,2026-11-19,C-022,Texas Standard Medicaid,Parent training,B-05,Supervisor,17:45,18:45,Completed
+S-01074,2026-11-20,C-031,Bluebonnet Health Plan,Direct therapy,T-42,Therapist,08:00,12:30,Completed
+S-01075,2026-11-20,C-002,Pecan Valley Care,Direct therapy,T-19,Therapist,08:15,12:15,Completed
+S-01076,2026-11-20,C-003,Gulf Coast Kids Plan,Direct therapy,T-26,Therapist,08:15,13:15,Completed
+S-01077,2026-11-20,C-004,Texas Standard Medicaid,Direct therapy,T-33,Therapist,08:15,11:30,Completed
+S-01078,2026-11-20,C-024,Prairie Employer Health,Direct therapy,T-38,Therapist,08:15,16:15,Completed
+S-01079,2026-11-20,C-016,Texas Standard Medicaid,Direct therapy,T-27,Therapist,08:30,13:00,Completed
+S-01080,2026-11-20,C-019,Bluebonnet Health Plan,Supervision,B-10,Supervisor,08:30,10:00,Completed
+S-01081,2026-11-20,C-019,Bluebonnet Health Plan,Direct therapy,T-03,Therapist,08:30,13:00,Completed
+S-01082,2026-11-20,C-026,Pecan Valley Care,Direct therapy,T-07,Therapist,08:30,10:30,Completed
+S-01083,2026-11-20,C-035,Hill Country Commercial,Direct therapy,T-25,Therapist,08:30,14:00,Completed
+S-01084,2026-11-20,C-001,Bluebonnet Health Plan,Supervision,B-04,Supervisor,08:45,09:45,Completed
+S-01085,2026-11-20,C-001,Bluebonnet Health Plan,Direct therapy,T-12,Therapist,08:45,14:15,Completed
+S-01086,2026-11-20,C-004,Texas Standard Medicaid,Supervision,B-07,Supervisor,08:45,09:45,Completed
+S-01087,2026-11-20,C-009,Gulf Coast Kids Plan,Direct therapy,T-23,Therapist,08:45,13:30,Completed
+S-01088,2026-11-20,C-020,Pecan Valley Care,Direct therapy,T-10,Therapist,08:45,13:00,Completed
+S-01089,2026-11-20,C-022,Texas Standard Medicaid,Direct therapy,T-24,Therapist,08:45,12:00,Completed
+S-01090,2026-11-20,C-038,Pecan Valley Care,Direct therapy,T-01,Therapist,08:45,15:45,Completed
+S-01091,2026-11-20,C-039,Gulf Coast Kids Plan,Direct therapy,T-08,Therapist,08:45,12:15,Completed
+S-01092,2026-11-20,C-040,Texas Standard Medicaid,Direct therapy,T-15,Therapist,08:45,12:00,Completed
+S-01093,2026-11-20,C-011,Hill Country Commercial,Direct therapy,T-37,Therapist,09:00,15:30,Completed
+S-01094,2026-11-20,C-013,Bluebonnet Health Plan,Direct therapy,T-06,Therapist,09:00,15:45,Completed
+S-01095,2026-11-20,C-022,Texas Standard Medicaid,Supervision,B-01,Supervisor,09:00,10:30,Completed
+S-01096,2026-11-20,C-009,Gulf Coast Kids Plan,Supervision,B-08,Supervisor,09:15,10:15,Completed
+S-01097,2026-11-20,C-008,Pecan Valley Care,Direct therapy,T-16,Therapist,09:30,13:15,Completed
+S-01098,2026-11-20,C-012,Prairie Employer Health,Direct therapy,T-44,Therapist,09:30,13:15,Completed
+S-01099,2026-11-20,C-015,Gulf Coast Kids Plan,Direct therapy,T-20,Therapist,09:30,13:00,Completed
+S-01100,2026-11-20,C-017,Hill Country Commercial,Direct therapy,T-34,Therapist,09:30,16:00,Completed
+S-01101,2026-11-20,C-018,Prairie Employer Health,Direct therapy,T-41,Therapist,09:45,16:45,Completed
+S-01102,2026-11-20,C-029,Hill Country Commercial,Direct therapy,T-28,Therapist,09:45,13:45,Completed
+S-01103,2026-11-20,C-032,Pecan Valley Care,Direct therapy,T-04,Therapist,09:45,12:00,Completed
+S-01104,2026-11-20,C-033,Gulf Coast Kids Plan,Direct therapy,T-13,Therapist,09:45,16:00,Completed
+S-01105,2026-11-20,C-037,Bluebonnet Health Plan,Direct therapy,T-40,Therapist,09:45,17:15,Completed
+S-01106,2026-11-20,C-023,Hill Country Commercial,Direct therapy,T-31,Therapist,10:00,12:45,Completed
+S-01107,2026-11-20,C-030,Prairie Employer Health,Supervision,B-05,Supervisor,10:00,12:00,Completed
+S-01108,2026-11-20,C-030,Prairie Employer Health,Direct therapy,T-35,Therapist,10:00,14:30,Completed
+S-01109,2026-11-20,C-002,Pecan Valley Care,Supervision,B-09,Supervisor,10:30,11:30,Completed
+S-01110,2026-11-20,C-011,Hill Country Commercial,Supervision,B-06,Supervisor,10:30,12:00,Completed
+S-01111,2026-11-20,C-023,Hill Country Commercial,Supervision,B-07,Supervisor,10:30,12:30,Completed
+S-01112,2026-11-20,C-013,Bluebonnet Health Plan,Supervision,B-04,Supervisor,11:15,12:15,Completed
+S-01113,2026-11-20,C-033,Gulf Coast Kids Plan,Supervision,B-08,Supervisor,11:15,12:15,Completed
+S-01114,2026-11-20,C-015,Gulf Coast Kids Plan,Supervision,B-02,Supervisor,11:30,12:30,Completed
+S-01115,2026-11-20,C-035,Hill Country Commercial,Supervision,B-10,Supervisor,11:30,13:00,Completed
+S-01116,2026-11-20,C-012,Prairie Employer Health,Supervision,B-11,Supervisor,11:45,12:45,Completed
+S-01117,2026-11-20,C-040,Texas Standard Medicaid,Group session,T-04,Therapist,12:00,13:00,Completed
+S-01118,2026-11-20,C-002,Pecan Valley Care,Parent training,B-09,Supervisor,12:15,13:15,Completed
+S-01119,2026-11-20,C-022,Texas Standard Medicaid,Parent training,B-06,Supervisor,12:30,13:30,Completed
+S-01120,2026-11-20,C-039,Gulf Coast Kids Plan,Supervision,B-02,Supervisor,12:45,13:45,Cancelled
+S-01121,2026-11-20,C-039,Gulf Coast Kids Plan,Direct therapy,T-08,Therapist,12:45,15:45,Completed
+S-01122,2026-11-20,C-017,Hill Country Commercial,Supervision,B-12,Supervisor,13:00,14:30,Completed
+S-01123,2026-11-20,C-019,Bluebonnet Health Plan,Group session,T-42,Therapist,13:00,14:00,Completed
+S-01124,2026-11-20,C-020,Pecan Valley Care,Direct therapy,T-11,Therapist,13:00,16:30,Completed
+S-01125,2026-11-20,C-008,Pecan Valley Care,Direct therapy,T-16,Therapist,13:15,17:30,Completed
+S-01126,2026-11-20,C-018,Prairie Employer Health,Supervision,B-05,Supervisor,13:15,15:15,Completed
+S-01127,2026-11-20,C-031,Bluebonnet Health Plan,Direct therapy,T-43,Therapist,13:15,16:15,Completed
+S-01128,2026-11-20,C-003,Gulf Coast Kids Plan,Direct therapy,T-26,Therapist,13:30,17:15,Completed
+S-01129,2026-11-20,C-016,Texas Standard Medicaid,Group session,T-09,Therapist,13:30,15:00,Completed
+S-01130,2026-11-20,C-023,Hill Country Commercial,Direct therapy,T-31,Therapist,13:30,18:15,Completed
+S-01131,2026-11-20,C-009,Gulf Coast Kids Plan,Parent training,B-10,Supervisor,13:45,14:45,Completed
+S-01132,2026-11-20,C-012,Prairie Employer Health,Parent training,B-07,Supervisor,14:00,15:00,Completed
+S-01133,2026-11-20,C-029,Hill Country Commercial,Direct therapy,T-28,Therapist,14:00,16:15,Completed
+S-01134,2026-11-20,C-001,Bluebonnet Health Plan,Direct therapy,T-12,Therapist,14:30,16:30,Cancelled
+S-01135,2026-11-20,C-030,Prairie Employer Health,Parent training,B-01,Supervisor,14:30,15:30,Completed
+S-01136,2026-11-20,C-035,Hill Country Commercial,Parent training,B-12,Supervisor,14:30,15:30,Completed
+S-01137,2026-11-20,C-012,Prairie Employer Health,Group session,T-10,Therapist,15:30,16:45,Completed
+S-01138,2026-11-20,C-038,Pecan Valley Care,Group session,T-27,Therapist,15:45,16:45,Completed
+S-01139,2026-11-20,C-039,Gulf Coast Kids Plan,Parent training,B-04,Supervisor,15:45,16:45,Completed
+S-01140,2026-11-20,C-011,Hill Country Commercial,Parent training,B-12,Supervisor,16:15,17:15,Completed
+S-01141,2026-11-20,C-013,Bluebonnet Health Plan,Parent training,B-02,Supervisor,16:15,17:15,Completed
+S-01142,2026-11-20,C-020,Pecan Valley Care,Group session,T-08,Therapist,16:30,18:00,Completed
+S-01143,2026-11-20,C-024,Prairie Employer Health,Parent training,B-07,Supervisor,16:45,17:45,Completed
+S-01144,2026-11-20,C-031,Bluebonnet Health Plan,Group session,T-39,Therapist,16:45,18:00,Completed
+S-01145,2026-11-20,C-038,Pecan Valley Care,Parent training,B-09,Supervisor,17:00,18:00,Completed
+S-01146,2026-11-20,C-018,Prairie Employer Health,Parent training,B-01,Supervisor,17:15,18:15,Completed
+S-01147,2026-11-20,C-008,Pecan Valley Care,Group session,T-11,Therapist,17:30,18:30,Completed
+S-01148,2026-11-20,C-037,Bluebonnet Health Plan,Group session,T-15,Therapist,17:30,18:45,Completed
+S-01149,2026-11-23,C-013,Bluebonnet Health Plan,Direct therapy,T-06,Therapist,08:00,10:15,Completed
+S-01150,2026-11-23,C-028,Texas Standard Medicaid,Direct therapy,T-21,Therapist,08:00,11:15,Completed
+S-01151,2026-11-23,C-006,Prairie Employer Health,Direct therapy,T-02,Therapist,08:15,15:00,Completed
+S-01152,2026-11-23,C-018,Prairie Employer Health,Direct therapy,T-41,Therapist,08:15,14:15,Completed
+S-01153,2026-11-23,C-035,Hill Country Commercial,Direct therapy,T-25,Therapist,08:15,16:15,Completed
+S-01154,2026-11-23,C-001,Bluebonnet Health Plan,Direct therapy,T-12,Therapist,08:30,14:45,Completed
+S-01155,2026-11-23,C-015,Gulf Coast Kids Plan,Direct therapy,T-20,Therapist,08:30,13:15,Completed
+S-01156,2026-11-23,C-016,Texas Standard Medicaid,Direct therapy,T-27,Therapist,08:30,15:30,Completed
+S-01157,2026-11-23,C-023,Hill Country Commercial,Direct therapy,T-32,Therapist,08:30,15:15,Completed
+S-01158,2026-11-23,C-024,Prairie Employer Health,Direct therapy,T-38,Therapist,08:30,11:30,Completed
+S-01159,2026-11-23,C-029,Hill Country Commercial,Direct therapy,T-28,Therapist,08:30,14:45,Completed
+S-01160,2026-11-23,C-030,Prairie Employer Health,Direct therapy,T-35,Therapist,08:30,11:30,Completed
+S-01161,2026-11-23,C-011,Hill Country Commercial,Direct therapy,T-37,Therapist,08:45,11:45,Completed
+S-01162,2026-11-23,C-012,Prairie Employer Health,Direct therapy,T-44,Therapist,08:45,16:15,Completed
+S-01163,2026-11-23,C-020,Pecan Valley Care,Direct therapy,T-10,Therapist,08:45,12:15,Completed
+S-01164,2026-11-23,C-021,Gulf Coast Kids Plan,Direct therapy,T-17,Therapist,08:45,13:15,Completed
+S-01165,2026-11-23,C-027,Gulf Coast Kids Plan,Direct therapy,T-14,Therapist,08:45,15:30,Completed
+S-01166,2026-11-23,C-037,Bluebonnet Health Plan,Direct therapy,T-39,Therapist,08:45,13:15,Completed
+S-01167,2026-11-23,C-002,Pecan Valley Care,Direct therapy,T-19,Therapist,09:00,11:45,Completed
+S-01168,2026-11-23,C-017,Hill Country Commercial,Direct therapy,T-34,Therapist,09:00,16:30,Completed
+S-01169,2026-11-23,C-025,Bluebonnet Health Plan,Direct therapy,T-45,Therapist,09:00,11:30,Completed
+S-01170,2026-11-23,C-004,Texas Standard Medicaid,Direct therapy,T-33,Therapist,09:15,17:15,Completed
+S-01171,2026-11-23,C-007,Bluebonnet Health Plan,Direct therapy,T-09,Therapist,09:15,16:15,Completed
+S-01172,2026-11-23,C-031,Bluebonnet Health Plan,Direct therapy,T-42,Therapist,09:15,12:00,Completed
+S-01173,2026-11-23,C-034,Texas Standard Medicaid,Supervision,B-01,Supervisor,09:15,10:15,Completed
+S-01174,2026-11-23,C-034,Texas Standard Medicaid,Direct therapy,T-22,Therapist,09:15,17:15,Completed
+S-01175,2026-11-23,C-036,Prairie Employer Health,Direct therapy,T-36,Therapist,09:15,17:15,Completed
+S-01176,2026-11-23,C-010,Texas Standard Medicaid,Direct therapy,T-30,Therapist,09:30,13:15,Completed
+S-01177,2026-11-23,C-018,Prairie Employer Health,Supervision,B-05,Supervisor,09:30,11:30,Completed
+S-01178,2026-11-23,C-024,Prairie Employer Health,Supervision,B-11,Supervisor,09:30,11:00,Completed
+S-01179,2026-11-23,C-032,Pecan Valley Care,Direct therapy,T-04,Therapist,09:30,13:00,Completed
+S-01180,2026-11-23,C-038,Pecan Valley Care,Direct therapy,T-01,Therapist,09:30,11:45,Completed
+S-01181,2026-11-23,C-008,Pecan Valley Care,Direct therapy,T-16,Therapist,09:45,13:45,Completed
+S-01182,2026-11-23,C-014,Pecan Valley Care,Direct therapy,T-13,Therapist,09:45,12:15,Completed
+S-01183,2026-11-23,C-019,Bluebonnet Health Plan,Direct therapy,T-03,Therapist,09:45,12:45,Completed
+S-01184,2026-11-23,C-033,Gulf Coast Kids Plan,Direct therapy,T-11,Therapist,09:45,12:00,Completed
+S-01185,2026-11-23,C-038,Pecan Valley Care,Supervision,B-09,Supervisor,09:45,10:45,Completed
+S-01186,2026-11-23,C-004,Texas Standard Medicaid,Supervision,B-07,Supervisor,10:00,11:00,Completed
+S-01187,2026-11-23,C-005,Hill Country Commercial,Direct therapy,T-40,Therapist,10:00,15:15,Completed
+S-01188,2026-11-23,C-008,Pecan Valley Care,Supervision,B-03,Supervisor,10:15,11:45,Completed
+S-01189,2026-11-23,C-013,Bluebonnet Health Plan,Direct therapy,T-06,Therapist,10:15,14:00,Completed
+S-01190,2026-11-23,C-021,Gulf Coast Kids Plan,Supervision,B-08,Supervisor,10:15,11:15,Completed
+S-01191,2026-11-23,C-010,Texas Standard Medicaid,Supervision,B-01,Supervisor,10:30,11:30,Completed
+S-01192,2026-11-23,C-023,Hill Country Commercial,Supervision,B-06,Supervisor,10:30,12:00,Completed
+S-01193,2026-11-23,C-031,Bluebonnet Health Plan,Supervision,B-10,Supervisor,10:30,11:30,Completed
+S-01194,2026-11-23,C-032,Pecan Valley Care,Supervision,B-12,Supervisor,10:30,11:30,Completed
+S-01195,2026-11-23,C-014,Pecan Valley Care,Supervision,B-09,Supervisor,10:45,11:45,Completed
+S-01196,2026-11-23,C-020,Pecan Valley Care,Supervision,B-04,Supervisor,11:00,12:00,Completed
+S-01197,2026-11-23,C-028,Texas Standard Medicaid,Direct therapy,T-21,Therapist,11:15,13:15,Completed
+S-01198,2026-11-23,C-017,Hill Country Commercial,Supervision,B-12,Supervisor,11:30,12:30,Completed
+S-01199,2026-11-23,C-025,Bluebonnet Health Plan,Direct therapy,T-45,Therapist,11:30,15:45,Completed
+S-01200,2026-11-23,C-030,Prairie Employer Health,Direct therapy,T-35,Therapist,11:30,15:15,Completed
+S-01201,2026-11-23,C-038,Pecan Valley Care,Parent training,B-09,Supervisor,11:45,12:45,Completed
+S-01202,2026-11-23,C-033,Gulf Coast Kids Plan,Direct therapy,T-11,Therapist,12:00,14:00,Completed
+S-01203,2026-11-23,C-014,Pecan Valley Care,Direct therapy,T-13,Therapist,12:15,15:00,Completed
+S-01204,2026-11-23,C-011,Hill Country Commercial,Direct therapy,T-37,Therapist,12:30,16:45,Completed
+S-01205,2026-11-23,C-033,Gulf Coast Kids Plan,Supervision,B-08,Supervisor,12:30,14:00,Completed
+S-01206,2026-11-23,C-035,Hill Country Commercial,Supervision,B-06,Supervisor,12:30,14:00,Completed
+S-01207,2026-11-23,C-038,Pecan Valley Care,Group session,T-26,Therapist,12:45,14:15,Completed
+S-01208,2026-11-23,C-016,Texas Standard Medicaid,Supervision,B-07,Supervisor,13:00,14:00,Completed
+S-01209,2026-11-23,C-019,Bluebonnet Health Plan,Direct therapy,T-03,Therapist,13:00,15:15,Completed
+S-01210,2026-11-23,C-012,Prairie Employer Health,Supervision,B-11,Supervisor,13:15,14:15,Completed
+S-01211,2026-11-23,C-021,Gulf Coast Kids Plan,Parent training,B-10,Supervisor,13:15,14:15,Completed
+S-01212,2026-11-23,C-028,Texas Standard Medicaid,Group session,T-07,Therapist,13:15,14:30,Completed
+S-01213,2026-11-23,C-013,Bluebonnet Health Plan,Parent training,B-02,Supervisor,14:00,15:00,Completed
+S-01214,2026-11-23,C-015,Gulf Coast Kids Plan,Direct therapy,T-20,Therapist,14:00,19:00,Completed
+S-01215,2026-11-23,C-033,Gulf Coast Kids Plan,Parent training,B-12,Supervisor,14:00,15:00,Completed
+S-01216,2026-11-23,C-036,Prairie Employer Health,Supervision,B-01,Supervisor,14:00,15:00,Completed
+S-01217,2026-11-23,C-018,Prairie Employer Health,Group session,T-31,Therapist,14:30,16:00,Completed
+S-01218,2026-11-23,C-030,Prairie Employer Health,Parent training,B-01,Supervisor,15:15,16:15,Completed
+S-01219,2026-11-23,C-001,Bluebonnet Health Plan,Group session,T-24,Therapist,15:30,16:45,Completed
+S-01220,2026-11-23,C-016,Texas Standard Medicaid,Parent training,B-11,Supervisor,15:30,16:30,Completed
+S-01221,2026-11-23,C-027,Gulf Coast Kids Plan,Group session,T-40,Therapist,15:30,16:30,Completed
+S-01222,2026-11-23,C-005,Hill Country Commercial,Group session,T-23,Therapist,15:45,16:45,Completed
+S-01223,2026-11-23,C-023,Hill Country Commercial,Parent training,B-12,Supervisor,16:00,17:00,Completed
+S-01224,2026-11-23,C-025,Bluebonnet Health Plan,Group session,T-18,Therapist,16:00,17:00,Completed
+S-01225,2026-11-23,C-011,Hill Country Commercial,Group session,T-44,Therapist,16:45,18:00,Completed
+S-01226,2026-11-23,C-016,Texas Standard Medicaid,Supervision,B-07,Supervisor,17:00,18:30,Cancelled
+S-01227,2026-11-23,C-030,Prairie Employer Health,Group session,T-28,Therapist,17:00,18:30,Completed
+S-01228,2026-11-23,C-004,Texas Standard Medicaid,Group session,T-12,Therapist,17:15,18:15,Cancelled
+S-01229,2026-11-23,C-036,Prairie Employer Health,Group session,T-04,Therapist,17:15,18:45,Completed
+S-01230,2026-11-23,C-034,Texas Standard Medicaid,Parent training,B-05,Supervisor,18:00,19:00,Completed
+S-01231,2026-11-24,C-012,Prairie Employer Health,Direct therapy,T-44,Therapist,08:00,15:00,Completed
+S-01232,2026-11-24,C-013,Bluebonnet Health Plan,Direct therapy,T-06,Therapist,08:00,11:15,Completed
+S-01233,2026-11-24,C-026,Pecan Valley Care,Direct therapy,T-07,Therapist,08:00,12:30,Completed
+S-01234,2026-11-24,C-006,Prairie Employer Health,Direct therapy,T-02,Therapist,08:15,11:45,Completed
+S-01235,2026-11-24,C-025,Bluebonnet Health Plan,Direct therapy,T-45,Therapist,08:15,16:15,Completed
+S-01236,2026-11-24,C-028,Texas Standard Medicaid,Direct therapy,T-21,Therapist,08:15,10:30,Completed
+S-01237,2026-11-24,C-029,Hill Country Commercial,Direct therapy,T-28,Therapist,08:15,12:30,Completed
+S-01238,2026-11-24,C-039,Gulf Coast Kids Plan,Direct therapy,T-08,Therapist,08:15,15:15,Completed
+S-01239,2026-11-24,C-006,Prairie Employer Health,Supervision,B-05,Supervisor,08:30,09:30,Completed
+S-01240,2026-11-24,C-007,Bluebonnet Health Plan,Direct therapy,T-09,Therapist,08:30,16:30,Completed
+S-01241,2026-11-24,C-021,Gulf Coast Kids Plan,Direct therapy,T-17,Therapist,08:30,14:45,Completed
+S-01242,2026-11-24,C-024,Prairie Employer Health,Direct therapy,T-38,Therapist,08:30,11:00,Completed
+S-01243,2026-11-24,C-028,Texas Standard Medicaid,Supervision,B-09,Supervisor,08:30,10:00,Completed
+S-01244,2026-11-24,C-033,Gulf Coast Kids Plan,Direct therapy,T-11,Therapist,08:30,15:30,Completed
+S-01245,2026-11-24,C-009,Gulf Coast Kids Plan,Direct therapy,T-23,Therapist,08:45,10:45,Completed
+S-01246,2026-11-24,C-012,Prairie Employer Health,Supervision,B-11,Supervisor,08:45,09:45,Completed
+S-01247,2026-11-24,C-017,Hill Country Commercial,Direct therapy,T-34,Therapist,08:45,13:30,Completed
+S-01248,2026-11-24,C-036,Prairie Employer Health,Direct therapy,T-32,Therapist,08:45,11:30,Completed
+S-01249,2026-11-24,C-001,Bluebonnet Health Plan,Direct therapy,T-12,Therapist,09:00,11:45,Completed
+S-01250,2026-11-24,C-008,Pecan Valley Care,Direct therapy,T-16,Therapist,09:00,13:45,Completed
+S-01251,2026-11-24,C-034,Texas Standard Medicaid,Direct therapy,T-18,Therapist,09:00,13:30,Completed
+S-01252,2026-11-24,C-036,Prairie Employer Health,Supervision,B-03,Supervisor,09:00,11:00,Completed
+S-01253,2026-11-24,C-037,Bluebonnet Health Plan,Direct therapy,T-39,Therapist,09:00,12:00,Completed
+S-01254,2026-11-24,C-014,Pecan Valley Care,Direct therapy,T-13,Therapist,09:15,16:15,Completed
+S-01255,2026-11-24,C-015,Gulf Coast Kids Plan,Direct therapy,T-20,Therapist,09:15,17:15,Completed
+S-01256,2026-11-24,C-020,Pecan Valley Care,Direct therapy,T-10,Therapist,09:15,15:00,Completed
+S-01257,2026-11-24,C-022,Texas Standard Medicaid,Direct therapy,T-25,Therapist,09:15,15:15,Completed
+S-01258,2026-11-24,C-005,Hill Country Commercial,Direct therapy,T-40,Therapist,09:30,13:45,Cancelled
+S-01259,2026-11-24,C-009,Gulf Coast Kids Plan,Supervision,B-08,Supervisor,09:30,10:30,Completed
+S-01260,2026-11-24,C-016,Texas Standard Medicaid,Direct therapy,T-27,Therapist,09:30,11:45,Completed
+S-01261,2026-11-24,C-023,Hill Country Commercial,Direct therapy,T-31,Therapist,09:30,15:30,Completed
+S-01262,2026-11-24,C-024,Prairie Employer Health,Supervision,B-01,Supervisor,09:30,10:30,Completed
+S-01263,2026-11-24,C-027,Gulf Coast Kids Plan,Direct therapy,T-14,Therapist,09:30,11:45,Completed
+S-01264,2026-11-24,C-038,Pecan Valley Care,Direct therapy,T-01,Therapist,09:30,13:00,Completed
+S-01265,2026-11-24,C-005,Hill Country Commercial,Supervision,B-12,Supervisor,09:45,10:45,Cancelled
+S-01266,2026-11-24,C-016,Texas Standard Medicaid,Supervision,B-07,Supervisor,09:45,11:45,Completed
+S-01267,2026-11-24,C-018,Prairie Employer Health,Direct therapy,T-41,Therapist,09:45,15:15,Completed
+S-01268,2026-11-24,C-035,Hill Country Commercial,Direct therapy,T-26,Therapist,09:45,12:00,Completed
+S-01269,2026-11-24,C-011,Hill Country Commercial,Direct therapy,T-37,Therapist,10:00,17:00,Completed
+S-01270,2026-11-24,C-030,Prairie Employer Health,Direct therapy,T-35,Therapist,10:00,17:15,Completed
+S-01271,2026-11-24,C-032,Pecan Valley Care,Direct therapy,T-04,Therapist,10:00,12:15,Completed
+S-01272,2026-11-24,C-029,Hill Country Commercial,Supervision,B-02,Supervisor,10:15,11:15,Completed
+S-01273,2026-11-24,C-018,Prairie Employer Health,Supervision,B-05,Supervisor,10:30,11:30,Completed
+S-01274,2026-11-24,C-037,Bluebonnet Health Plan,Supervision,B-04,Supervisor,10:30,11:30,Completed
+S-01275,2026-11-24,C-039,Gulf Coast Kids Plan,Supervision,B-11,Supervisor,10:45,11:45,Completed
+S-01276,2026-11-24,C-007,Bluebonnet Health Plan,Supervision,B-10,Supervisor,11:00,13:00,Completed
+S-01277,2026-11-24,C-023,Hill Country Commercial,Supervision,B-06,Supervisor,11:00,12:30,Completed
+S-01278,2026-11-24,C-035,Hill Country Commercial,Supervision,B-08,Supervisor,11:00,12:00,Completed
+S-01279,2026-11-24,C-009,Gulf Coast Kids Plan,Direct therapy,T-24,Therapist,11:15,15:00,Completed
+S-01280,2026-11-24,C-036,Prairie Employer Health,Parent training,B-09,Supervisor,11:30,12:30,Completed
+S-01281,2026-11-24,C-024,Prairie Employer Health,Direct therapy,T-38,Therapist,11:45,14:15,Completed
+S-01282,2026-11-24,C-013,Bluebonnet Health Plan,Group session,T-21,Therapist,12:00,13:15,Completed
+S-01283,2026-11-24,C-016,Texas Standard Medicaid,Direct therapy,T-27,Therapist,12:00,14:30,Completed
+S-01284,2026-11-24,C-017,Hill Country Commercial,Supervision,B-12,Supervisor,12:15,13:15,Completed
+S-01285,2026-11-24,C-037,Bluebonnet Health Plan,Parent training,B-02,Supervisor,12:45,13:45,Completed
+S-01286,2026-11-24,C-029,Hill Country Commercial,Direct therapy,T-28,Therapist,13:00,16:45,Completed
+S-01287,2026-11-24,C-005,Hill Country Commercial,Group session,T-23,Therapist,13:45,14:45,Completed
+S-01288,2026-11-24,C-017,Hill Country Commercial,Parent training,B-06,Supervisor,13:45,14:45,Completed
+S-01289,2026-11-24,C-034,Texas Standard Medicaid,Direct therapy,T-18,Therapist,14:15,18:00,Completed
+S-01290,2026-11-24,C-024,Prairie Employer Health,Group session,T-07,Therapist,14:30,15:45,Completed
+S-01291,2026-11-24,C-005,Hill Country Commercial,Parent training,B-06,Supervisor,14:45,15:45,Completed
+S-01292,2026-11-24,C-009,Gulf Coast Kids Plan,Group session,T-22,Therapist,15:00,16:30,Completed
+S-01293,2026-11-24,C-020,Pecan Valley Care,Parent training,B-03,Supervisor,15:15,16:15,Completed
+S-01294,2026-11-24,C-022,Texas Standard Medicaid,Group session,T-30,Therapist,15:30,16:45,Completed
+S-01295,2026-11-24,C-039,Gulf Coast Kids Plan,Parent training,B-04,Supervisor,15:30,16:30,Completed
+S-01296,2026-11-24,C-012,Prairie Employer Health,Group session,T-10,Therapist,15:45,16:45,Completed
+S-01297,2026-11-24,C-014,Pecan Valley Care,Parent training,B-09,Supervisor,16:15,17:15,Completed
+S-01298,2026-11-24,C-025,Bluebonnet Health Plan,Direct therapy,T-45,Therapist,16:30,19:00,Cancelled
+S-01299,2026-11-24,C-012,Prairie Employer Health,Parent training,B-07,Supervisor,17:00,18:00,Completed
+S-01300,2026-11-24,C-015,Gulf Coast Kids Plan,Group session,T-43,Therapist,17:30,18:45,Completed
+S-01301,2026-11-24,C-029,Hill Country Commercial,Parent training,B-06,Supervisor,17:30,18:30,Completed
+S-01302,2026-11-25,C-015,Gulf Coast Kids Plan,Direct therapy,T-20,Therapist,08:00,10:45,Completed
+S-01303,2026-11-25,C-016,Texas Standard Medicaid,Direct therapy,T-27,Therapist,08:00,12:30,Completed
+S-01304,2026-11-25,C-001,Bluebonnet Health Plan,Direct therapy,T-12,Therapist,08:15,12:30,Completed
+S-01305,2026-11-25,C-003,Gulf Coast Kids Plan,Direct therapy,T-26,Therapist,08:15,11:30,Completed
+S-01306,2026-11-25,C-026,Pecan Valley Care,Direct therapy,T-07,Therapist,08:15,11:45,Completed
+S-01307,2026-11-25,C-001,Bluebonnet Health Plan,Supervision,B-04,Supervisor,08:30,09:30,Completed
+S-01308,2026-11-25,C-009,Gulf Coast Kids Plan,Direct therapy,T-23,Therapist,08:30,10:45,Completed
+S-01309,2026-11-25,C-010,Texas Standard Medicaid,Direct therapy,T-30,Therapist,08:30,16:00,Completed
+S-01310,2026-11-25,C-011,Hill Country Commercial,Direct therapy,T-37,Therapist,08:30,12:15,Completed
+S-01311,2026-11-25,C-012,Prairie Employer Health,Direct therapy,T-44,Therapist,08:30,16:30,Completed
+S-01312,2026-11-25,C-016,Texas Standard Medicaid,Supervision,B-07,Supervisor,08:45,09:45,Completed
+S-01313,2026-11-25,C-021,Gulf Coast Kids Plan,Direct therapy,T-17,Therapist,08:45,15:45,Completed
+S-01314,2026-11-25,C-030,Prairie Employer Health,Supervision,B-05,Supervisor,08:45,09:45,Completed
+S-01315,2026-11-25,C-030,Prairie Employer Health,Direct therapy,T-35,Therapist,08:45,12:30,Completed
+S-01316,2026-11-25,C-032,Pecan Valley Care,Direct therapy,T-04,Therapist,08:45,11:15,Completed
+S-01317,2026-11-25,C-038,Pecan Valley Care,Direct therapy,T-01,Therapist,08:45,14:45,Completed
+S-01318,2026-11-25,C-039,Gulf Coast Kids Plan,Direct therapy,T-08,Therapist,08:45,14:15,Completed
+S-01319,2026-11-25,C-004,Texas Standard Medicaid,Direct therapy,T-33,Therapist,09:00,14:15,Completed
+S-01320,2026-11-25,C-020,Pecan Valley Care,Direct therapy,T-10,Therapist,09:00,12:15,Completed
+S-01321,2026-11-25,C-033,Gulf Coast Kids Plan,Direct therapy,T-11,Therapist,09:00,11:00,Completed
+S-01322,2026-11-25,C-033,Gulf Coast Kids Plan,Supervision,B-08,Supervisor,09:00,11:00,Completed
+S-01323,2026-11-25,C-036,Prairie Employer Health,Direct therapy,T-32,Therapist,09:00,16:00,Completed
+S-01324,2026-11-25,C-017,Hill Country Commercial,Direct therapy,T-34,Therapist,09:15,16:15,Completed
+S-01325,2026-11-25,C-019,Bluebonnet Health Plan,Direct therapy,T-03,Therapist,09:15,14:45,Completed
+S-01326,2026-11-25,C-020,Pecan Valley Care,Supervision,B-03,Supervisor,09:15,11:15,Completed
+S-01327,2026-11-25,C-023,Hill Country Commercial,Direct therapy,T-31,Therapist,09:15,17:15,Completed
+S-01328,2026-11-25,C-002,Pecan Valley Care,Direct therapy,T-19,Therapist,09:30,16:30,Completed
+S-01329,2026-11-25,C-007,Bluebonnet Health Plan,Direct therapy,T-09,Therapist,09:30,14:30,Completed
+S-01330,2026-11-25,C-008,Pecan Valley Care,Direct therapy,T-16,Therapist,09:30,16:45,Completed
+S-01331,2026-11-25,C-027,Gulf Coast Kids Plan,Direct therapy,T-14,Therapist,09:30,12:30,Completed
+S-01332,2026-11-25,C-040,Texas Standard Medicaid,Direct therapy,T-15,Therapist,09:30,15:30,Completed
+S-01333,2026-11-25,C-035,Hill Country Commercial,Direct therapy,T-25,Therapist,09:45,17:00,Completed
+S-01334,2026-11-25,C-005,Hill Country Commercial,Direct therapy,T-40,Therapist,10:00,13:30,Completed
+S-01335,2026-11-25,C-013,Bluebonnet Health Plan,Direct therapy,T-06,Therapist,10:00,17:00,Completed
+S-01336,2026-11-25,C-022,Texas Standard Medicaid,Direct therapy,T-24,Therapist,10:00,14:00,Completed
+S-01337,2026-11-25,C-028,Texas Standard Medicaid,Direct therapy,T-21,Therapist,10:00,18:00,Completed
+S-01338,2026-11-25,C-037,Bluebonnet Health Plan,Direct therapy,T-39,Therapist,10:00,14:00,Completed
+S-01339,2026-11-25,C-004,Texas Standard Medicaid,Supervision,B-07,Supervisor,10:30,11:30,Completed
+S-01340,2026-11-25,C-009,Gulf Coast Kids Plan,Group session,T-22,Therapist,10:45,12:15,Completed
+S-01341,2026-11-25,C-011,Hill Country Commercial,Supervision,B-06,Supervisor,10:45,11:45,Completed
+S-01342,2026-11-25,C-003,Gulf Coast Kids Plan,Supervision,B-02,Supervisor,11:30,13:00,Completed
+S-01343,2026-11-25,C-003,Gulf Coast Kids Plan,Direct therapy,T-26,Therapist,11:30,13:45,Completed
+S-01344,2026-11-25,C-015,Gulf Coast Kids Plan,Direct therapy,T-20,Therapist,11:30,15:30,Completed
+S-01345,2026-11-25,C-032,Pecan Valley Care,Direct therapy,T-04,Therapist,11:30,15:00,Completed
+S-01346,2026-11-25,C-026,Pecan Valley Care,Direct therapy,T-07,Therapist,11:45,15:15,Cancelled
+S-01347,2026-11-25,C-017,Hill Country Commercial,Supervision,B-12,Supervisor,12:15,13:15,Completed
+S-01348,2026-11-25,C-038,Pecan Valley Care,Supervision,B-09,Supervisor,12:15,13:45,Completed
+S-01349,2026-11-25,C-007,Bluebonnet Health Plan,Supervision,B-10,Supervisor,12:30,13:30,Completed
+S-01350,2026-11-25,C-013,Bluebonnet Health Plan,Supervision,B-04,Supervisor,12:30,14:00,Completed
+S-01351,2026-11-25,C-037,Bluebonnet Health Plan,Supervision,B-05,Supervisor,12:45,13:45,Completed
+S-01352,2026-11-25,C-020,Pecan Valley Care,Parent training,B-03,Supervisor,13:00,14:00,Completed
+S-01353,2026-11-25,C-030,Prairie Employer Health,Group session,T-28,Therapist,13:15,14:45,Completed
+S-01354,2026-11-25,C-005,Hill Country Commercial,Direct therapy,T-40,Therapist,14:15,18:30,Completed
+S-01355,2026-11-25,C-039,Gulf Coast Kids Plan,Direct therapy,T-08,Therapist,14:45,16:45,Cancelled
+S-01356,2026-11-25,C-007,Bluebonnet Health Plan,Parent training,B-08,Supervisor,15:00,16:00,Completed
+S-01357,2026-11-25,C-015,Gulf Coast Kids Plan,Group session,T-43,Therapist,16:00,17:30,Completed
+S-01358,2026-11-25,C-021,Gulf Coast Kids Plan,Parent training,B-10,Supervisor,16:00,17:00,Completed
+S-01359,2026-11-25,C-010,Texas Standard Medicaid,Parent training,B-05,Supervisor,16:15,17:15,Completed
+S-01360,2026-11-25,C-017,Hill Country Commercial,Parent training,B-06,Supervisor,16:30,17:30,Completed
+S-01361,2026-11-25,C-035,Hill Country Commercial,Group session,T-38,Therapist,17:15,18:30,Completed
+S-01362,2026-11-25,C-015,Gulf Coast Kids Plan,Parent training,B-04,Supervisor,17:30,18:30,Completed
+S-01363,2026-11-26,C-012,Prairie Employer Health,Direct therapy,T-44,Therapist,08:00,13:00,Completed
+S-01364,2026-11-26,C-019,Bluebonnet Health Plan,Direct therapy,T-03,Therapist,08:00,15:00,Completed
+S-01365,2026-11-26,C-032,Pecan Valley Care,Direct therapy,T-04,Therapist,08:00,12:30,Completed
+S-01366,2026-11-26,C-037,Bluebonnet Health Plan,Direct therapy,T-39,Therapist,08:00,13:00,Completed
+S-01367,2026-11-26,C-016,Texas Standard Medicaid,Direct therapy,T-27,Therapist,08:15,12:00,Completed
+S-01368,2026-11-26,C-021,Gulf Coast Kids Plan,Direct therapy,T-17,Therapist,08:15,16:15,Completed
+S-01369,2026-11-26,C-036,Prairie Employer Health,Direct therapy,T-32,Therapist,08:15,11:00,Completed
+S-01370,2026-11-26,C-007,Bluebonnet Health Plan,Direct therapy,T-09,Therapist,08:30,16:30,Completed
+S-01371,2026-11-26,C-020,Pecan Valley Care,Direct therapy,T-10,Therapist,08:30,10:45,Completed
+S-01372,2026-11-26,C-030,Prairie Employer Health,Direct therapy,T-35,Therapist,08:30,15:30,Completed
+S-01373,2026-11-26,C-039,Gulf Coast Kids Plan,Direct therapy,T-12,Therapist,08:30,12:15,Completed
+S-01374,2026-11-26,C-012,Prairie Employer Health,Supervision,B-11,Supervisor,08:45,10:15,Completed
+S-01375,2026-11-26,C-025,Bluebonnet Health Plan,Direct therapy,T-45,Therapist,08:45,12:00,Completed
+S-01376,2026-11-26,C-030,Prairie Employer Health,Supervision,B-05,Supervisor,08:45,10:15,Completed
+S-01377,2026-11-26,C-022,Texas Standard Medicaid,Direct therapy,T-24,Therapist,09:00,11:00,Completed
+S-01378,2026-11-26,C-027,Gulf Coast Kids Plan,Direct therapy,T-14,Therapist,09:00,11:45,Completed
+S-01379,2026-11-26,C-028,Texas Standard Medicaid,Direct therapy,T-21,Therapist,09:00,14:45,Completed
+S-01380,2026-11-26,C-038,Pecan Valley Care,Direct therapy,T-01,Therapist,09:00,11:00,Completed
+S-01381,2026-11-26,C-003,Gulf Coast Kids Plan,Direct therapy,T-26,Therapist,09:15,13:30,Completed
+S-01382,2026-11-26,C-016,Texas Standard Medicaid,Supervision,B-07,Supervisor,09:15,10:15,Completed
+S-01383,2026-11-26,C-017,Hill Country Commercial,Direct therapy,T-34,Therapist,09:15,17:15,Completed
+S-01384,2026-11-26,C-025,Bluebonnet Health Plan,Supervision,B-04,Supervisor,09:15,10:15,Completed
+S-01385,2026-11-26,C-033,Gulf Coast Kids Plan,Direct therapy,T-11,Therapist,09:15,14:45,Completed
+S-01386,2026-11-26,C-035,Hill Country Commercial,Direct therapy,T-25,Therapist,09:15,16:45,Completed
+S-01387,2026-11-26,C-002,Pecan Valley Care,Direct therapy,T-19,Therapist,09:30,14:00,Completed
+S-01388,2026-11-26,C-010,Texas Standard Medicaid,Direct therapy,T-30,Therapist,09:30,11:45,Completed
+S-01389,2026-11-26,C-014,Pecan Valley Care,Direct therapy,T-13,Therapist,09:30,13:30,Completed
+S-01390,2026-11-26,C-029,Hill Country Commercial,Direct therapy,T-28,Therapist,09:30,16:15,Completed
+S-01391,2026-11-26,C-005,Hill Country Commercial,Supervision,B-12,Supervisor,09:45,10:45,Completed
+S-01392,2026-11-26,C-005,Hill Country Commercial,Direct therapy,T-40,Therapist,09:45,17:30,Completed
+S-01393,2026-11-26,C-008,Pecan Valley Care,Direct therapy,T-16,Therapist,09:45,15:30,Completed
+S-01394,2026-11-26,C-011,Hill Country Commercial,Direct therapy,T-37,Therapist,09:45,17:45,Completed
+S-01395,2026-11-26,C-026,Pecan Valley Care,Direct therapy,T-07,Therapist,09:45,12:15,Completed
+S-01396,2026-11-26,C-013,Bluebonnet Health Plan,Direct therapy,T-06,Therapist,10:00,18:00,Completed
+S-01397,2026-11-26,C-034,Texas Standard Medicaid,Direct therapy,T-18,Therapist,10:00,17:00,Completed
+S-01398,2026-11-26,C-010,Texas Standard Medicaid,Supervision,B-01,Supervisor,10:15,11:45,Completed
+S-01399,2026-11-26,C-007,Bluebonnet Health Plan,Supervision,B-10,Supervisor,11:00,13:00,Completed
+S-01400,2026-11-26,C-022,Texas Standard Medicaid,Direct therapy,T-24,Therapist,11:00,13:45,Completed
+S-01401,2026-11-26,C-036,Prairie Employer Health,Direct therapy,T-32,Therapist,11:00,14:15,Completed
+S-01402,2026-11-26,C-038,Pecan Valley Care,Group session,T-29,Therapist,11:00,12:00,Completed
+S-01403,2026-11-26,C-017,Hill Country Commercial,Supervision,B-12,Supervisor,11:30,13:30,Completed
+S-01404,2026-11-26,C-020,Pecan Valley Care,Group session,T-08,Therapist,11:30,13:00,Completed
+S-01405,2026-11-26,C-022,Texas Standard Medicaid,Supervision,B-01,Supervisor,11:45,13:15,Cancelled
+S-01406,2026-11-26,C-019,Bluebonnet Health Plan,Supervision,B-11,Supervisor,12:00,13:30,Completed
+S-01407,2026-11-26,C-008,Pecan Valley Care,Supervision,B-03,Supervisor,12:15,14:15,Completed
+S-01408,2026-11-26,C-025,Bluebonnet Health Plan,Direct therapy,T-45,Therapist,12:15,14:45,Completed
+S-01409,2026-11-26,C-028,Texas Standard Medicaid,Supervision,B-08,Supervisor,12:15,14:15,Completed
+S-01410,2026-11-26,C-032,Pecan Valley Care,Direct therapy,T-04,Therapist,12:30,15:00,Completed
+S-01411,2026-11-26,C-036,Prairie Employer Health,Supervision,B-02,Supervisor,12:30,13:30,Completed
+S-01412,2026-11-26,C-039,Gulf Coast Kids Plan,Group session,T-38,Therapist,12:30,13:45,Completed
+S-01413,2026-11-26,C-026,Pecan Valley Care,Direct therapy,T-07,Therapist,12:45,15:30,Completed
+S-01414,2026-11-26,C-012,Prairie Employer Health,Parent training,B-07,Supervisor,13:00,14:00,Completed
+S-01415,2026-11-26,C-037,Bluebonnet Health Plan,Parent training,B-02,Supervisor,13:30,14:30,Completed
+S-01416,2026-11-26,C-036,Prairie Employer Health,Parent training,B-07,Supervisor,14:15,15:15,Completed
+S-01417,2026-11-26,C-022,Texas Standard Medicaid,Group session,T-30,Therapist,14:30,15:30,Completed
+S-01418,2026-11-26,C-025,Bluebonnet Health Plan,Parent training,B-02,Supervisor,14:45,15:45,Completed
+S-01419,2026-11-26,C-028,Texas Standard Medicaid,Group session,T-08,Therapist,14:45,16:15,Completed
+S-01420,2026-11-26,C-033,Gulf Coast Kids Plan,Parent training,B-10,Supervisor,15:00,16:00,Completed
+S-01421,2026-11-26,C-035,Hill Country Commercial,Supervision,B-06,Supervisor,15:00,16:00,Completed
+S-01422,2026-11-26,C-036,Prairie Employer Health,Group session,T-04,Therapist,15:30,16:45,Completed
+S-01423,2026-11-26,C-008,Pecan Valley Care,Parent training,B-03,Supervisor,16:00,17:00,Completed
+S-01424,2026-11-26,C-034,Texas Standard Medicaid,Parent training,B-05,Supervisor,17:15,18:15,Completed
+S-01425,2026-11-26,C-005,Hill Country Commercial,Parent training,B-06,Supervisor,17:30,18:30,Completed
+S-01426,2026-11-26,C-008,Pecan Valley Care,Group session,T-11,Therapist,17:30,18:45,Completed
+S-01427,2026-11-27,C-004,Texas Standard Medicaid,Direct therapy,T-33,Therapist,08:00,14:15,Completed
+S-01428,2026-11-27,C-013,Bluebonnet Health Plan,Direct therapy,T-06,Therapist,08:00,12:00,Completed
+S-01429,2026-11-27,C-015,Gulf Coast Kids Plan,Direct therapy,T-20,Therapist,08:00,14:45,Completed
+S-01430,2026-11-27,C-016,Texas Standard Medicaid,Direct therapy,T-27,Therapist,08:00,13:00,Completed
+S-01431,2026-11-27,C-018,Prairie Employer Health,Direct therapy,T-41,Therapist,08:00,15:00,Completed
+S-01432,2026-11-27,C-020,Pecan Valley Care,Direct therapy,T-10,Therapist,08:00,15:00,Completed
+S-01433,2026-11-27,C-036,Prairie Employer Health,Direct therapy,T-32,Therapist,08:00,15:45,Completed
+S-01434,2026-11-27,C-031,Bluebonnet Health Plan,Direct therapy,T-42,Therapist,08:15,16:15,Completed
+S-01435,2026-11-27,C-038,Pecan Valley Care,Supervision,B-09,Supervisor,08:15,09:15,Completed
+S-01436,2026-11-27,C-038,Pecan Valley Care,Direct therapy,T-01,Therapist,08:15,12:45,Completed
+S-01437,2026-11-27,C-011,Hill Country Commercial,Direct therapy,T-37,Therapist,08:30,12:30,Completed
+S-01438,2026-11-27,C-022,Texas Standard Medicaid,Direct therapy,T-25,Therapist,08:30,16:30,Completed
+S-01439,2026-11-27,C-039,Gulf Coast Kids Plan,Direct therapy,T-08,Therapist,08:30,13:45,Completed
+S-01440,2026-11-27,C-010,Texas Standard Medicaid,Direct therapy,T-30,Therapist,08:45,11:15,Completed
+S-01441,2026-11-27,C-020,Pecan Valley Care,Supervision,B-03,Supervisor,08:45,09:45,Completed
+S-01442,2026-11-27,C-028,Texas Standard Medicaid,Direct therapy,T-21,Therapist,08:45,15:15,Completed
+S-01443,2026-11-27,C-032,Pecan Valley Care,Direct therapy,T-04,Therapist,08:45,14:15,Completed
+S-01444,2026-11-27,C-037,Bluebonnet Health Plan,Direct therapy,T-39,Therapist,08:45,11:00,Completed
+S-01445,2026-11-27,C-009,Gulf Coast Kids Plan,Direct therapy,T-23,Therapist,09:00,16:00,Completed
+S-01446,2026-11-27,C-012,Prairie Employer Health,Direct therapy,T-44,Therapist,09:00,16:00,Completed
+S-01447,2026-11-27,C-021,Gulf Coast Kids Plan,Direct therapy,T-17,Therapist,09:00,15:15,Completed
+S-01448,2026-11-27,C-033,Gulf Coast Kids Plan,Direct therapy,T-11,Therapist,09:00,14:15,Completed
+S-01449,2026-11-27,C-034,Texas Standard Medicaid,Direct therapy,T-18,Therapist,09:00,15:45,Completed
+S-01450,2026-11-27,C-037,Bluebonnet Health Plan,Supervision,B-05,Supervisor,09:00,10:00,Completed
+S-01451,2026-11-27,C-002,Pecan Valley Care,Direct therapy,T-19,Therapist,09:15,14:30,Completed
+S-01452,2026-11-27,C-008,Pecan Valley Care,Direct therapy,T-16,Therapist,09:15,16:15,Completed
+S-01453,2026-11-27,C-025,Bluebonnet Health Plan,Direct therapy,T-45,Therapist,09:15,14:45,Completed
+S-01454,2026-11-27,C-029,Hill Country Commercial,Direct therapy,T-28,Therapist,09:15,16:15,Completed
+S-01455,2026-11-27,C-006,Prairie Employer Health,Direct therapy,T-02,Therapist,09:30,16:30,Completed
+S-01456,2026-11-27,C-019,Bluebonnet Health Plan,Direct therapy,T-03,Therapist,09:30,12:30,Completed
+S-01457,2026-11-27,C-035,Hill Country Commercial,Direct therapy,T-26,Therapist,09:30,13:30,Completed
+S-01458,2026-11-27,C-040,Texas Standard Medicaid,Direct therapy,T-15,Therapist,09:30,14:15,Completed
+S-01459,2026-11-27,C-007,Bluebonnet Health Plan,Direct therapy,T-09,Therapist,09:45,13:45,Completed
+S-01460,2026-11-27,C-013,Bluebonnet Health Plan,Supervision,B-04,Supervisor,09:45,10:45,Completed
+S-01461,2026-11-27,C-022,Texas Standard Medicaid,Supervision,B-02,Supervisor,09:45,10:45,Completed
+S-01462,2026-11-27,C-030,Prairie Employer Health,Direct therapy,T-35,Therapist,09:45,16:30,Completed
+S-01463,2026-11-27,C-001,Bluebonnet Health Plan,Direct therapy,T-12,Therapist,10:00,12:15,Completed
+S-01464,2026-11-27,C-005,Hill Country Commercial,Direct therapy,T-40,Therapist,10:00,13:15,Completed
+S-01465,2026-11-27,C-023,Hill Country Commercial,Direct therapy,T-31,Therapist,10:00,15:45,Completed
+S-01466,2026-11-27,C-034,Texas Standard Medicaid,Supervision,B-03,Supervisor,10:00,11:00,Completed
+S-01467,2026-11-27,C-035,Hill Country Commercial,Supervision,B-06,Supervisor,10:00,11:00,Completed
+S-01468,2026-11-27,C-010,Texas Standard Medicaid,Supervision,B-01,Supervisor,10:15,11:15,Completed
+S-01469,2026-11-27,C-028,Texas Standard Medicaid,Supervision,B-07,Supervisor,10:15,11:15,Completed
+S-01470,2026-11-27,C-008,Pecan Valley Care,Supervision,B-03,Supervisor,11:00,12:30,Completed
+S-01471,2026-11-27,C-037,Bluebonnet Health Plan,Parent training,B-02,Supervisor,11:00,12:00,Completed
+S-01472,2026-11-27,C-004,Texas Standard Medicaid,Supervision,B-07,Supervisor,11:15,12:45,Completed
+S-01473,2026-11-27,C-023,Hill Country Commercial,Supervision,B-06,Supervisor,11:30,13:30,Completed
+S-01474,2026-11-27,C-013,Bluebonnet Health Plan,Parent training,B-02,Supervisor,12:00,13:00,Completed
+S-01475,2026-11-27,C-019,Bluebonnet Health Plan,Direct therapy,T-03,Therapist,12:30,15:15,Completed
+S-01476,2026-11-27,C-001,Bluebonnet Health Plan,Group session,T-24,Therapist,12:45,14:15,Completed
+S-01477,2026-11-27,C-011,Hill Country Commercial,Parent training,B-12,Supervisor,13:00,14:00,Completed
+S-01478,2026-11-27,C-016,Texas Standard Medicaid,Direct therapy,T-27,Therapist,13:00,16:30,Completed
+S-01479,2026-11-27,C-038,Pecan Valley Care,Parent training,B-09,Supervisor,13:15,14:15,Completed
+S-01480,2026-11-27,C-007,Bluebonnet Health Plan,Direct therapy,T-09,Therapist,13:45,17:30,Completed
+S-01481,2026-11-27,C-039,Gulf Coast Kids Plan,Parent training,B-04,Supervisor,13:45,14:45,Completed
+S-01482,2026-11-27,C-036,Prairie Employer Health,Supervision,B-11,Supervisor,14:00,15:00,Completed
+S-01483,2026-11-27,C-001,Bluebonnet Health Plan,Parent training,B-02,Supervisor,14:15,15:15,Completed
+S-01484,2026-11-27,C-032,Pecan Valley Care,Parent training,B-03,Supervisor,14:15,15:15,Cancelled
+S-01485,2026-11-27,C-015,Gulf Coast Kids Plan,Group session,T-43,Therapist,14:45,16:15,Completed
+S-01486,2026-11-27,C-033,Gulf Coast Kids Plan,Parent training,B-10,Supervisor,14:45,15:45,Completed
+S-01487,2026-11-27,C-004,Texas Standard Medicaid,Group session,T-12,Therapist,15:00,16:15,Completed
+S-01488,2026-11-27,C-030,Prairie Employer Health,Supervision,B-05,Supervisor,15:00,16:00,Completed
+S-01489,2026-11-27,C-039,Gulf Coast Kids Plan,Group session,T-37,Therapist,15:00,16:00,Completed
+S-01490,2026-11-27,C-025,Bluebonnet Health Plan,Parent training,B-02,Supervisor,15:15,16:15,Completed
+S-01491,2026-11-27,C-018,Prairie Employer Health,Group session,T-31,Therapist,15:45,17:15,Completed
+S-01492,2026-11-27,C-012,Prairie Employer Health,Group session,T-10,Therapist,16:00,17:15,Completed
+S-01493,2026-11-27,C-034,Texas Standard Medicaid,Parent training,B-05,Supervisor,16:00,17:00,Completed
+S-01494,2026-11-27,C-025,Bluebonnet Health Plan,Group session,T-18,Therapist,16:15,17:15,Completed
+S-01495,2026-11-27,C-031,Bluebonnet Health Plan,Parent training,B-08,Supervisor,16:15,17:15,Completed
+S-01496,2026-11-27,C-036,Prairie Employer Health,Parent training,B-07,Supervisor,16:15,17:15,Completed
+S-01497,2026-11-27,C-009,Gulf Coast Kids Plan,Group session,T-22,Therapist,16:30,17:45,Completed
+S-01498,2026-11-27,C-030,Prairie Employer Health,Parent training,B-01,Supervisor,16:30,17:30,Completed
+S-01499,2026-11-27,C-022,Texas Standard Medicaid,Group session,T-30,Therapist,16:45,18:15,Completed
+S-01500,2026-11-27,C-016,Texas Standard Medicaid,Direct therapy,T-27,Therapist,17:00,19:00,Cancelled
+S-01501,2026-11-27,C-012,Prairie Employer Health,Parent training,B-07,Supervisor,17:45,18:45,Completed
