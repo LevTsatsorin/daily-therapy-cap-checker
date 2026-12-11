@@ -1,0 +1,63 @@
+import { describe, expect, it } from 'vitest'
+import { formatAmount, formatDate, formatDuration, ruleStatement } from './format'
+
+describe('formatDuration', () => {
+  it.each([
+    [0, '0 min'],
+    [45, '45 min'],
+    [60, '1 h'],
+    [75, '1 h 15 min'],
+    [480, '8 h'],
+    [2085, '34 h 45 min'],
+  ])('%i minutes: %s', (minutes, text) => {
+    expect(formatDuration(minutes)).toBe(text)
+  })
+})
+
+describe('formatAmount', () => {
+  it.each([
+    [0, '$0.00'],
+    [5, '$0.05'],
+    [1167, '$11.67'],
+    [7000, '$70.00'],
+    [243250, '$2,432.50'],
+    [123456789, '$1,234,567.89'],
+  ])('%i cents: %s', (cents, text) => {
+    expect(formatAmount(cents)).toBe(text)
+  })
+})
+
+describe('formatDate', () => {
+  it.each([
+    ['2026-11-02', 'Mon 2 Nov 2026'],
+    ['2026-11-29', 'Sun 29 Nov 2026'],
+    ['2027-01-01', 'Fri 1 Jan 2027'],
+  ])('%s: %s', (date, text) => {
+    expect(formatDate(date)).toBe(text)
+  })
+})
+
+describe('ruleStatement', () => {
+  it('groups plans by rule and names plans with no daily cap', () => {
+    expect(
+      ruleStatement(
+        {
+          'Plan A': { capMinutes: 480, countedServices: ['Direct therapy', 'Supervision'] },
+          'Plan B': { capMinutes: 480, countedServices: ['Direct therapy', 'Supervision'] },
+          'Plan C': { capMinutes: 360, countedServices: ['Direct therapy'] },
+          'Plan D': { capMinutes: null, countedServices: [] },
+        },
+        7000,
+      ),
+    ).toEqual([
+      'Plan A and Plan B have a daily cap of 8 h: the most therapy time the plan pays for one client on one date.',
+      'On these plans only Direct therapy and Supervision count toward the daily cap.',
+      'Plan C has a daily cap of 6 h: the most therapy time the plan pays for one client on one date.',
+      'On this plan only Direct therapy counts toward the daily cap.',
+      'Each session counts in full, so a supervisor’s time inside a therapist’s session counts as well.',
+      'Cancelled sessions do not count.',
+      'Plan D has no daily cap, so client-days on it are never listed, however long.',
+      'Time over the cap is valued at the hourly rate of $70.00.',
+    ])
+  })
+})

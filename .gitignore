@@ -8,3 +8,4 @@ playwright-report/
 *.original.md
 .claude/settings.local.json
 docs/brief.md
+.vitest/
