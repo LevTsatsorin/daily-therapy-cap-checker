@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import type { CapRule } from '../daily-cap'
-import { formatAmount, formatDate, formatDuration, ruleStatement, supervisionNote } from './format'
+import type { CapRule } from '../../daily-cap'
+import { formatAmount, formatDate, formatDuration, ruleStatement, supervisionNote } from '../format'
 
 describe('formatDuration', () => {
   it.each([

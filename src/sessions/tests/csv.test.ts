@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseCsv } from './csv'
+import { parseCsv } from '../csv'
 
 const HEADER = 'session_id,date,client_id,plan,service,provider_id,provider_role,start_time,end_time,status'
 const ROW = 'S-00001,2026-11-02,C-002,Pecan Valley Care,Direct therapy,T-19,Therapist,08:00,15:30,Completed'

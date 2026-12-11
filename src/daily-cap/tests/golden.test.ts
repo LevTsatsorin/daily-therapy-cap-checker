@@ -1,7 +1,7 @@
-import sampleData from '../../data/sessions.csv?raw'
+import sampleData from '../../../data/sessions.csv?raw'
 import { expect, it } from 'vitest'
-import { readScheduleExport } from '../sessions'
-import { checkDailyCap, totalsOverCap } from './index'
+import { readScheduleExport } from '../../sessions'
+import { checkDailyCap, totalsOverCap } from '../index'
 
 it('golden file: the sample data gives 26 client-days, 2085 minutes and 243250 cents over the cap', () => {
   const { days, plansNotChecked } = checkDailyCap(readScheduleExport(sampleData).sessions)
