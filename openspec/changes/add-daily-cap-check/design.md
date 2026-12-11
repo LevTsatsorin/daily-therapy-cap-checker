@@ -30,7 +30,7 @@ src/
 
 `report` → `daily-cap` → `sessions`, through each module's `index.ts` only, enforced by a lint rule. Alternative: layers (`utils/`, `components/`). Rejected: layers hide the business boundary and make an agent load the whole tree.
 
-Inside a module, unit tests sit in `tests/`. `report` keeps `index.tsx` as its entry, one component per file in `components/`, and styles in `styles/` as vanilla-extract `*.css.ts` files with the theme in `styles/theme.css.ts` (`docs/adr/0005`).
+Imports are absolute through the `@/` alias for `src` (`@/sessions`, `@/daily-cap`, `@/report`); relative imports are banned by the same lint rule. Inside a module, unit tests sit in `tests/`. `report` keeps `index.tsx` as its entry, one component per file in `components/`, and styles in `styles/` as vanilla-extract `*.css.ts` files with the theme in `styles/theme.css.ts` (`docs/adr/0005`).
 
 **D2. Data shapes.**
 
