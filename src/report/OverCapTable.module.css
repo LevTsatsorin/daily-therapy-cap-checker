@@ -91,14 +91,14 @@
     font-weight: 600;
   }
 
-  .table .num {
+  .table td.num {
     flex-basis: 100%;
     display: flex;
     justify-content: space-between;
     gap: 1rem;
   }
 
-  .table .num::before {
+  .table td.num::before {
     content: attr(data-label) / '';
     color: var(--muted);
   }
