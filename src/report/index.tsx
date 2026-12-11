@@ -25,6 +25,13 @@ export const Report: FC<ReportProps> = ({ sampleData }) => {
   const [plan, setPlan] = useState(ALL_PLANS)
   const shown = useMemo(() => (plan === ALL_PLANS ? daysOver : daysOver.filter((day) => day.plan === plan)), [daysOver, plan])
   const totals = useMemo(() => totalsOverCap(shown), [shown])
+  const [openDays, setOpenDays] = useState<ReadonlySet<string>>(new Set())
+  const toggleDay = (key: string) =>
+    setOpenDays((open) => {
+      const next = new Set(open)
+      if (!next.delete(key)) next.add(key)
+      return next
+    })
 
   return (
     <main className={page}>
@@ -47,7 +54,12 @@ export const Report: FC<ReportProps> = ({ sampleData }) => {
 
         <Summary totals={totals} />
 
-        <OverCapTable days={shown} caption={plan === ALL_PLANS ? 'Client-days over the cap' : `${plan} client-days over the cap`} />
+        <OverCapTable
+          days={shown}
+          caption={plan === ALL_PLANS ? 'Client-days over the cap' : `${plan} client-days over the cap`}
+          openDays={openDays}
+          onToggle={toggleDay}
+        />
       </section>
     </main>
   )
