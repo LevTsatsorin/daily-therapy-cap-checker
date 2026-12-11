@@ -53,6 +53,11 @@ describe('readScheduleExport', () => {
     expect(readScheduleExport(scheduleExport({ service: 'DIRECT THERAPY' })).sessions).toEqual([SESSION])
   })
 
+  it('extra columns are ignored', () => {
+    const text = `${HEADER},notes\n${Object.values(ROW).join(',')},parent called`
+    expect(readScheduleExport(text)).toEqual({ missingColumns: [], sessions: [SESSION], leftOutRows: [] })
+  })
+
   it('missing column: names the missing column and reads no sessions', () => {
     const text = `${HEADER.replace(',plan,', ',')}\n${Object.values({ ...ROW, plan: '' }).join(',').replace(',,', ',')}`
     expect(readScheduleExport(text)).toEqual({ missingColumns: ['plan'], sessions: [], leftOutRows: [] })

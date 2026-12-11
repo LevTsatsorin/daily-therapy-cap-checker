@@ -11,9 +11,9 @@ Working rules: `CLAUDE.md` → Workflow. Budget: 8 h of own time, 1 h already sp
 ## 2. Counting logic, test-first (budget 1.5 h)
 
 - [x] 2.1 `sessions/`: types (D2) and CSV parser (D5). Check: unit tests for quoted fields, CRLF, byte-order mark, reordered and extra columns.
-- [x] 2.2 `sessions/`: row validation. Check: a unit test per scenario and per rejection reason in `specs/session-import`; `data/sessions.csv` gives 1,501 sessions and 0 problems.
+- [x] 2.2 `sessions/`: row validation. Check: a unit test per scenario and per rejection reason in `specs/session-import`; `data/sessions.csv` gives 1,501 sessions and 0 left-out rows.
 - [x] 2.3 `daily-cap/`: `rules.ts` (D4), the calculation (D3) and amounts in cents. Check: a unit test per scenario in `specs/daily-cap-check`, each seen failing first.
-- [ ] 2.4 Golden test. Check: totals equal the "Correct on the provided data" requirement and the GOLDEN line of `python3 scripts/explore_sessions.py`; `strict-reviewer` returns APPROVED on the pull request.
+- [x] 2.4 Golden test. Check: totals equal the "Correct on the provided data" requirement and the GOLDEN line of `python3 scripts/explore_sessions.py`; `strict-reviewer` returns APPROVED on the pull request.
 
 ## 3. Screen (budget 2 h)
 
