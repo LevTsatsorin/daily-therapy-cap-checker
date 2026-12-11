@@ -1,37 +1,66 @@
 import { type FC, useMemo, useState } from 'react'
 
 import { checkDailyCap, PLAN_RULES, RATE_CENTS_PER_HOUR, totalsOverCap } from '@/daily-cap'
+import { FileChoice } from '@/report/components/FileChoice'
+import { FileNotice } from '@/report/components/FileNotice'
 import { OverCapTable } from '@/report/components/OverCapTable'
 import { ALL_PLANS, PlanFilter } from '@/report/components/PlanFilter'
 import { RuleStatement } from '@/report/components/RuleStatement'
 import { Summary } from '@/report/components/Summary'
-import { ruleStatement, supervisionNote } from '@/report/format'
-import { readScheduleExport } from '@/sessions'
+import {
+  leftOutWarning,
+  missingColumnsMessage,
+  noSessionsInFile,
+  noSessionsRead,
+  nothingOverTheCap,
+  plansNotCheckedNotice,
+  ruleStatement,
+  supervisionNote,
+} from '@/report/format'
+import { readScheduleExport, type ScheduleExport } from '@/sessions'
 
 import '@/report/styles/theme.css'
-import { masthead, page, results, resultsHead, sampleNote } from '@/report/styles/Report.css'
+import { masthead, nothingOver, page, results, resultsHead } from '@/report/styles/Report.css'
 
 const rules = ruleStatement(PLAN_RULES, RATE_CENTS_PER_HOUR)
 const note = supervisionNote(PLAN_RULES)
 
+type ShownFile = { name: string | null; scheduleExport: ScheduleExport }
+
 type ReportProps = { sampleData: string }
 
 export const Report: FC<ReportProps> = ({ sampleData }) => {
-  const daysOver = useMemo(
-    () => checkDailyCap(readScheduleExport(sampleData).sessions).days.filter((day) => day.overMinutes > 0),
-    [sampleData],
-  )
-  const plans = useMemo(() => [...new Set(daysOver.map((day) => day.plan))].sort(), [daysOver])
+  const [file, setFile] = useState<ShownFile>(() => ({ name: null, scheduleExport: readScheduleExport(sampleData) }))
+  const [notRead, setNotRead] = useState<string | null>(null)
   const [plan, setPlan] = useState(ALL_PLANS)
+  const [openDays, setOpenDays] = useState<ReadonlySet<string>>(new Set())
+
+  const check = useMemo(() => checkDailyCap(file.scheduleExport.sessions), [file])
+  const daysOver = useMemo(() => check.days.filter((day) => day.overMinutes > 0), [check])
+  const plans = useMemo(() => [...new Set(daysOver.map((day) => day.plan))].sort(), [daysOver])
   const shown = useMemo(() => (plan === ALL_PLANS ? daysOver : daysOver.filter((day) => day.plan === plan)), [daysOver, plan])
   const totals = useMemo(() => totalsOverCap(shown), [shown])
-  const [openDays, setOpenDays] = useState<ReadonlySet<string>>(new Set())
+
+  const chooseFile = async (chosen: File) => {
+    const scheduleExport = readScheduleExport(await chosen.text())
+    if (scheduleExport.missingColumns.length > 0) {
+      setNotRead(missingColumnsMessage(chosen.name, scheduleExport.missingColumns))
+      return
+    }
+    setNotRead(null)
+    setFile({ name: chosen.name, scheduleExport })
+    setPlan(ALL_PLANS)
+    setOpenDays(new Set())
+  }
   const toggleDay = (key: string) =>
     setOpenDays((open) => {
       const next = new Set(open)
       if (!next.delete(key)) next.add(key)
       return next
     })
+
+  const { sessions, leftOutRows } = file.scheduleExport
+  const fileName = file.name ?? ''
 
   return (
     <main className={page}>
@@ -40,27 +69,44 @@ export const Report: FC<ReportProps> = ({ sampleData }) => {
         <p>Every client-day over its plan’s daily cap, with the time and amount the plan will refuse.</p>
       </header>
 
-      <p className={sampleNote}>
-        <strong>Sample data.</strong> Four weeks of past sessions, showing what the check would have caught.
-      </p>
+      <FileChoice fileName={file.name} onChoose={chooseFile} />
+      {notRead && <FileNotice kind="error" message={notRead} />}
 
       <RuleStatement note={note} sentences={rules} />
 
-      <section className={results} aria-labelledby="results-heading">
-        <div className={resultsHead}>
-          <h2 id="results-heading">Over the cap</h2>
-          <PlanFilter plans={plans} selected={plan} onChange={setPlan} />
-        </div>
+      {sessions.length === 0 ? (
+        leftOutRows.length > 0 ? (
+          <FileNotice kind="error" message={noSessionsRead(fileName, leftOutRows.length)} leftOutRows={leftOutRows} />
+        ) : (
+          <FileNotice kind="error" message={noSessionsInFile(fileName)} />
+        )
+      ) : (
+        <section className={results} aria-labelledby="results-heading">
+          <div className={resultsHead}>
+            <h2 id="results-heading">Over the cap</h2>
+            {daysOver.length > 0 && <PlanFilter plans={plans} selected={plan} onChange={setPlan} />}
+          </div>
 
-        <Summary totals={totals} />
+          {leftOutRows.length > 0 && <FileNotice kind="warning" message={leftOutWarning(leftOutRows.length)} leftOutRows={leftOutRows} />}
+          {check.plansNotChecked.length > 0 && <FileNotice kind="note" message={plansNotCheckedNotice(check.plansNotChecked)} />}
 
-        <OverCapTable
-          days={shown}
-          caption={plan === ALL_PLANS ? 'Client-days over the cap' : `${plan} client-days over the cap`}
-          openDays={openDays}
-          onToggle={toggleDay}
-        />
-      </section>
+          {daysOver.length > 0 ? (
+            <>
+              <Summary totals={totals} />
+              <OverCapTable
+                days={shown}
+                caption={plan === ALL_PLANS ? 'Client-days over the cap' : `${plan} client-days over the cap`}
+                openDays={openDays}
+                onToggle={toggleDay}
+              />
+            </>
+          ) : (
+            <p className={nothingOver} role="status">
+              {nothingOverTheCap(check.days.length)}
+            </p>
+          )}
+        </section>
+      )}
     </main>
   )
 }

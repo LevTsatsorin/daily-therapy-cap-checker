@@ -13,6 +13,11 @@ export const vars = createGlobalTheme(':root', {
   accent: '#1d5a85',
   accentWash: '#e6eef4',
   selection: '#cfe0ec',
+  accentLine: '#c4d5e2',
+  warning: '#a15c00',
+  warningWash: '#fdf4e4',
+  error: '#b42318',
+  errorWash: '#fdeceb',
 })
 
 globalStyle(':root', {

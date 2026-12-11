@@ -6,7 +6,14 @@ import {
   formatDate,
   formatDuration,
   formatTime,
+  leftOutWarning,
+  missingColumnsMessage,
+  moreLeftOutRows,
+  noSessionsInFile,
+  noSessionsRead,
   notCountedNote,
+  nothingOverTheCap,
+  plansNotCheckedNotice,
   ruleStatement,
   sessionsInTimeOrder,
   supervisionNote,
@@ -176,5 +183,55 @@ describe('notCountedNote', () => {
       'Not counted: cancelled',
       'Not counted: service not counted for this plan',
     ])
+  })
+})
+
+describe('file messages', () => {
+  it.each([
+    [1, '1 row was left out of the check, so client-days over the cap may be missing.'],
+    [3, '3 rows were left out of the check, so client-days over the cap may be missing.'],
+  ])('left-out warning, %i rows', (rows, text) => {
+    expect(leftOutWarning(rows)).toBe(text)
+  })
+
+  it.each([
+    [1, '1 more left-out row'],
+    [12, '12 more left-out rows'],
+  ])('rows behind the fold, %i', (rows, text) => {
+    expect(moreLeftOutRows(rows)).toBe(text)
+  })
+
+  it.each([
+    [1, 'No sessions could be read from dates.csv, so nothing was checked: 1 row was left out.'],
+    [40, 'No sessions could be read from dates.csv, so nothing was checked: 40 rows were left out.'],
+  ])('no sessions read, %i rows', (rows, text) => {
+    expect(noSessionsRead('dates.csv', rows)).toBe(text)
+  })
+
+  it('file with no sessions', () => {
+    expect(noSessionsInFile('empty.csv')).toBe('empty.csv has no sessions: it holds the column names and no rows, so nothing was checked.')
+  })
+
+  it.each([
+    [['plan'], 'week.csv was not read: it has no “plan” column. The results shown have not changed.'],
+    [['plan', 'status'], 'week.csv was not read: it has no “plan” and “status” columns. The results shown have not changed.'],
+    [['date', 'plan', 'status'], 'week.csv was not read: it has no “date”, “plan”, and “status” columns. The results shown have not changed.'],
+  ])('missing columns %j', (columns, text) => {
+    expect(missingColumnsMessage('week.csv', columns)).toBe(text)
+  })
+
+  it.each([
+    [['Lone Star Plan'], 'Lone Star Plan has no cap rule, so its sessions were not checked.'],
+    [['Lone Star Plan', 'Red River Health'], 'Lone Star Plan and Red River Health have no cap rule, so their sessions were not checked.'],
+  ])('plans not checked %j', (plans, text) => {
+    expect(plansNotCheckedNotice(plans)).toBe(text)
+  })
+
+  it.each([
+    [0, 'No client-day is over the cap. 0 client-days on plans with a daily cap were checked.'],
+    [1, 'No client-day is over the cap. 1 client-day on a plan with a daily cap was checked.'],
+    [37, 'No client-day is over the cap. 37 client-days on plans with a daily cap were checked.'],
+  ])('nothing over the cap, %i checked', (checked, text) => {
+    expect(nothingOverTheCap(checked)).toBe(text)
   })
 })
