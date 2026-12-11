@@ -39,8 +39,10 @@ export const checkDailyCap = (sessions: readonly Session[]): CheckResult => {
   }
 }
 
+export const daysOverCap = (days: readonly DayResult[]): DayResult[] => days.filter((day) => day.overMinutes > 0)
+
 export const totalsOverCap = (days: readonly DayResult[]): OverCapTotals => {
-  const over = days.filter((day) => day.overMinutes > 0)
+  const over = daysOverCap(days)
   const overMinutes = over.reduce((sum, day) => sum + day.overMinutes, 0)
   const daysOverByPlan: Record<string, number> = {}
   for (const day of over) daysOverByPlan[day.plan] = (daysOverByPlan[day.plan] ?? 0) + 1

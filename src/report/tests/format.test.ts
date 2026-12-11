@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { type CapRule, checkDailyCap } from '@/daily-cap'
 import {
+  fileNotRead,
   formatAmount,
   formatDate,
   formatDuration,
@@ -208,6 +209,10 @@ describe('file messages', () => {
     expect(noSessionsRead('dates.csv', rows)).toBe(text)
   })
 
+  it('file that could not be read', () => {
+    expect(fileNotRead('week.csv')).toBe('week.csv could not be read. The results shown have not changed.')
+  })
+
   it('file with no sessions', () => {
     expect(noSessionsInFile('empty.csv')).toBe('empty.csv has no sessions: it holds the column names and no rows, so nothing was checked.')
   })
@@ -228,7 +233,7 @@ describe('file messages', () => {
   })
 
   it.each([
-    [0, 'No client-day is over the cap. 0 client-days on plans with a daily cap were checked.'],
+    [0, 'No client-day on a plan with a daily cap was in the file, so nothing was checked against a daily cap.'],
     [1, 'No client-day is over the cap. 1 client-day on a plan with a daily cap was checked.'],
     [37, 'No client-day is over the cap. 37 client-days on plans with a daily cap were checked.'],
   ])('nothing over the cap, %i checked', (checked, text) => {

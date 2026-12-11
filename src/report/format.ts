@@ -84,6 +84,8 @@ export const leftOutWarning = (rows: number): string => `${rowsLeftOut(rows)} of
 export const noSessionsRead = (fileName: string, rows: number): string =>
   `No sessions could be read from ${fileName}, so nothing was checked: ${rowsLeftOut(rows)}.`
 
+export const fileNotRead = (fileName: string): string => `${fileName} could not be read. The results shown have not changed.`
+
 export const noSessionsInFile = (fileName: string): string => `${fileName} has no sessions: it holds the column names and no rows, so nothing was checked.`
 
 export const missingColumnsMessage = (fileName: string, columns: readonly string[]): string =>
@@ -93,6 +95,8 @@ export const plansNotCheckedNotice = (plans: readonly string[]): string =>
   `${list.format(plans)} ${plans.length === 1 ? 'has no cap rule, so its' : 'have no cap rule, so their'} sessions were not checked.`
 
 export const nothingOverTheCap = (checked: number): string =>
-  `No client-day is over the cap. ${counted(checked, 'client-day on a plan with a daily cap was', 'client-days on plans with a daily cap were')} checked.`
+  checked === 0
+    ? 'No client-day on a plan with a daily cap was in the file, so nothing was checked against a daily cap.'
+    : `No client-day is over the cap. ${counted(checked, 'client-day on a plan with a daily cap was', 'client-days on plans with a daily cap were')} checked.`
 
 export const moreLeftOutRows = (rows: number): string => counted(rows, 'more left-out row', 'more left-out rows')

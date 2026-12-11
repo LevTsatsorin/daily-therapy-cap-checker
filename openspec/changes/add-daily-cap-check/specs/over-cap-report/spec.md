@@ -23,6 +23,11 @@ The system SHALL list every client-day over the cap in one table, earliest date 
 - **WHEN** sessions were read and no client-day is over the cap
 - **THEN** the page says so in words and states how many client-days on plans with a daily cap were checked
 
+#### Scenario: Nothing to check
+
+- **WHEN** sessions were read and none of them is on a plan with a daily cap
+- **THEN** the page says that nothing was checked against a daily cap, and does not say that no client-day is over the cap
+
 ### Requirement: Day detail
 
 For a listed client-day the system SHALL show its sessions in time order with service, provider, start, end, length and status, and SHALL state how much time must come off the sessions that count to bring the client-day to its daily cap. A session that does not count SHALL be marked as not counted, with the reason: cancelled, or service not counted for this plan.
