@@ -1,6 +1,6 @@
-import type { OverCapTotals } from '../daily-cap'
-import { formatAmount, formatDuration } from './format'
-import styles from './Summary.module.css'
+import type { OverCapTotals } from '../../daily-cap'
+import { formatAmount, formatDuration } from '../format'
+import styles from '../styles/Summary.module.css'
 
 export const Summary = ({ totals }: { totals: OverCapTotals }) => (
   <dl className={styles.summary} aria-live="polite">
