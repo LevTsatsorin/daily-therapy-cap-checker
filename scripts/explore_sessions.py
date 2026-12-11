@@ -6,6 +6,7 @@ must reproduce the GOLDEN line. Run: python3 scripts/explore_sessions.py
 """
 import collections
 import csv
+import datetime
 import pathlib
 
 # Cap rules as confirmed by the Billing Lead (docs/adr/0004).
@@ -103,6 +104,15 @@ print(f"over only because supervision was added: {len(set(confirmed) - set(direc
 with_supervision = [k for k in capped_days if live(days[k], {"Supervision"})]
 print(f"capped client-days with supervision: {len(with_supervision)}")
 print("minutes over, distribution:", sorted(collections.Counter(confirmed.values()).items()))
+by_client = collections.Counter()
+for key, value in confirmed.items():
+    by_client[key[0]] += value
+top, top_minutes = by_client.most_common(1)[0]
+top_dates = sorted(k[1] for k in confirmed if k[0] == top)
+print(f"largest client: {top} days={len(top_dates)} minutes_over={top_minutes} "
+      f"amount=${top_minutes * RATE_CENTS_PER_HOUR / 60 / 100:,.2f} share={top_minutes / sum(confirmed.values()):.0%} "
+      f"weekdays={sorted({datetime.date.fromisoformat(d).strftime('%a') for d in top_dates})} "
+      f"| most days for any other client: {max(sum(k[0] == c for k in confirmed) for c in by_client if c != top)}")
 counted_all = {k: summed(live(days[k], COUNTED)) for k in capped_days}
 print("exactly at cap:", sum(v == 480 for v in counted_all.values()),
       "| within 30 min under:", sum(450 <= v < 480 for v in counted_all.values()))
