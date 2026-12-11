@@ -8,14 +8,14 @@ const ALL_PLANS = ''
 const rules = ruleStatement(PLAN_RULES, RATE_CENTS_PER_HOUR)
 const note = supervisionNote(PLAN_RULES)
 
-export function Report({ sampleData }: { sampleData: string }) {
+export const Report = ({ sampleData }: { sampleData: string }) => {
   const daysOver = useMemo(
-    () => checkDailyCap(readScheduleExport(sampleData).sessions).days.filter((d) => d.overMinutes > 0),
+    () => checkDailyCap(readScheduleExport(sampleData).sessions).days.filter((day) => day.overMinutes > 0),
     [sampleData],
   )
-  const plans = useMemo(() => [...new Set(daysOver.map((d) => d.plan))].sort(), [daysOver])
+  const plans = useMemo(() => [...new Set(daysOver.map((day) => day.plan))].sort(), [daysOver])
   const [plan, setPlan] = useState(ALL_PLANS)
-  const shown = useMemo(() => (plan === ALL_PLANS ? daysOver : daysOver.filter((d) => d.plan === plan)), [daysOver, plan])
+  const shown = useMemo(() => (plan === ALL_PLANS ? daysOver : daysOver.filter((day) => day.plan === plan)), [daysOver, plan])
   const totals = useMemo(() => totalsOverCap(shown), [shown])
 
   return (
@@ -47,11 +47,11 @@ export function Report({ sampleData }: { sampleData: string }) {
           <h2 id="results-heading">Over the cap</h2>
           <div className="plan-filter">
             <label htmlFor="plan">Plan</label>
-            <select id="plan" value={plan} onChange={(e) => setPlan(e.target.value)}>
+            <select id="plan" value={plan} onChange={(event) => setPlan(event.target.value)}>
               <option value={ALL_PLANS}>All plans</option>
-              {plans.map((p) => (
-                <option key={p} value={p}>
-                  {p}
+              {plans.map((planName) => (
+                <option key={planName} value={planName}>
+                  {planName}
                 </option>
               ))}
             </select>
@@ -89,16 +89,16 @@ export function Report({ sampleData }: { sampleData: string }) {
               </tr>
             </thead>
             <tbody>
-              {shown.map((d) => (
-                <tr key={`${d.date} ${d.clientId} ${d.plan}`}>
+              {shown.map((day) => (
+                <tr key={`${day.date} ${day.clientId} ${day.plan}`}>
                   <td>
-                    <time dateTime={d.date}>{formatDate(d.date)}</time>
+                    <time dateTime={day.date}>{formatDate(day.date)}</time>
                   </td>
-                  <td>{d.clientId}</td>
-                  <td>{d.plan}</td>
-                  <td className="num" data-label="Counted time">{formatDuration(d.countedMinutes)}</td>
-                  <td className="num" data-label="Time over the cap">{formatDuration(d.overMinutes)}</td>
-                  <td className="num" data-label="Amount over the cap">{formatAmount(d.overCents)}</td>
+                  <td>{day.clientId}</td>
+                  <td>{day.plan}</td>
+                  <td className="num" data-label="Counted time">{formatDuration(day.countedMinutes)}</td>
+                  <td className="num" data-label="Time over the cap">{formatDuration(day.overMinutes)}</td>
+                  <td className="num" data-label="Amount over the cap">{formatAmount(day.overCents)}</td>
                 </tr>
               ))}
             </tbody>
