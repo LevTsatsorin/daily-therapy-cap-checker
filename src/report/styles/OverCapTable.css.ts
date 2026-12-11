@@ -20,7 +20,34 @@ export const table = style({
 
 export const num = style({})
 
-globalStyle(`${table} caption`, {
+export const dayButton = style({
+  display: 'inline-flex',
+  alignItems: 'center',
+  gap: '0.5rem',
+  padding: '0',
+  border: '0',
+  background: 'none',
+  font: 'inherit',
+  color: vars.accent,
+  textDecoration: 'underline',
+  textUnderlineOffset: '0.2em',
+  cursor: 'pointer',
+  selectors: {
+    '&::after': {
+      content: "''",
+      width: '0.4em',
+      height: '0.4em',
+      borderRight: '2px solid currentColor',
+      borderBottom: '2px solid currentColor',
+      transform: 'rotate(-45deg)',
+    },
+    '&[aria-expanded="true"]::after': { transform: 'rotate(45deg)' },
+  },
+})
+
+export const detailCell = style({})
+
+globalStyle(`${table} > caption`, {
   captionSide: 'top',
   padding: '0.75rem 1rem',
   textAlign: 'left',
@@ -28,13 +55,13 @@ globalStyle(`${table} caption`, {
   borderBottom: `1px solid ${vars.line}`,
 })
 
-globalStyle(`${table} th, ${table} td`, {
+globalStyle(`${table} > thead > tr > th, ${table} > tbody > tr > td`, {
   padding: '0.5rem 1rem',
   textAlign: 'left',
   whiteSpace: 'nowrap',
 })
 
-globalStyle(`${table} thead th`, {
+globalStyle(`${table} > thead > tr > th`, {
   fontSize: '0.8125rem',
   fontWeight: '600',
   color: vars.muted,
@@ -42,23 +69,23 @@ globalStyle(`${table} thead th`, {
   verticalAlign: 'bottom',
 })
 
-globalStyle(`${table} tbody tr:nth-child(even)`, {
+globalStyle(`${table} > tbody:nth-of-type(even)`, {
   background: vars.stripe,
 })
 
-globalStyle(`${table} tbody tr:hover`, {
+globalStyle(`${table} > tbody > tr:first-child:hover`, {
   background: vars.accentWash,
 })
 
-globalStyle(`${table} ${num}`, {
+globalStyle(`${table} > * > tr > ${num}`, {
   textAlign: 'right',
 })
 
-globalStyle(`${table}, ${table} caption, ${table} tbody, ${table} tr, ${table} td`, {
+globalStyle(`${table}, ${table} > caption, ${table} > tbody, ${table} > tbody > tr, ${table} > tbody > tr > td`, {
   '@media': { [narrowScreen]: { display: 'block' } },
 })
 
-globalStyle(`${table} thead`, {
+globalStyle(`${table} > thead`, {
   '@media': {
     [narrowScreen]: {
       position: 'absolute',
@@ -71,11 +98,11 @@ globalStyle(`${table} thead`, {
   },
 })
 
-globalStyle(`${table} caption`, {
+globalStyle(`${table} > caption`, {
   '@media': { [narrowScreen]: { padding: '0.75rem 0.875rem' } },
 })
 
-globalStyle(`${table} tbody tr`, {
+globalStyle(`${table} > tbody > tr`, {
   '@media': {
     [narrowScreen]: {
       display: 'flex',
@@ -86,19 +113,23 @@ globalStyle(`${table} tbody tr`, {
   },
 })
 
-globalStyle(`${table} tbody tr + tr`, {
+globalStyle(`${table} > tbody + tbody`, {
   '@media': { [narrowScreen]: { borderTop: `1px solid ${vars.line}` } },
 })
 
-globalStyle(`${table} td`, {
+globalStyle(`${table} > tbody > tr + tr`, {
+  '@media': { [narrowScreen]: { paddingTop: '0' } },
+})
+
+globalStyle(`${table} > tbody > tr > td`, {
   '@media': { [narrowScreen]: { padding: '0', whiteSpace: 'normal' } },
 })
 
-globalStyle(`${table} td:first-child`, {
+globalStyle(`${table} > tbody > tr:first-child > td:first-child`, {
   '@media': { [narrowScreen]: { fontWeight: '600' } },
 })
 
-globalStyle(`${table} td${num}`, {
+globalStyle(`${table} > tbody > tr > td${num}`, {
   '@media': {
     [narrowScreen]: {
       flexBasis: '100%',
@@ -109,11 +140,17 @@ globalStyle(`${table} td${num}`, {
   },
 })
 
-globalStyle(`${table} td${num}::before`, {
+globalStyle(`${table} > tbody > tr > td${num}::before`, {
   '@media': {
     [narrowScreen]: {
       content: "attr(data-label) / ''",
       color: vars.muted,
     },
   },
+})
+
+globalStyle(`${table} > tbody > tr > td${detailCell}`, {
+  padding: '0.25rem 1rem 1rem',
+  whiteSpace: 'normal',
+  '@media': { [narrowScreen]: { flexBasis: '100%', minWidth: '0', padding: '0.5rem 0 0' } },
 })

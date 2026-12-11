@@ -1,9 +1,10 @@
-import type { CapRule } from '@/daily-cap'
+import type { CapRule, DayResult } from '@/daily-cap'
 
 const dateFormat = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
 const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
 const dollarsNoZeroCents = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', trailingZeroDisplay: 'stripIfInteger' })
 const list = new Intl.ListFormat('en', { type: 'conjunction' })
+const either = new Intl.ListFormat('en', { type: 'disjunction' })
 
 export const formatDuration = (minutes: number): string => {
   const hours = Math.floor(minutes / 60)
@@ -11,6 +12,10 @@ export const formatDuration = (minutes: number): string => {
   if (hours === 0) return `${min} min`
   return min === 0 ? `${hours} h` : `${hours} h ${min} min`
 }
+
+const twoDigits = (value: number): string => String(value).padStart(2, '0')
+
+export const formatTime = (minuteOfDay: number): string => `${twoDigits(Math.floor(minuteOfDay / 60))}:${twoDigits(minuteOfDay % 60)}`
 
 export const formatAmount = (cents: number): string => dollars.format(cents / 100)
 
@@ -55,3 +60,17 @@ export const supervisionNote = (rules: Readonly<Record<string, CapRule>>): strin
   const where = plans.length === capped.length ? 'On plans with a daily cap' : `On ${list.format(plans)}`
   return `${where}, a supervisor’s time inside a therapist’s session counts on top of the therapist’s time, so a client-day can count more hours than passed on the clock.`
 }
+
+export type DaySession = DayResult['sessions'][number]
+
+export const sessionsInTimeOrder = (day: DayResult): DaySession[] =>
+  day.sessions.toSorted((left, right) => left.session.start - right.session.start || left.session.end - right.session.end)
+
+export const timeToComeOff = (day: DayResult): string => {
+  const services = [...new Set(day.sessions.filter(({ notCounted }) => notCounted === null).map(({ session }) => session.service))].sort()
+  const over = formatDuration(day.overMinutes)
+  return `This client-day is ${over} over the daily cap of ${formatDuration(day.capMinutes)}. ${over} must come off ${either.format(services)}.`
+}
+
+export const notCountedNote = (reason: NonNullable<DaySession['notCounted']>): string =>
+  `Not counted: ${reason === 'cancelled' ? 'cancelled' : 'service not counted for this plan'}`
