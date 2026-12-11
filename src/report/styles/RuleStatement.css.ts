@@ -1,10 +1,10 @@
 import { globalStyle, style } from '@vanilla-extract/css'
 
-import { vars } from '@/report/styles/theme.css'
+import { vars, wideScreen } from '@/report/styles/theme.css'
 
 export const rules = style({
-  marginTop: '1.5rem',
   maxWidth: '65ch',
+  '@media': { [wideScreen]: { maxWidth: 'none', paddingTop: 'calc(1rem + 1px)' } },
 })
 
 globalStyle(`${rules} h2`, {

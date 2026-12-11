@@ -4,22 +4,43 @@ import { narrowScreen, vars } from '@/report/styles/theme.css'
 
 export const detail = style({})
 
-globalStyle(`${detail} > p`, {
+export const result = style({
+  display: 'flex',
+  flexWrap: 'wrap',
+  alignItems: 'baseline',
+  gap: '0.125rem 1rem',
+})
+
+export const over = style({
+  fontSize: '1.375rem',
+  fontWeight: '650',
+  lineHeight: '1.25',
+  letterSpacing: '-0.01em',
+})
+
+export const figures = style({
+  fontSize: '0.875rem',
+  color: vars.muted,
+  fontVariantNumeric: 'tabular-nums',
+})
+
+export const action = style({
+  marginTop: '0.25rem',
   maxWidth: '65ch',
-  fontWeight: '600',
 })
 
 export const sessions = style({
-  marginTop: '0.75rem',
+  width: '100%',
+  marginTop: '1rem',
   borderCollapse: 'collapse',
   border: `1px solid ${vars.line}`,
   background: vars.surface,
   fontSize: '0.875rem',
-  '@media': { [narrowScreen]: { display: 'block', width: '100%' } },
+  fontVariantNumeric: 'tabular-nums',
+  '@media': { [narrowScreen]: { display: 'block' } },
 })
 
 export const notCounted = style({
-  display: 'block',
   fontWeight: '600',
 })
 
@@ -82,7 +103,7 @@ globalStyle(`${sessions} td`, {
   '@media': { [narrowScreen]: { padding: '0', whiteSpace: 'normal' } },
 })
 
-globalStyle(`${sessions} td:first-child, ${sessions} td:nth-child(2), ${sessions} td:last-child`, {
+globalStyle(`${sessions} td:first-child, ${sessions} td:nth-child(2), ${sessions} td:nth-child(n + 6)`, {
   '@media': { [narrowScreen]: { flexBasis: '100%' } },
 })
 
@@ -98,4 +119,8 @@ globalStyle(`${sessions} td[data-label]::before`, {
       color: vars.muted,
     },
   },
+})
+
+globalStyle(`${sessions} td:last-child`, {
+  whiteSpace: 'normal',
 })

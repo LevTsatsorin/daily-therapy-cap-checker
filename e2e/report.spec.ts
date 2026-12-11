@@ -14,9 +14,31 @@ const row = (id: string, date: string, client: string, plan: string, service: st
 const chooseFile = (page: Page, name: string, lines: readonly string[]) =>
   page.getByLabel('Schedule export (CSV)').setInputFiles({ name, mimeType: 'text/csv', buffer: Buffer.from(`${lines.join('\n')}\n`) })
 
-const fileShown = (page: Page) => page.getByRole('region', { name: 'Check an upcoming schedule' }).getByRole('status')
+const fileChoice = (page: Page) => page.getByRole('region', { name: 'Check an upcoming schedule' })
+const results = (page: Page) => page.getByRole('region', { name: 'Over the cap', exact: true })
+// The label for the data shown is the first status in the results, before any warning or notice.
+const fileShown = (page: Page) => results(page).getByRole('status').first()
+const noDataLabel = async (page: Page) => {
+  await expect(results(page)).toHaveCount(0)
+  await expect(page.getByText('Showing the schedule export')).toHaveCount(0)
+  await expect(page.getByText(SAMPLE_LABEL)).toHaveCount(0)
+}
 const overCapTable = (page: Page) => page.getByRole('table', { name: /client-days over the cap/i })
 const dayRows = (page: Page) => overCapTable(page).locator('tbody').getByRole('row')
+
+const expectTwoColumnsAlignedToTable = async (page: Page, width: number) => {
+  const file = await fileChoice(page).boundingBox()
+  const rules = await page.getByRole('region', { name: 'How the check counts' }).boundingBox()
+  const table = await page.getByRole('region', { name: /client-days over the cap/i }).boundingBox()
+  if (!file || !rules || !table) throw new Error('file choice, rules or table not on the page')
+  if (width >= 1024) {
+    expect(file.y).toBeCloseTo(rules.y, 0)
+    expect(file.x).toBeCloseTo(table.x, 0)
+    expect(rules.x + rules.width).toBeCloseTo(table.x + table.width, 0)
+  } else {
+    expect(rules.y).toBeGreaterThanOrEqual(file.y + file.height)
+  }
+}
 
 const expectNoViolationsAndNoSidewaysScroll = async (page: Page) => {
   const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice']).analyze()
@@ -124,20 +146,19 @@ test.describe('over-cap-report', () => {
     const button = page.getByRole('button', { name: 'Sessions for C-201 on Mon 14 Dec 2026' })
     await button.click()
     await expect(button).toHaveAttribute('aria-expanded', 'true')
-    await expect(page.locator(`#${await button.getAttribute('aria-controls')}`)).toContainText(
-      'This client-day is 1 h over the daily cap of 8 h. 1 h must come off Direct therapy or Supervision.',
-    )
-    const sessions = page.getByRole('table', { name: 'Sessions for C-201 on Mon 14 Dec 2026, in time order' }).locator('tbody').getByRole('row')
+    const detail = page.locator(`#${await button.getAttribute('aria-controls')}`)
+    await expect(detail.getByText('1 h over the cap', { exact: true })).toBeVisible()
+    await expect(detail.getByText('Counted time 9 h · Daily cap 8 h')).toBeVisible()
+    await expect(detail.getByText('Take 1 h off Direct therapy or Supervision.')).toBeVisible()
+    const table = page.getByRole('table', { name: 'Sessions for C-201 on Mon 14 Dec 2026, in time order' })
+    await expect(table.getByRole('columnheader')).toHaveText(['Service', 'Provider', 'Start', 'End', 'Length', 'Status', 'Counts toward the cap'])
+    const sessions = table.locator('tbody').getByRole('row')
     await expect(sessions).toHaveCount(4)
-    await expect(sessions.nth(0).getByRole('cell')).toHaveText(['Direct therapy', 'T-01, Therapist', '08:00', '16:00', '8 h', 'Scheduled'])
-    await expect(sessions.nth(1).getByRole('cell')).toHaveText(['Supervision', 'B-01, Supervisor', '10:00', '11:00', '1 h', 'Scheduled'])
-    await expect(sessions.nth(2).getByRole('cell').first()).toHaveText('Group session')
-    await expect(sessions.nth(2).getByRole('cell').last().getByText('Not counted: service not counted for this plan')).toBeVisible()
-    await expect(sessions.nth(3).getByRole('cell').nth(2)).toHaveText('17:00')
-    await expect(sessions.nth(3).getByRole('cell').last()).toContainText('Cancelled')
-    await expect(sessions.nth(3).getByRole('cell').last().getByText('Not counted: cancelled')).toBeVisible()
-    await expect(sessions.nth(0).getByRole('cell').last()).not.toContainText('Not counted')
-    await expect(sessions.nth(1).getByRole('cell').last()).not.toContainText('Not counted')
+    await expect(sessions.nth(0).getByRole('cell')).toHaveText(['Direct therapy', 'T-01, Therapist', '08:00', '16:00', '8 h', 'Scheduled', 'Yes'])
+    await expect(sessions.nth(1).getByRole('cell')).toHaveText(['Supervision', 'B-01, Supervisor', '10:00', '11:00', '1 h', 'Scheduled', 'Yes'])
+    await expect(sessions.nth(2).getByRole('cell')).toHaveText(['Group session', 'T-01, Therapist', '16:00', '17:00', '1 h', 'Scheduled', 'No, service not counted for this plan'])
+    await expect(sessions.nth(3).getByRole('cell')).toHaveText(['Direct therapy', 'T-01, Therapist', '17:00', '18:00', '1 h', 'Cancelled', 'No, cancelled'])
+    await expect(page.getByText(/Not counted:/)).toHaveCount(0)
   })
 
   test('Day detail: C-007 on Tue 3 Nov 2026 opens and closes by keyboard, with the time to come off and its sessions in time order', async ({ page }) => {
@@ -149,14 +170,14 @@ test.describe('over-cap-report', () => {
     await button.focus()
     await page.keyboard.press('Enter')
     await expect(button).toHaveAttribute('aria-expanded', 'true')
-    await expect(page.locator(`#${await button.getAttribute('aria-controls')}`)).toContainText(
-      'This client-day is 2 h over the daily cap of 8 h. 2 h must come off Direct therapy or Supervision.',
-    )
+    const detail = page.locator(`#${await button.getAttribute('aria-controls')}`)
+    await expect(detail.getByText('2 h over the cap', { exact: true })).toBeVisible()
+    await expect(detail.getByText('Counted time 10 h · Daily cap 8 h')).toBeVisible()
+    await expect(detail.getByText('Take 2 h off Direct therapy or Supervision.')).toBeVisible()
     const rows = sessions.locator('tbody').getByRole('row')
     await expect(rows).toHaveCount(2)
-    await expect(rows.nth(0).getByRole('cell')).toHaveText(['Direct therapy', 'T-09, Therapist', '08:30', '16:30', '8 h', 'Completed'])
-    await expect(rows.nth(1).getByRole('cell')).toHaveText(['Supervision', 'B-10, Supervisor', '11:00', '13:00', '2 h', 'Completed'])
-    await expect(sessions).not.toContainText('Not counted')
+    await expect(rows.nth(0).getByRole('cell')).toHaveText(['Direct therapy', 'T-09, Therapist', '08:30', '16:30', '8 h', 'Completed', 'Yes'])
+    await expect(rows.nth(1).getByRole('cell')).toHaveText(['Supervision', 'B-10, Supervisor', '11:00', '13:00', '2 h', 'Completed', 'Yes'])
 
     await page.keyboard.press('Space')
     await expect(button).toHaveAttribute('aria-expanded', 'false')
@@ -204,15 +225,21 @@ test.describe('over-cap-report', () => {
     await expect(overCapTable(page)).not.toContainText('Lone Star Health')
   })
 
-  for (const width of [375, 1280]) {
-    test(`Automated accessibility check: ${width} px wide, sample data, rules closed and open, then a day detail open`, async ({ page }) => {
+  for (const width of [375, 1024, 1280]) {
+    test(`Automated accessibility check: ${width} px wide, sample data, columns and rules closed and open, then a day detail open`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 })
       await expect(page.getByRole('table')).toBeVisible()
+      await expectTwoColumnsAlignedToTable(page, width)
       for (const open of [false, true]) {
-        if (open) await page.getByText('All rules the check uses').click()
+        if (open) {
+          await page.getByText('Which columns the file needs').click()
+          await page.getByText('All rules the check uses').click()
+        }
         await expectNoViolationsAndNoSidewaysScroll(page)
       }
+      await expect(fileChoice(page).getByRole('list')).toBeVisible()
       await expect(page.getByRole('region', { name: 'How the check counts' }).getByRole('list')).toBeVisible()
+      await expectTwoColumnsAlignedToTable(page, width)
 
       await page.getByRole('button', { name: 'Sessions for C-007 on Tue 3 Nov 2026' }).click()
       await expect(page.getByRole('table', { name: /Sessions for C-007 on Tue 3 Nov 2026/ })).toBeVisible()
@@ -223,7 +250,8 @@ test.describe('over-cap-report', () => {
       await page.setViewportSize({ width, height: 900 })
 
       await chooseFile(page, 'no-plan.csv', noPlanColumn)
-      await expect(page.getByRole('alert')).toBeVisible()
+      await expect(fileChoice(page).getByRole('alert')).toBeVisible()
+      await expectTwoColumnsAlignedToTable(page, width)
       await expectNoViolationsAndNoSidewaysScroll(page)
 
       await chooseFile(page, 'partly-bad.csv', partlyBad)
@@ -232,7 +260,7 @@ test.describe('over-cap-report', () => {
       await expect(page.getByText('Lone Star Health has no cap rule')).toBeVisible()
       await expectNoViolationsAndNoSidewaysScroll(page)
       await page.getByRole('button', { name: 'Sessions for C-201 on Mon 14 Dec 2026' }).click()
-      await expect(page.getByText('Not counted: service not counted for this plan')).toBeVisible()
+      await expect(page.getByRole('cell', { name: 'No, service not counted for this plan' })).toBeVisible()
       await expectNoViolationsAndNoSidewaysScroll(page)
 
       await chooseFile(page, 'quiet-week.csv', nothingOver)
@@ -247,15 +275,18 @@ test.describe('over-cap-report', () => {
 })
 
 test.describe('session-import', () => {
-  test('First visit: sample label next to the prompt to choose a schedule export, with the columns it needs', async ({ page }) => {
-    const prompt = page.getByRole('region', { name: 'Check an upcoming schedule' })
+  test('First visit: sample label with the results, next to the prompt to choose a schedule export, with the columns it needs behind a control', async ({ page }) => {
+    const prompt = fileChoice(page)
     await expect(prompt.getByLabel('Schedule export (CSV)')).toHaveAttribute('type', 'file')
-    await expect(prompt.getByRole('status')).toHaveText(SAMPLE_LABEL)
-    for (const column of COLUMNS) {
-      await expect(prompt.locator('code', { hasText: new RegExp(`^${column}$`) })).toHaveCount(1)
-    }
     await expect(prompt).toContainText('CSV export of sessions from the scheduling tool')
     await expect(prompt).toContainText('The file stays on this computer')
+    await expect(prompt.getByRole('status')).toHaveCount(0)
+    await expect(fileShown(page)).toHaveText(SAMPLE_LABEL)
+
+    const columns = prompt.getByRole('list')
+    await expect(columns).toBeHidden()
+    await prompt.getByText('Which columns the file needs').click()
+    await expect(columns.getByRole('listitem')).toHaveText(COLUMNS)
   })
 
   test('Valid file: results are recalculated from the file and the sample label is removed', async ({ page }) => {
@@ -306,7 +337,7 @@ test.describe('session-import', () => {
 
   test('Missing column: the previous results stay and a message names the missing column', async ({ page }) => {
     await chooseFile(page, 'no-plan.csv', noPlanColumn)
-    await expect(page.getByRole('alert')).toHaveText('no-plan.csv was not read: it has no “plan” column. The results shown have not changed.')
+    await expect(fileChoice(page).getByRole('alert')).toHaveText('no-plan.csv was not read: it has no “plan” column. The results shown have not changed.')
     await expect(fileShown(page)).toHaveText(SAMPLE_LABEL)
     await expect(page.getByRole('definition')).toHaveText(SAMPLE_TOTALS)
     await expect(dayRows(page)).toHaveCount(26)
@@ -353,6 +384,7 @@ test.describe('session-import', () => {
     await expect(page.getByText('No client-day is over the cap')).toHaveCount(0)
     await expect(page.getByRole('definition')).toHaveCount(0)
     await expect(page.getByRole('table')).toHaveCount(0)
+    await noDataLabel(page)
   })
 
   test('Empty file: an error says the file has no sessions', async ({ page }) => {
@@ -360,6 +392,7 @@ test.describe('session-import', () => {
     await expect(page.getByRole('alert')).toHaveText('empty.csv has no sessions: it holds the column names and no rows, so nothing was checked.')
     await expect(page.getByText('No client-day is over the cap')).toHaveCount(0)
     await expect(page.getByRole('table')).toHaveCount(0)
+    await noDataLabel(page)
   })
 
   test('Choosing a file makes no network request: nothing is sent or stored', async ({ page }) => {
@@ -382,6 +415,8 @@ test.describe('session-import', () => {
     await expect(fileShown(page)).toHaveText('Showing the schedule export two-plans.csv.')
 
     await page.keyboard.press('Tab')
+    await expect(page.getByText('Which columns the file needs')).toBeFocused()
+    await page.keyboard.press('Tab')
     await expect(page.getByText('All rules the check uses')).toBeFocused()
     await page.keyboard.press('Tab')
     const plan = page.getByRole('combobox', { name: 'Plan' })
@@ -397,6 +432,7 @@ test.describe('session-import', () => {
     await expect(button).toBeFocused()
     await page.keyboard.press('Enter')
     await expect(button).toHaveAttribute('aria-expanded', 'true')
-    await expect(page.getByText('This client-day is 30 min over the daily cap of 8 h. 30 min must come off Direct therapy.')).toBeVisible()
+    await expect(page.getByText('30 min over the cap', { exact: true })).toBeVisible()
+    await expect(page.getByText('Take 30 min off Direct therapy.')).toBeVisible()
   })
 })
