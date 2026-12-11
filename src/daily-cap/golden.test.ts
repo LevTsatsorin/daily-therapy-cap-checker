@@ -13,5 +13,5 @@ it('golden file: the sample data gives 26 client-days, 2085 minutes and 243250 c
     daysOverByPlan: { 'Bluebonnet Health Plan': 14, 'Gulf Coast Kids Plan': 6, 'Pecan Valley Care': 6 },
   })
   expect(plansNotChecked).toEqual([])
-  expect(new Set(days.filter((d) => d.overMinutes > 0).map((d) => d.clientId)).size).toBe(10)
+  expect(new Set(days.filter((day) => day.overMinutes > 0).map((day) => day.clientId)).size).toBe(10)
 })

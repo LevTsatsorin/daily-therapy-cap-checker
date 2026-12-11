@@ -30,6 +30,11 @@ export default defineConfig([
   {
     files: ['**/*.{js,ts,tsx}'],
     extends: [js.configs.recommended, tseslint.configs.recommended],
+    rules: {
+      'id-length': ['error', { min: 2 }],
+      'func-style': ['error', 'expression'],
+      'prefer-arrow-callback': 'error',
+    },
   },
   {
     files: ['src/**/*.{ts,tsx}'],
