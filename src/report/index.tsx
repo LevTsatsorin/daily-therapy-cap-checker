@@ -1,11 +1,12 @@
 import { useMemo, useState } from 'react'
 import { checkDailyCap, PLAN_RULES, RATE_CENTS_PER_HOUR, totalsOverCap } from '../daily-cap'
 import { readScheduleExport } from '../sessions'
-import { formatAmount, formatDate, formatDuration, ruleStatement } from './format'
+import { formatAmount, formatDate, formatDuration, ruleStatement, supervisionNote } from './format'
 import './report.css'
 
 const ALL_PLANS = ''
 const rules = ruleStatement(PLAN_RULES, RATE_CENTS_PER_HOUR)
+const note = supervisionNote(PLAN_RULES)
 
 export function Report({ sampleData }: { sampleData: string }) {
   const daysOver = useMemo(
@@ -27,6 +28,19 @@ export function Report({ sampleData }: { sampleData: string }) {
       <p className="sample-note">
         <strong>Sample data.</strong> Four weeks of past sessions, showing what the check would have caught.
       </p>
+
+      <section className="rules" aria-labelledby="rules-heading">
+        <h2 id="rules-heading">How the check counts</h2>
+        {note && <p>{note}</p>}
+        <details>
+          <summary>All rules the check uses</summary>
+          <ul>
+            {rules.map((sentence) => (
+              <li key={sentence}>{sentence}</li>
+            ))}
+          </ul>
+        </details>
+      </section>
 
       <section className="results" aria-labelledby="results-heading">
         <div className="results-head">
@@ -90,15 +104,6 @@ export function Report({ sampleData }: { sampleData: string }) {
             </tbody>
           </table>
         </div>
-      </section>
-
-      <section className="rules" aria-labelledby="rules-heading">
-        <h2 id="rules-heading">How the check counts</h2>
-        <ul>
-          {rules.map((sentence) => (
-            <li key={sentence}>{sentence}</li>
-          ))}
-        </ul>
       </section>
     </main>
   )

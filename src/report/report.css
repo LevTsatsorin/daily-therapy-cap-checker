@@ -209,19 +209,36 @@ tbody tr:hover {
 }
 
 .rules {
-  margin-top: 2.5rem;
+  margin-top: 1.5rem;
   max-width: 65ch;
-  color: var(--muted);
 }
 
 .rules h2 {
-  color: var(--ink);
   font-size: 1rem;
 }
 
+.rules p {
+  margin-top: 0.25rem;
+}
+
+.rules summary {
+  width: fit-content;
+  margin-top: 0.375rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.rules summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .rules ul {
-  margin: 0.5rem 0 0;
+  margin: 0.375rem 0 0;
   padding-left: 1.125rem;
+  color: var(--muted);
 }
 
 .rules li + li {

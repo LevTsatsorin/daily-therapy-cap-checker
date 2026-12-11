@@ -30,19 +30,30 @@ test('one plan: table and summary cover that plan only', async ({ page }) => {
   await expect(page.getByRole('definition')).toHaveText(['26', '34 h 45 min', '$2,432.50'])
 })
 
-test('rule statement names the capped plans, the daily cap and the hourly rate', async ({ page }) => {
+test('rule statement: the supervision rule is visible, the full statement opens by keyboard', async ({ page }) => {
   const rules = page.getByRole('region', { name: 'How the check counts' })
-  for (const text of ['Bluebonnet Health Plan', 'Pecan Valley Care', 'Gulf Coast Kids Plan', 'daily cap of 8 h', '$70', 'Cancelled sessions do not count', 'no daily cap']) {
-    await expect(rules).toContainText(text)
+  await expect(rules.getByText('a supervisor’s time inside a therapist’s session counts on top of the therapist’s time')).toBeVisible()
+  const fullStatement = rules.getByRole('list')
+  await expect(fullStatement).toBeHidden()
+
+  await rules.getByText('All rules the check uses').focus()
+  await page.keyboard.press('Enter')
+  await expect(fullStatement).toBeVisible()
+  for (const text of ['Bluebonnet Health Plan', 'Pecan Valley Care', 'Gulf Coast Kids Plan', 'daily cap of 8 h', '$70 an hour', 'Cancelled sessions do not count', 'no daily cap']) {
+    await expect(fullStatement).toContainText(text)
   }
 })
 
 for (const width of [375, 1280]) {
-  test(`${width} px wide: no axe violations and no sideways scrolling of the page`, async ({ page }) => {
+  test(`${width} px wide: no axe violations and no sideways scrolling of the page, rules closed and open`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 })
     await expect(page.getByRole('table')).toBeVisible()
-    const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice']).analyze()
-    expect(violations).toEqual([])
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true)
+    for (const open of [false, true]) {
+      if (open) await page.getByText('All rules the check uses').click()
+      const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice']).analyze()
+      expect(violations).toEqual([])
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true)
+    }
+    await expect(page.getByRole('region', { name: 'How the check counts' }).getByRole('list')).toBeVisible()
   })
 }
