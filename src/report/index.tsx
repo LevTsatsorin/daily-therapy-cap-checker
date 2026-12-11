@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { type FC, useMemo, useState } from 'react'
 
 import { checkDailyCap, PLAN_RULES, RATE_CENTS_PER_HOUR, totalsOverCap } from '@/daily-cap'
 import { OverCapTable } from '@/report/components/OverCapTable'
@@ -14,7 +14,9 @@ import { masthead, page, results, resultsHead, sampleNote } from '@/report/style
 const rules = ruleStatement(PLAN_RULES, RATE_CENTS_PER_HOUR)
 const note = supervisionNote(PLAN_RULES)
 
-export const Report = ({ sampleData }: { sampleData: string }) => {
+type ReportProps = { sampleData: string }
+
+export const Report: FC<ReportProps> = ({ sampleData }) => {
   const daysOver = useMemo(
     () => checkDailyCap(readScheduleExport(sampleData).sessions).days.filter((day) => day.overMinutes > 0),
     [sampleData],
