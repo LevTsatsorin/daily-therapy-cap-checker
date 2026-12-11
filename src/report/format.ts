@@ -1,0 +1,51 @@
+import type { CapRule } from '../daily-cap'
+
+const dateFormat = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+const wholeNumber = new Intl.NumberFormat('en-US')
+const list = new Intl.ListFormat('en', { type: 'conjunction' })
+
+export function formatDuration(minutes: number): string {
+  const h = Math.floor(minutes / 60)
+  const min = minutes % 60
+  if (h === 0) return `${min} min`
+  return min === 0 ? `${h} h` : `${h} h ${min} min`
+}
+
+export function formatAmount(cents: number): string {
+  return `$${wholeNumber.format(Math.floor(cents / 100))}.${String(cents % 100).padStart(2, '0')}`
+}
+
+export function formatDate(isoDate: string): string {
+  return dateFormat.format(new Date(`${isoDate}T00:00:00Z`)).replace(',', '')
+}
+
+export function ruleStatement(rules: Readonly<Record<string, CapRule>>, rateCentsPerHour: number): string[] {
+  const groups = new Map<string, { plans: string[]; rule: CapRule }>()
+  for (const [plan, rule] of Object.entries(rules)) {
+    const key = `${rule.capMinutes} ${rule.countedServices.join('|')}`
+    const group = groups.get(key) ?? { plans: [], rule }
+    group.plans.push(plan)
+    groups.set(key, group)
+  }
+  const capped = [...groups.values()].filter((g) => g.rule.capMinutes !== null)
+  const uncapped = [...groups.values()].filter((g) => g.rule.capMinutes === null).flatMap((g) => g.plans)
+  const sentences: string[] = []
+  for (const { plans, rule } of capped) {
+    const one = plans.length === 1
+    sentences.push(
+      `${list.format(plans)} ${one ? 'has' : 'have'} a daily cap of ${formatDuration(rule.capMinutes ?? 0)}: the most therapy time the plan pays for one client on one date.`,
+      `On ${one ? 'this plan' : 'these plans'} only ${list.format(rule.countedServices)} ${rule.countedServices.length === 1 ? 'counts' : 'count'} toward the daily cap.`,
+    )
+  }
+  if (capped.some((g) => g.rule.countedServices.includes('Supervision'))) {
+    sentences.push('Each session counts in full, so a supervisor’s time inside a therapist’s session counts as well.')
+  }
+  sentences.push('Cancelled sessions do not count.')
+  if (uncapped.length > 0) {
+    sentences.push(
+      `${list.format(uncapped)} ${uncapped.length === 1 ? 'has' : 'have'} no daily cap, so client-days on ${uncapped.length === 1 ? 'it' : 'them'} are never listed, however long.`,
+    )
+  }
+  sentences.push(`Time over the cap is valued at the hourly rate of ${formatAmount(rateCentsPerHour)}.`)
+  return sentences
+}
