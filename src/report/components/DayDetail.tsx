@@ -25,8 +25,8 @@ export const DayDetail: FC<DayDetailProps> = ({ day }) => (
         </tr>
       </thead>
       <tbody>
-        {sessionsInTimeOrder(day).map(({ session, notCounted: reason }) => (
-          <tr key={session.sessionId}>
+        {sessionsInTimeOrder(day).map(({ session, notCounted: reason }, index) => (
+          <tr key={`${index} ${session.sessionId}`}>
             <td>{session.service}</td>
             <td data-label="Provider">
               {session.providerId}, {session.providerRole}

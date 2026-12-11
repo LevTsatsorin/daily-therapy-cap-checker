@@ -1,6 +1,6 @@
-import { type FC, useMemo, useState } from 'react'
+import { type FC, useMemo, useRef, useState } from 'react'
 
-import { checkDailyCap, PLAN_RULES, RATE_CENTS_PER_HOUR, totalsOverCap } from '@/daily-cap'
+import { checkDailyCap, daysOverCap, PLAN_RULES, RATE_CENTS_PER_HOUR, totalsOverCap } from '@/daily-cap'
 import { FileChoice } from '@/report/components/FileChoice'
 import { FileNotice } from '@/report/components/FileNotice'
 import { OverCapTable } from '@/report/components/OverCapTable'
@@ -8,6 +8,7 @@ import { ALL_PLANS, PlanFilter } from '@/report/components/PlanFilter'
 import { RuleStatement } from '@/report/components/RuleStatement'
 import { Summary } from '@/report/components/Summary'
 import {
+  fileNotRead,
   leftOutWarning,
   missingColumnsMessage,
   noSessionsInFile,
@@ -36,13 +37,22 @@ export const Report: FC<ReportProps> = ({ sampleData }) => {
   const [openDays, setOpenDays] = useState<ReadonlySet<string>>(new Set())
 
   const check = useMemo(() => checkDailyCap(file.scheduleExport.sessions), [file])
-  const daysOver = useMemo(() => check.days.filter((day) => day.overMinutes > 0), [check])
+  const daysOver = useMemo(() => daysOverCap(check.days), [check])
   const plans = useMemo(() => [...new Set(daysOver.map((day) => day.plan))].sort(), [daysOver])
   const shown = useMemo(() => (plan === ALL_PLANS ? daysOver : daysOver.filter((day) => day.plan === plan)), [daysOver, plan])
   const totals = useMemo(() => totalsOverCap(shown), [shown])
 
+  const latestRead = useRef(0)
   const chooseFile = async (chosen: File) => {
-    const scheduleExport = readScheduleExport(await chosen.text())
+    latestRead.current += 1
+    const read = latestRead.current
+    const text = await chosen.text().catch(() => null)
+    if (read !== latestRead.current) return
+    if (text === null) {
+      setNotRead(fileNotRead(chosen.name))
+      return
+    }
+    const scheduleExport = readScheduleExport(text)
     if (scheduleExport.missingColumns.length > 0) {
       setNotRead(missingColumnsMessage(chosen.name, scheduleExport.missingColumns))
       return
