@@ -1,13 +1,15 @@
-import './styles/theme.css'
 import { useMemo, useState } from 'react'
-import { checkDailyCap, PLAN_RULES, RATE_CENTS_PER_HOUR, totalsOverCap } from '../daily-cap'
-import { readScheduleExport } from '../sessions'
-import { ruleStatement, supervisionNote } from './format'
-import { OverCapTable } from './components/OverCapTable'
-import { ALL_PLANS, PlanFilter } from './components/PlanFilter'
-import { masthead, page, results, resultsHead, sampleNote } from './styles/Report.css'
-import { RuleStatement } from './components/RuleStatement'
-import { Summary } from './components/Summary'
+
+import { checkDailyCap, PLAN_RULES, RATE_CENTS_PER_HOUR, totalsOverCap } from '@/daily-cap'
+import { OverCapTable } from '@/report/components/OverCapTable'
+import { ALL_PLANS, PlanFilter } from '@/report/components/PlanFilter'
+import { RuleStatement } from '@/report/components/RuleStatement'
+import { Summary } from '@/report/components/Summary'
+import { ruleStatement, supervisionNote } from '@/report/format'
+import { readScheduleExport } from '@/sessions'
+
+import '@/report/styles/theme.css'
+import { masthead, page, results, resultsHead, sampleNote } from '@/report/styles/Report.css'
 
 const rules = ruleStatement(PLAN_RULES, RATE_CENTS_PER_HOUR)
 const note = supervisionNote(PLAN_RULES)

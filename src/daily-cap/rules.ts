@@ -1,4 +1,4 @@
-import type { CapRule } from './types'
+import type { CapRule } from '@/daily-cap/types'
 
 export const PLAN_RULES: Record<string, CapRule> = {
   'Bluebonnet Health Plan': { capMinutes: 480, countedServices: ['Direct therapy', 'Supervision'] },

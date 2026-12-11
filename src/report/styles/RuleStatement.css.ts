@@ -1,5 +1,6 @@
 import { globalStyle, style } from '@vanilla-extract/css'
-import { vars } from './theme.css'
+
+import { vars } from '@/report/styles/theme.css'
 
 export const rules = style({
   marginTop: '1.5rem',

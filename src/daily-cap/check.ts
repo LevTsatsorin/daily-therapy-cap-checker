@@ -1,6 +1,6 @@
-import type { Session } from '../sessions'
-import { PLAN_RULES, RATE_CENTS_PER_HOUR } from './rules'
-import type { CapRule, CheckResult, DayResult } from './types'
+import { PLAN_RULES, RATE_CENTS_PER_HOUR } from '@/daily-cap/rules'
+import type { CapRule, CheckResult, DayResult } from '@/daily-cap/types'
+import type { Session } from '@/sessions'
 
 export type OverCapTotals = { daysOver: number; overMinutes: number; overCents: number; daysOverByPlan: Record<string, number> }
 

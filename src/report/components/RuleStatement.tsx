@@ -1,4 +1,4 @@
-import { rules } from '../styles/RuleStatement.css'
+import { rules } from '@/report/styles/RuleStatement.css'
 
 export const RuleStatement = ({ note, sentences }: { note: string | null; sentences: readonly string[] }) => (
   <section className={rules} aria-labelledby="rules-heading">

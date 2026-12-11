@@ -1,5 +1,6 @@
 import { globalStyle, style } from '@vanilla-extract/css'
-import { narrowScreen, vars } from './theme.css'
+
+import { narrowScreen, vars } from '@/report/styles/theme.css'
 
 export const scroll = style({
   marginTop: '1.5rem',

@@ -1,4 +1,4 @@
-import { planFilter, select } from '../styles/PlanFilter.css'
+import { planFilter, select } from '@/report/styles/PlanFilter.css'
 
 export const ALL_PLANS = ''
 
