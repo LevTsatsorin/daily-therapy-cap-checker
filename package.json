@@ -7,14 +7,18 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "verify": "eslint . && tsc && vitest run --passWithNoTests"
+    "preview": "vite preview",
+    "verify": "eslint . && tsc && vitest run --dir src --passWithNoTests",
+    "e2e": "playwright test"
   },
   "dependencies": {
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.0",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
