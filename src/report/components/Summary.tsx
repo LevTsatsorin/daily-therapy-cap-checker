@@ -1,9 +1,9 @@
 import type { OverCapTotals } from '../../daily-cap'
 import { formatAmount, formatDuration } from '../format'
-import styles from '../styles/Summary.module.css'
+import { summary } from '../styles/Summary.css'
 
 export const Summary = ({ totals }: { totals: OverCapTotals }) => (
-  <dl className={styles.summary} aria-live="polite">
+  <dl className={summary} aria-live="polite">
     <div>
       <dt>Client-days over the cap</dt>
       <dd>{totals.daysOver}</dd>

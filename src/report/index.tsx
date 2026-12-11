@@ -5,7 +5,7 @@ import { readScheduleExport } from '../sessions'
 import { ruleStatement, supervisionNote } from './format'
 import { OverCapTable } from './components/OverCapTable'
 import { ALL_PLANS, PlanFilter } from './components/PlanFilter'
-import styles from './styles/Report.module.css'
+import { masthead, page, results, resultsHead, sampleNote } from './styles/Report.css'
 import { RuleStatement } from './components/RuleStatement'
 import { Summary } from './components/Summary'
 
@@ -23,20 +23,20 @@ export const Report = ({ sampleData }: { sampleData: string }) => {
   const totals = useMemo(() => totalsOverCap(shown), [shown])
 
   return (
-    <main className={styles.page}>
-      <header className={styles.masthead}>
+    <main className={page}>
+      <header className={masthead}>
         <h1>Daily cap checker</h1>
         <p>Every client-day over its plan’s daily cap, with the time and amount the plan will refuse.</p>
       </header>
 
-      <p className={styles.sampleNote}>
+      <p className={sampleNote}>
         <strong>Sample data.</strong> Four weeks of past sessions, showing what the check would have caught.
       </p>
 
       <RuleStatement note={note} sentences={rules} />
 
-      <section className={styles.results} aria-labelledby="results-heading">
-        <div className={styles.resultsHead}>
+      <section className={results} aria-labelledby="results-heading">
+        <div className={resultsHead}>
           <h2 id="results-heading">Over the cap</h2>
           <PlanFilter plans={plans} selected={plan} onChange={setPlan} />
         </div>
