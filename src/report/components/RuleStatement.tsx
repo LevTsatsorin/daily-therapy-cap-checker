@@ -1,7 +1,7 @@
-import styles from '../styles/RuleStatement.module.css'
+import { rules } from '../styles/RuleStatement.css'
 
 export const RuleStatement = ({ note, sentences }: { note: string | null; sentences: readonly string[] }) => (
-  <section className={styles.rules} aria-labelledby="rules-heading">
+  <section className={rules} aria-labelledby="rules-heading">
     <h2 id="rules-heading">How the check counts</h2>
     {note && <p>{note}</p>}
     <details>
