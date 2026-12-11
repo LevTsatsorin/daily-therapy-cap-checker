@@ -22,7 +22,7 @@ Capacity calculations and C4 diagrams are omitted: one static page, a handful of
 
 ```
 src/
-  sessions/    CSV text -> { sessions, problems }     spec: session-import
+  sessions/    CSV text -> { missingColumns, sessions, leftOutRows } spec: session-import
   daily-cap/   sessions + rules -> day results        spec: daily-cap-check
   report/      React screen                           spec: over-cap-report
   main.tsx     wires the three; imports data/sessions.csv as text
