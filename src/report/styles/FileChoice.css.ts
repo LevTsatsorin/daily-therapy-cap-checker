@@ -1,38 +1,30 @@
 import { globalStyle, style } from '@vanilla-extract/css'
 
-import { vars } from '@/report/styles/theme.css'
+import { vars, wideScreen } from '@/report/styles/theme.css'
 
 export const fileChoice = style({
-  marginTop: '1.25rem',
   padding: '1rem',
   border: `1px solid ${vars.lineStrong}`,
   borderRadius: '6px',
   background: vars.surface,
   maxWidth: '65ch',
+  '@media': { [wideScreen]: { maxWidth: 'none' } },
 })
 
 export const help = style({
   marginTop: '0.25rem',
-  color: vars.muted,
-  overflowWrap: 'anywhere',
-})
-
-globalStyle(`${fileChoice} code`, {
-  fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
-  fontSize: '0.875em',
-  color: vars.ink,
 })
 
 globalStyle(`${fileChoice} label`, {
   display: 'block',
-  marginTop: '0.875rem',
+  marginTop: '0.75rem',
   fontWeight: '600',
 })
 
 export const input = style({
   display: 'block',
   maxWidth: '100%',
-  marginTop: '0.25rem',
+  marginTop: '0.375rem',
   font: 'inherit',
   fontSize: '0.9375rem',
   accentColor: vars.accent,
@@ -52,11 +44,47 @@ export const input = style({
   },
 })
 
-export const shown = style({
+export const stays = style({
+  marginTop: '0.5rem',
+  fontSize: '0.875rem',
+  color: vars.muted,
+})
+
+export const columns = style({
   marginTop: '0.875rem',
-  padding: '0.625rem 0.875rem',
-  border: `1px solid ${vars.accentLine}`,
-  borderRadius: '6px',
-  background: vars.accentWash,
-  overflowWrap: 'anywhere',
+  paddingTop: '0.75rem',
+  borderTop: `1px solid ${vars.line}`,
+})
+
+globalStyle(`${columns} summary`, {
+  width: 'fit-content',
+  fontSize: '0.9375rem',
+  fontWeight: '600',
+  color: vars.accent,
+  cursor: 'pointer',
+})
+
+globalStyle(`${columns} summary:hover`, {
+  textDecoration: 'underline',
+  textUnderlineOffset: '0.2em',
+})
+
+globalStyle(`${columns} p`, {
+  marginTop: '0.375rem',
+  fontSize: '0.875rem',
+  color: vars.muted,
+})
+
+export const columnList = style({
+  display: 'grid',
+  gridTemplateColumns: 'repeat(auto-fill, minmax(9rem, 1fr))',
+  gap: '0.125rem 1rem',
+  margin: '0.25rem 0 0',
+  padding: '0',
+  listStyle: 'none',
+})
+
+globalStyle(`${columnList} code`, {
+  fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
+  fontSize: '0.875rem',
 })

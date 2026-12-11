@@ -1,6 +1,6 @@
 import { globalStyle, style } from '@vanilla-extract/css'
 
-import { vars } from '@/report/styles/theme.css'
+import { vars, wideScreen } from '@/report/styles/theme.css'
 
 export const page = style({
   maxWidth: '68rem',
@@ -14,6 +14,13 @@ globalStyle(`${masthead} p`, {
   marginTop: '0.25rem',
   color: vars.muted,
   maxWidth: '65ch',
+})
+
+export const intro = style({
+  display: 'grid',
+  gap: '1.5rem',
+  marginTop: '1.25rem',
+  '@media': { [wideScreen]: { gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '2.5rem', alignItems: 'start' } },
 })
 
 export const nothingOver = style({
@@ -32,7 +39,19 @@ export const results = style({
 export const resultsHead = style({
   display: 'flex',
   flexWrap: 'wrap',
-  alignItems: 'center',
+  alignItems: 'end',
   justifyContent: 'space-between',
   gap: '0.75rem 1.5rem',
+})
+
+export const source = style({
+  marginTop: '0.125rem',
+  maxWidth: '65ch',
+  fontSize: '0.9375rem',
+  color: vars.muted,
+  overflowWrap: 'anywhere',
+})
+
+globalStyle(`${source} strong`, {
+  color: vars.ink,
 })

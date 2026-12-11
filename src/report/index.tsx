@@ -21,7 +21,7 @@ import {
 import { readScheduleExport, type ScheduleExport } from '@/sessions'
 
 import '@/report/styles/theme.css'
-import { masthead, nothingOver, page, results, resultsHead } from '@/report/styles/Report.css'
+import { intro, masthead, nothingOver, page, results, resultsHead, source } from '@/report/styles/Report.css'
 
 const rules = ruleStatement(PLAN_RULES, RATE_CENTS_PER_HOUR)
 const note = supervisionNote(PLAN_RULES)
@@ -79,10 +79,10 @@ export const Report: FC<ReportProps> = ({ sampleData }) => {
         <p>Every client-day over its plan’s daily cap, with the time and amount the plan will refuse.</p>
       </header>
 
-      <FileChoice fileName={file.name} onChoose={chooseFile} />
-      {notRead && <FileNotice kind="error" message={notRead} />}
-
-      <RuleStatement note={note} sentences={rules} />
+      <div className={intro}>
+        <FileChoice error={notRead} onChoose={chooseFile} />
+        <RuleStatement note={note} sentences={rules} />
+      </div>
 
       {sessions.length === 0 ? (
         leftOutRows.length > 0 ? (
@@ -93,7 +93,20 @@ export const Report: FC<ReportProps> = ({ sampleData }) => {
       ) : (
         <section className={results} aria-labelledby="results-heading">
           <div className={resultsHead}>
-            <h2 id="results-heading">Over the cap</h2>
+            <div>
+              <h2 id="results-heading">Over the cap</h2>
+              <p className={source} role="status">
+                {file.name === null ? (
+                  <>
+                    <strong>Sample data.</strong> Four weeks of past sessions, showing what the check would have caught.
+                  </>
+                ) : (
+                  <>
+                    Showing the schedule export <strong>{file.name}</strong>.
+                  </>
+                )}
+              </p>
+            </div>
             {daysOver.length > 0 && <PlanFilter plans={plans} selected={plan} onChange={setPlan} />}
           </div>
 
