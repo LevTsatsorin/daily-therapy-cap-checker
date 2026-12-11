@@ -1,4 +1,4 @@
-import styles from './RuleStatement.module.css'
+import styles from '../styles/RuleStatement.module.css'
 
 export const RuleStatement = ({ note, sentences }: { note: string | null; sentences: readonly string[] }) => (
   <section className={styles.rules} aria-labelledby="rules-heading">

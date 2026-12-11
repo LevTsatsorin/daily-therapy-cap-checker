@@ -1,6 +1,6 @@
-import type { DayResult } from '../daily-cap'
-import { formatAmount, formatDate, formatDuration } from './format'
-import styles from './OverCapTable.module.css'
+import type { DayResult } from '../../daily-cap'
+import { formatAmount, formatDate, formatDuration } from '../format'
+import styles from '../styles/OverCapTable.module.css'
 
 export const OverCapTable = ({ days, caption }: { days: readonly DayResult[]; caption: string }) => (
   <div className={styles.scroll} role="region" aria-labelledby="days-caption" tabIndex={0}>

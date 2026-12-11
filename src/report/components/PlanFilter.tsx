@@ -1,4 +1,4 @@
-import styles from './PlanFilter.module.css'
+import styles from '../styles/PlanFilter.module.css'
 
 export const ALL_PLANS = ''
 
