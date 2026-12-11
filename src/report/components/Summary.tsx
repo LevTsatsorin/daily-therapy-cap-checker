@@ -1,9 +1,13 @@
+import type { FC } from 'react'
+
 import type { OverCapTotals } from '@/daily-cap'
 import { formatAmount, formatDuration } from '@/report/format'
 
 import { summary } from '@/report/styles/Summary.css'
 
-export const Summary = ({ totals }: { totals: OverCapTotals }) => (
+type SummaryProps = { totals: OverCapTotals }
+
+export const Summary: FC<SummaryProps> = ({ totals }) => (
   <dl className={summary} aria-live="polite">
     <div>
       <dt>Client-days over the cap</dt>

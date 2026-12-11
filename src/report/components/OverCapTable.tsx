@@ -1,9 +1,13 @@
+import type { FC } from 'react'
+
 import type { DayResult } from '@/daily-cap'
 import { formatAmount, formatDate, formatDuration } from '@/report/format'
 
 import { num, scroll, table } from '@/report/styles/OverCapTable.css'
 
-export const OverCapTable = ({ days, caption }: { days: readonly DayResult[]; caption: string }) => (
+type OverCapTableProps = { days: readonly DayResult[]; caption: string }
+
+export const OverCapTable: FC<OverCapTableProps> = ({ days, caption }) => (
   <div className={scroll} role="region" aria-labelledby="days-caption" tabIndex={0}>
     <table className={table}>
       <caption id="days-caption">{caption}, earliest date first</caption>
