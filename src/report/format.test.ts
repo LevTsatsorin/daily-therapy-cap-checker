@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { formatAmount, formatDate, formatDuration, ruleStatement } from './format'
+import type { CapRule } from '../daily-cap'
+import { formatAmount, formatDate, formatDuration, ruleStatement, supervisionNote } from './format'
 
 describe('formatDuration', () => {
   it.each([
@@ -37,19 +38,16 @@ describe('formatDate', () => {
   })
 })
 
+const rules: Record<string, CapRule> = {
+  'Plan A': { capMinutes: 480, countedServices: ['Direct therapy', 'Supervision'] },
+  'Plan B': { capMinutes: 480, countedServices: ['Direct therapy', 'Supervision'] },
+  'Plan C': { capMinutes: 360, countedServices: ['Direct therapy'] },
+  'Plan D': { capMinutes: null, countedServices: [] },
+}
+
 describe('ruleStatement', () => {
   it('groups plans by rule and names plans with no daily cap', () => {
-    expect(
-      ruleStatement(
-        {
-          'Plan A': { capMinutes: 480, countedServices: ['Direct therapy', 'Supervision'] },
-          'Plan B': { capMinutes: 480, countedServices: ['Direct therapy', 'Supervision'] },
-          'Plan C': { capMinutes: 360, countedServices: ['Direct therapy'] },
-          'Plan D': { capMinutes: null, countedServices: [] },
-        },
-        7000,
-      ),
-    ).toEqual([
+    expect(ruleStatement(rules, 7000)).toEqual([
       'Plan A and Plan B have a daily cap of 8 h: the most therapy time the plan pays for one client on one date.',
       'On these plans only Direct therapy and Supervision count toward the daily cap.',
       'Plan C has a daily cap of 6 h: the most therapy time the plan pays for one client on one date.',
@@ -57,7 +55,31 @@ describe('ruleStatement', () => {
       'Each session counts in full, so a supervisor’s time inside a therapist’s session counts as well.',
       'Cancelled sessions do not count.',
       'Plan D has no daily cap, so client-days on it are never listed, however long.',
-      'Time over the cap is valued at the hourly rate of $70.00.',
+      'Time over the cap is valued at the hourly rate, $70 an hour.',
     ])
+  })
+
+  it.each([
+    [7000, '$70 an hour'],
+    [125000, '$1,250 an hour'],
+    [7050, '$70.50 an hour'],
+  ])('hourly rate of %i cents: %s', (cents, text) => {
+    expect(ruleStatement(rules, cents).at(-1)).toBe(`Time over the cap is valued at the hourly rate, ${text}.`)
+  })
+})
+
+describe('supervisionNote', () => {
+  const note = 'a supervisor’s time inside a therapist’s session counts on top of the therapist’s time, so a client-day can count more hours than passed on the clock.'
+
+  it('every capped plan counts Supervision: speaks of plans with a daily cap', () => {
+    expect(supervisionNote({ 'Plan A': rules['Plan A'], 'Plan D': rules['Plan D'] })).toBe(`On plans with a daily cap, ${note}`)
+  })
+
+  it('some capped plans count Supervision: names them', () => {
+    expect(supervisionNote(rules)).toBe(`On Plan A and Plan B, ${note}`)
+  })
+
+  it('no capped plan counts Supervision: no note', () => {
+    expect(supervisionNote({ 'Plan C': { capMinutes: 360, countedServices: ['Direct therapy'] } })).toBeNull()
   })
 })

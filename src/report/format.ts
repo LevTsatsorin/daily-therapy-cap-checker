@@ -46,6 +46,15 @@ export function ruleStatement(rules: Readonly<Record<string, CapRule>>, rateCent
       `${list.format(uncapped)} ${uncapped.length === 1 ? 'has' : 'have'} no daily cap, so client-days on ${uncapped.length === 1 ? 'it' : 'them'} are never listed, however long.`,
     )
   }
-  sentences.push(`Time over the cap is valued at the hourly rate of ${formatAmount(rateCentsPerHour)}.`)
+  const rate = rateCentsPerHour % 100 === 0 ? `$${wholeNumber.format(rateCentsPerHour / 100)}` : formatAmount(rateCentsPerHour)
+  sentences.push(`Time over the cap is valued at the hourly rate, ${rate} an hour.`)
   return sentences
+}
+
+export function supervisionNote(rules: Readonly<Record<string, CapRule>>): string | null {
+  const capped = Object.entries(rules).filter(([, rule]) => rule.capMinutes !== null)
+  const plans = capped.filter(([, rule]) => rule.countedServices.includes('Supervision')).map(([plan]) => plan)
+  if (plans.length === 0) return null
+  const where = plans.length === capped.length ? 'On plans with a daily cap' : `On ${list.format(plans)}`
+  return `${where}, a supervisor’s time inside a therapist’s session counts on top of the therapist’s time, so a client-day can count more hours than passed on the clock.`
 }
