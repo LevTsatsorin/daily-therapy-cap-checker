@@ -1,5 +1,5 @@
-import { parseCsv } from './csv'
-import { SERVICES, type Session } from './types'
+import { parseCsv } from '@/sessions/csv'
+import { SERVICES, type Session } from '@/sessions/types'
 
 export type LeftOutRow = { row: number; reason: string }
 export type ScheduleExport = { missingColumns: string[]; sessions: Session[]; leftOutRows: LeftOutRow[] }

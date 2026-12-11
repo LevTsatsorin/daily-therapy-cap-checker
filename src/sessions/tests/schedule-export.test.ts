@@ -1,6 +1,7 @@
-import sampleData from '../../../data/sessions.csv?raw'
 import { describe, expect, it } from 'vitest'
-import { readScheduleExport, type Session } from '../index'
+
+import { readScheduleExport, type Session } from '@/sessions'
+import sampleData from '@data/sessions.csv?raw'
 
 const ROW = {
   session_id: 'S-1',

@@ -1,4 +1,4 @@
-import type { CapRule } from '../daily-cap'
+import type { CapRule } from '@/daily-cap'
 
 const dateFormat = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
 const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })

@@ -1,5 +1,6 @@
 import { globalStyle, style } from '@vanilla-extract/css'
-import { vars } from './theme.css'
+
+import { vars } from '@/report/styles/theme.css'
 
 export const page = style({
   maxWidth: '68rem',

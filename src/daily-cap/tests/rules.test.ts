@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import type { Service, Session } from '../../sessions'
-import { checkDailyCap, totalsOverCap } from '../index'
+
+import { checkDailyCap, totalsOverCap } from '@/daily-cap'
+import type { Service, Session } from '@/sessions'
 
 const minutes = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3))
 
