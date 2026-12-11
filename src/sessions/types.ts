@@ -1,4 +1,6 @@
-export type Service = 'Direct therapy' | 'Supervision' | 'Group session' | 'Parent training'
+export const SERVICES = ['Direct therapy', 'Supervision', 'Group session', 'Parent training'] as const
+
+export type Service = (typeof SERVICES)[number]
 
 export type Session = {
   sessionId: string

@@ -28,5 +28,5 @@ function splitLine(line: string): string[] {
     }
   }
   fields.push(field)
-  return fields
+  return fields.map((f) => f.trim())
 }
