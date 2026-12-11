@@ -6,7 +6,7 @@ Working rules: `CLAUDE.md` → Workflow. Budget: 8 h of own time, 1 h already sp
 - [x] 1.2 Scaffold Vite + React + TypeScript (strict) with pnpm. Check: `pnpm build` exits 0.
 - [x] 1.3 Add ESLint with the import rule from design D1, Vitest, and `pnpm verify`. Check: `pnpm verify` exits 0; an import of `report` from `daily-cap` fails lint.
 - [x] 1.4 Add Playwright and the axe scanner on `vite preview` with one smoke test, and one GitHub Actions job that runs `pnpm verify` then `pnpm e2e` on every pull request. Check: the job is green on a pull request.
-- [ ] 1.5 Connect Vercel. Check: the public link opens the placeholder in a private window.
+- [x] 1.5 Connect Vercel. Check: the public link opens the placeholder in a private window.
 
 ## 2. Counting logic, test-first (budget 1.5 h)
 
