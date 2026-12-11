@@ -1,4 +1,3 @@
-/// <reference types="vite/client" />
 import sampleData from '../../data/sessions.csv?raw'
 import { describe, expect, it } from 'vitest'
 import { readScheduleExport, type Session } from './index'

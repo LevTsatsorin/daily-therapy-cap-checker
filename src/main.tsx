@@ -1,4 +1,3 @@
-/// <reference types="vite/client" />
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import sampleData from '../data/sessions.csv?raw'
