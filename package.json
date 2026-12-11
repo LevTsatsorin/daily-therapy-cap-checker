@@ -8,7 +8,7 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "verify": "eslint . && tsc && vitest run --dir src --passWithNoTests",
+    "verify": "eslint . && tsc && vitest run --dir src",
     "e2e": "playwright test"
   },
   "dependencies": {
