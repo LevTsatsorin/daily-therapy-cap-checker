@@ -25,6 +25,34 @@ test('sample data: labelled as past sessions, summary and table of every client-
   await expect(rows.nth(1).getByRole('cell').first()).toHaveText('Mon 2 Nov 2026')
 })
 
+test('first visit: sample label next to the prompt to choose a schedule export, with the columns it needs', async ({ page }) => {
+  const prompt = page.getByRole('region', { name: 'Check an upcoming schedule' })
+  await expect(prompt.getByLabel('Schedule export (CSV)')).toHaveAttribute('type', 'file')
+  await expect(prompt.getByRole('status')).toHaveText('Sample data. Four weeks of past sessions, showing what the check would have caught.')
+  for (const column of ['session_id', 'date', 'client_id', 'plan', 'service', 'provider_id', 'provider_role', 'start_time', 'end_time', 'status']) {
+    await expect(prompt.locator('code', { hasText: new RegExp(`^${column}$`) })).toHaveCount(1)
+  }
+  await expect(prompt).toContainText('CSV export of sessions from the scheduling tool')
+  await expect(prompt).toContainText('The file stays on this computer')
+})
+
+test('valid file: results are recalculated from the file and the sample label is removed', async ({ page }) => {
+  const csv = [
+    'session_id,date,client_id,plan,service,provider_id,provider_role,start_time,end_time,status',
+    'U-1,2026-12-14,C-101,Bluebonnet Health Plan,Direct therapy,T-01,Therapist,08:00,16:00,Scheduled',
+    'U-2,2026-12-14,C-101,Bluebonnet Health Plan,Supervision,B-01,Supervisor,10:00,11:30,Scheduled',
+    'U-3,2026-12-14,C-102,Pecan Valley Care,Direct therapy,T-02,Therapist,09:00,16:00,Scheduled',
+  ].join('\n')
+  await page.getByLabel('Schedule export (CSV)').setInputFiles({ name: 'upcoming.csv', mimeType: 'text/csv', buffer: Buffer.from(csv) })
+
+  await expect(page.getByRole('region', { name: 'Check an upcoming schedule' }).getByRole('status')).toHaveText('Showing the schedule export upcoming.csv.')
+  await expect(page.getByText('past sessions, showing what the check would have caught')).toHaveCount(0)
+  await expect(page.getByRole('definition')).toHaveText(['1', '1 h 30 min', '$105.00'])
+  const rows = page.getByRole('table', { name: /client-days over the cap/i }).locator('tbody').getByRole('row')
+  await expect(rows).toHaveCount(1)
+  await expect(rows.getByRole('cell')).toHaveText(['Mon 14 Dec 2026', 'C-101', 'Bluebonnet Health Plan', '9 h 30 min', '1 h 30 min', '$105.00'])
+})
+
 test('one plan: table and summary cover that plan only', async ({ page }) => {
   await page.getByRole('combobox', { name: 'Plan' }).selectOption({ label: 'Bluebonnet Health Plan' })
   const table = page.getByRole('table', { name: /Bluebonnet Health Plan client-days over the cap/ })

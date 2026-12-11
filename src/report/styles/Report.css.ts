@@ -16,13 +16,13 @@ globalStyle(`${masthead} p`, {
   maxWidth: '65ch',
 })
 
-export const sampleNote = style({
-  marginTop: '1.25rem',
-  padding: '0.625rem 0.875rem',
-  border: '1px solid #c4d5e2',
+export const nothingOver = style({
+  marginTop: '1rem',
+  padding: '0.875rem 1rem',
+  border: `1px solid ${vars.line}`,
   borderRadius: '6px',
-  background: vars.accentWash,
-  maxWidth: '65ch',
+  background: vars.surface,
+  fontWeight: '600',
 })
 
 export const results = style({
