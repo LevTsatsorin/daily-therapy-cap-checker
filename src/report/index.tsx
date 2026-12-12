@@ -97,9 +97,9 @@ export const Report: FC<ReportProps> = ({ sampleData }) => {
 
       {sessions.length === 0 ? (
         leftOutRows.length > 0 ? (
-          <FileNotice kind="error" heading={NOTICE_HEADING.fileNotRead} body={noSessionsRead(fileName, leftOutRows.length)} leftOutRows={leftOutRows} />
+          <FileNotice kind="error" heading={NOTICE_HEADING.fileNotRead} level={2} body={noSessionsRead(fileName, leftOutRows.length)} leftOutRows={leftOutRows} />
         ) : (
-          <FileNotice kind="error" heading={NOTICE_HEADING.fileNotRead} body={noSessionsInFile(fileName)} />
+          <FileNotice kind="error" heading={NOTICE_HEADING.fileNotRead} level={2} body={noSessionsInFile(fileName)} />
         )
       ) : (
         <section className={results} aria-labelledby={RESULTS_HEADING_ID}>

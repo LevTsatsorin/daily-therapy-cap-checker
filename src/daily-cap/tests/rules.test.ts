@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { checkDailyCap, totalsOverCap } from '@/daily-cap'
+import { checkDailyCap, PLAN_RULES, totalsOverCap } from '@/daily-cap'
 import type { Service, Session } from '@/sessions'
 
 const minutes = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3))
@@ -22,6 +22,11 @@ const session = (service: Service, start: string, end: string, more: Partial<Ses
 const countedMinutes = (sessions: Session[]) => checkDailyCap(sessions).days.map((day) => day.countedMinutes)
 
 describe('per-plan cap rule', () => {
+  it('cap rules: no two plan names are the same ignoring letter case and spaces at either end, so a typed name matches one rule at most', () => {
+    const names = Object.keys(PLAN_RULES).map((plan) => plan.trim().toLowerCase())
+    expect(new Set(names).size).toBe(names.length)
+  })
+
   it('plan with no daily cap: its client-day is not over the cap', () => {
     expect(checkDailyCap([session('Direct therapy', '08:00', '18:00', { plan: 'Texas Standard Medicaid' })])).toEqual({
       days: [],

@@ -644,7 +644,7 @@ test.describe('session-import', () => {
   test('Missing column: the previous results stay and a message names the missing column', async ({ page }) => {
     await chooseFile(page, 'no-plan.csv', noPlanColumn)
     const error = fileChoice(page).getByRole('alert')
-    await expect(error.getByRole('heading')).toHaveText('File not read')
+    await expect(error.getByRole('heading', { level: 3 })).toHaveText('File not read')
     await expect(error.locator('p')).toHaveText('no-plan.csv has no plan column. The results shown have not changed.')
     await expect(error.locator('p code')).toHaveText(['no-plan.csv', 'plan'])
     await expect(error.locator('p')).toHaveCSS('font-weight', '400')
@@ -689,7 +689,7 @@ test.describe('session-import', () => {
   test('Dates in another format: an error says no sessions could be read and gives the expected date format, with no results and no all-clear', async ({ page }) => {
     await chooseFile(page, 'other-dates.csv', otherDates)
     const error = page.getByRole('alert')
-    await expect(error.getByRole('heading')).toHaveText('File not read')
+    await expect(error.getByRole('heading', { level: 2 })).toHaveText('File not read')
     await expect(error.locator('p')).toHaveText('No sessions could be read from other-dates.csv, so nothing was checked: 3 rows were left out.')
     await expect(error.locator('p code')).toHaveText(['other-dates.csv'])
     await expect(error.getByText('Row 2: Date "11/2/2026" is not a date in the form YYYY-MM-DD.')).toBeVisible()
@@ -701,7 +701,7 @@ test.describe('session-import', () => {
 
   test('Empty file: an error says the file has no sessions', async ({ page }) => {
     await chooseFile(page, 'empty.csv', [HEADER])
-    await expect(fileNotRead(page).getByRole('heading')).toHaveText('File not read')
+    await expect(fileNotRead(page).getByRole('heading', { level: 2 })).toHaveText('File not read')
     await expect(fileNotRead(page).locator('p')).toHaveText('empty.csv has no sessions: it holds the column names and no rows, so nothing was checked.')
     await expect(fileNotRead(page).locator('p code')).toHaveText(['empty.csv'])
     await expect(page.getByText('No client-day is over the cap')).toHaveCount(0)
