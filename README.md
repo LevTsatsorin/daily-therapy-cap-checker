@@ -4,7 +4,7 @@ A static page. A scheduler chooses a schedule export from the scheduling tool an
 
 - Tool: https://daily-therapy-cap-checker.vercel.app
 - One-pager: [docs/one-pager.md](docs/one-pager.md)
-- Announcement to schedulers: [docs/announcement.md](docs/announcement.md)
+- Announcement to Billing and the schedulers: [docs/announcement.md](docs/announcement.md)
 - What the data says: [docs/data-findings.md](docs/data-findings.md)
 - Repository: https://github.com/LevTsatsorin/daily-therapy-cap-checker
 
@@ -31,7 +31,7 @@ src/
   sessions/    reads a schedule export: columns, sessions, left-out rows with reasons
   daily-cap/   cap rules per plan and the hourly rate (rules.ts), counted time and time over the cap per client-day
   report/      the screen: React components, styles in vanilla-extract
-  main.tsx     wires the three and loads data/sessions.csv as the sample data
+  main.tsx     mounts the screen and gives it data/sessions.csv as the sample data
 ```
 
 Imports go one way, `report` → `daily-cap` → `sessions`, each through its `index.ts`. Lint enforces it. Unit tests sit in each module's `tests/`.
