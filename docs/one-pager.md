@@ -17,7 +17,7 @@ The checker, https://daily-therapy-cap-checker.vercel.app, is a web page for sch
 
 ## What the data showed that nobody asked for
 
-- The request never said how to count ([details](data-findings.md)). Our first reading flagged 108 client-days, 102 false alarms, and missed 20 of the 26 real ones. One email to Billing settled it.
+- The request never said how to count ([details](data-findings.md)). Our first reading flagged 108 client-days (102 false alarms) and missed 20 of the 26 real ones. One email to Billing settled it.
 - Supervision is the cause. On 20 of the 26 client-days, Direct therapy alone is within the cap. Moving the Supervision to a shorter day fixes it without cutting therapy.
 - One client is almost half. C-007 is over the cap on 8 of the 26 client-days, every Tuesday and Thursday: 8 hours of Direct therapy with 2 hours of Supervision inside. That is $1,120 of the $2,432.50 (46%). One change to that recurring schedule fixes all eight days.
 
