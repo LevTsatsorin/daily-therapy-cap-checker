@@ -16,9 +16,8 @@ BREAK, AFTER_BREAK = 90, 20
 
 log = subprocess.run(["git", "log", "--reverse", "--format=%at\t%s"], capture_output=True, text=True).stdout
 groups, previous = collections.Counter(), None
-for line in log.splitlines():
-    stamp, subject = line.split("\t", 1)
-    stamp = int(stamp)
+# Oldest first by author time: a rebase can put an older commit after a newer one.
+for stamp, subject in sorted((int(stamp), subject) for stamp, subject in (line.split("\t", 1) for line in log.splitlines())):
     gap = (stamp - previous) // 60 if previous is not None else AFTER_BREAK
     task = re.match(r"(\d+)\.\d+\b", subject)
     groups[task.group(1) if task else "other"] += gap if gap <= BREAK else AFTER_BREAK

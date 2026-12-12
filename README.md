@@ -50,15 +50,16 @@ A change to a plan's daily cap, its counted services or the hourly rate is an ed
 
 ## Time
 
-Computed from commit times by `python3 scripts/time_log.py`, by task group in `tasks.md`; "other" is work committed without a task id (restructuring, screen changes after review, constants):
+Computed from commit times by `python3 scripts/time_log.py`, by task group in `tasks.md`; "other" is work committed without a task id (restructuring, screen changes after review, constants, fixes after code review):
 
 ```
     1  0 h 24 min
     2  0 h 18 min
-    3  0 h 44 min
-    5  0 h 14 min
-other  3 h 08 min
-total  4 h 48 min  (work before the first commit is not included)
+    3  0 h 58 min
+    4  0 h 22 min
+    5  0 h 36 min
+other  4 h 44 min
+total  7 h 22 min  (work before the first commit is not included)
 ```
 
-Plus 1 h of preparation before the first commit (brief, data exploration, specs): 5 h 48 min in all.
+Plus 1 h of preparation before the first commit (brief, data exploration, specs).
