@@ -1,4 +1,4 @@
-import type { FC, ReactNode } from 'react'
+import type { FC, MouseEvent, ReactNode } from 'react'
 
 import { type DayResult, ruleFor } from '@/daily-cap'
 import {
@@ -13,24 +13,47 @@ import {
 } from '@/report/format'
 import type { Service } from '@/sessions'
 
-import { action, countedTime, notCounted, notCountedFull, notCountedShort, sessions } from '@/report/styles/DayDetail.css'
+import { action, countedTime, DISMISSED, notCounted, notCountedFull, notCountedMark, notCountedShort, notCountedTip, sessions } from '@/report/styles/DayDetail.css'
 import { visuallyHidden } from '@/report/styles/theme.css'
 
-// Screen readers get the full text once; the short text shows the reason on hover; a narrow screen shows the full text.
-const countedTimeCell = (daySession: DaySession, countedServices: readonly Service[]): ReactNode => {
-  const [text, withReason] = sessionCountedTime(daySession, countedServices)
-  if (withReason === null) return text
-  return (
-    <>
-      <span className={notCountedShort} title={withReason} aria-hidden="true">
-        {text}
-      </span>
-      <span className={notCountedFull}>{withReason}</span>
-    </>
+// Escape hides the reason until the pointer or focus leaves the mark.
+const dismissWhileHovered = ({ currentTarget: mark }: MouseEvent<HTMLElement>) => {
+  const onEscape = (event: KeyboardEvent) => event.key === 'Escape' && mark.setAttribute(DISMISSED, '')
+  document.addEventListener('keydown', onEscape)
+  mark.addEventListener(
+    'mouseleave',
+    () => {
+      document.removeEventListener('keydown', onEscape)
+      mark.removeAttribute(DISMISSED)
+    },
+    { once: true },
   )
 }
 
-type SessionColumn = { label: string; numeric?: true; cell: (daySession: DaySession, countedServices: readonly Service[]) => ReactNode }
+// Screen readers get the full text once. On a wide screen the short mark shows the reason at once on hover or focus; the cards show the full text.
+const countedTimeCell = (daySession: DaySession, countedServices: readonly Service[], wide: boolean): ReactNode => {
+  const [text, reason, withReason] = sessionCountedTime(daySession, countedServices)
+  if (withReason === null) return text
+  return (
+    <span
+      className={notCountedMark}
+      tabIndex={wide ? 0 : undefined}
+      onMouseEnter={dismissWhileHovered}
+      onKeyDown={(event) => event.key === 'Escape' && event.currentTarget.setAttribute(DISMISSED, '')}
+      onBlur={(event) => event.currentTarget.removeAttribute(DISMISSED)}
+    >
+      <span className={notCountedShort} aria-hidden="true">
+        {text}
+      </span>
+      <span className={notCountedFull}>{withReason}</span>
+      <span className={notCountedTip} aria-hidden="true">
+        {reason}
+      </span>
+    </span>
+  )
+}
+
+type SessionColumn = { label: string; numeric?: true; cell: (daySession: DaySession, countedServices: readonly Service[], wide: boolean) => ReactNode }
 
 // The first cell is the session card's title on a narrow screen, so it carries no data-label.
 const SESSION_COLUMNS: readonly SessionColumn[] = [
@@ -51,9 +74,9 @@ const SESSION_COLUMNS: readonly SessionColumn[] = [
 
 const numericClass = (daySession: DaySession): string => (daySession.notCounted === null ? countedTime : `${countedTime} ${notCounted}`)
 
-type DayDetailProps = { day: DayResult }
+type DayDetailProps = { day: DayResult; wide: boolean }
 
-export const DayDetail: FC<DayDetailProps> = ({ day }) => {
+export const DayDetail: FC<DayDetailProps> = ({ day, wide }) => {
   const [time, rest] = timeToComeOff(day)
   const countedServices = ruleFor(day.plan)?.countedServices ?? []
   return (
@@ -81,7 +104,7 @@ export const DayDetail: FC<DayDetailProps> = ({ day }) => {
             <tr key={`${index} ${daySession.session.sessionId}`}>
               {SESSION_COLUMNS.map(({ label, numeric, cell }, column) => (
                 <td key={label} data-label={column === 0 ? undefined : label} className={numeric ? numericClass(daySession) : undefined}>
-                  {cell(daySession, countedServices)}
+                  {cell(daySession, countedServices, wide)}
                 </td>
               ))}
             </tr>

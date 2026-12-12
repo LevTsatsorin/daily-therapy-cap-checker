@@ -56,8 +56,8 @@ type OverCapTableProps = {
 }
 
 export const OverCapTable: FC<OverCapTableProps> = ({ days, caption, sort, onSort, openDays, onToggle }) => {
-  const sortable = !useSyncExternalStore(watchNarrowScreen, isNarrowScreen)
-  const order = sortable ? sort : DEFAULT_SORT
+  const wide = !useSyncExternalStore(watchNarrowScreen, isNarrowScreen)
+  const order = wide ? sort : DEFAULT_SORT
   return (
     <div className={scroll} role="region" aria-labelledby={CAPTION_ID} tabIndex={0}>
       <table className={table}>
@@ -68,7 +68,7 @@ export const OverCapTable: FC<OverCapTableProps> = ({ days, caption, sort, onSor
           <tr>
             {DAY_COLUMNS.map(({ id, label, numeric }) => (
               <th key={id} scope="col" className={numeric ? num : undefined} aria-sort={order.column === id ? order.direction : undefined}>
-                {sortable ? (
+                {wide ? (
                   <button type="button" className={sortButton} onClick={() => onSort(id)}>
                     {label}
                     {order.column === id && (
@@ -99,7 +99,7 @@ export const OverCapTable: FC<OverCapTableProps> = ({ days, caption, sort, onSor
               {row.open && (
                 <tr id={row.detailId}>
                   <td colSpan={DAY_COLUMNS.length} className={detailCell}>
-                    <DayDetail day={day} />
+                    <DayDetail day={day} wide={wide} />
                   </td>
                 </tr>
               )}

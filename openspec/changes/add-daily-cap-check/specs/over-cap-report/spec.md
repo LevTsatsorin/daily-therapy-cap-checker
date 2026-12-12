@@ -44,7 +44,7 @@ On screens wide enough to show the list as a table, the scheduler SHALL be able 
 
 ### Requirement: Day detail
 
-For a listed client-day the system SHALL show its sessions in time order with service, provider, start, end and status, and SHALL state how much time must come off that client-day to bring it to its daily cap, naming the services that count and saying that their sessions can be shortened or moved. Every session SHALL show the time it adds to the counted time; a session that does not count SHALL instead be marked as not counted. The reason (cancelled, or that only the services named by the cap rule count) SHALL be available on hover and to assistive technology, and SHALL be visible where the sessions are shown as cards (narrower than 641 pixels). Under the sessions the detail SHALL total the counted time and show the daily cap taken away from it, leaving the time over the cap.
+For a listed client-day the system SHALL show its sessions in time order with service, provider, start, end and status, and SHALL state how much time must come off that client-day to bring it to its daily cap, naming the services that count and saying that their sessions can be shortened or moved. Every session SHALL show the time it adds to the counted time; a session that does not count SHALL instead be marked as not counted. The reason (cancelled, or that only the services named by the cap rule count) SHALL appear at once on hover and on keyboard focus, SHALL be available to assistive technology, and SHALL be visible where the sessions are shown as cards (narrower than 641 pixels). Under the sessions the detail SHALL total the counted time and show the daily cap taken away from it, leaving the time over the cap.
 
 #### Scenario: Supervision on a full day
 
