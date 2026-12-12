@@ -41,6 +41,10 @@ describe('parseCsv', () => {
     expect(parseCsv(`${header}\n${row}`).rows).toEqual([FIELDS])
   })
 
+  it('gives null for a line with no values, at its position, so later records keep their line', () => {
+    expect(parseCsv(`${HEADER}\n${ROW}\n\n , ,\n${ROW}\n`).rows).toEqual([FIELDS, null, null, FIELDS])
+  })
+
   it('reads the named columns when extra columns are present', () => {
     const header = HEADER.replace(',plan,', ',location,plan,') + ',notes'
     const row = ROW.replace(',Pecan Valley Care,', ',Clinic A,Pecan Valley Care,') + ',"late start, parent called"'
