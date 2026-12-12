@@ -1,7 +1,7 @@
 import type { DayResult } from '@/daily-cap'
+import { CENTS_PER_DOLLAR } from '@/report/format'
 import { COLUMN } from '@/sessions'
 
-const CENTS_PER_DOLLAR = 100
 const LINE_END = '\r\n'
 
 // Date, client and plan keep the schedule export's column names.
@@ -25,5 +25,6 @@ export const daysCsvFileName = (days: readonly DayResult[]): string => {
   const dates = days.map((day) => day.date).toSorted()
   const first = dates.at(0)
   const last = dates.at(-1)
+  if (first === undefined || last === undefined) return 'over-the-cap.csv'
   return `over-the-cap-${first === last ? first : `${first}-to-${last}`}.csv`
 }

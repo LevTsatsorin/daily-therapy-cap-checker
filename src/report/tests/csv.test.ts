@@ -70,6 +70,10 @@ describe('daysCsv', () => {
 })
 
 describe('daysCsvFileName', () => {
+  it('no client-day: no dates in the name', () => {
+    expect(daysCsvFileName([])).toBe('over-the-cap.csv')
+  })
+
   it('one date', () => {
     expect(daysCsvFileName([day('2026-12-14', 'C-001', 'Pecan Valley Care', 540, 7000)])).toBe('over-the-cap-2026-12-14.csv')
   })
