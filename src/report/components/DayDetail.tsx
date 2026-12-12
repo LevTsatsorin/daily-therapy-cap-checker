@@ -1,10 +1,40 @@
-import type { FC } from 'react'
+import type { FC, ReactNode } from 'react'
 
 import type { DayResult } from '@/daily-cap'
-import { dayTotals, formatDate, formatTime, sessionCountedTime, sessionsInTimeOrder, timeToComeOff } from '@/report/format'
+import {
+  type DaySession,
+  dayTotals,
+  formatTime,
+  LABEL,
+  sessionCountedTime,
+  sessionsFor,
+  sessionsInTimeOrder,
+  timeToComeOff,
+} from '@/report/format'
 
 import { action, countedTime, notCounted, sessions } from '@/report/styles/DayDetail.css'
 import { visuallyHidden } from '@/report/styles/theme.css'
+
+type SessionColumn = { label: string; numeric?: true; cell: (daySession: DaySession) => ReactNode }
+
+// The first cell is the session card's title on a narrow screen, so it carries no data-label.
+const SESSION_COLUMNS: readonly SessionColumn[] = [
+  { label: 'Service', cell: ({ session }) => session.service },
+  {
+    label: 'Provider',
+    cell: ({ session }) => (
+      <>
+        {session.providerId}, {session.providerRole}
+      </>
+    ),
+  },
+  { label: 'Start', cell: ({ session }) => formatTime(session.start) },
+  { label: 'End', cell: ({ session }) => formatTime(session.end) },
+  { label: 'Status', cell: ({ session }) => session.status },
+  { label: LABEL.countedTime, numeric: true, cell: sessionCountedTime },
+]
+
+const numericClass = (daySession: DaySession): string => (daySession.notCounted === null ? countedTime : `${countedTime} ${notCounted}`)
 
 type DayDetailProps = { day: DayResult }
 
@@ -20,42 +50,32 @@ export const DayDetail: FC<DayDetailProps> = ({ day }) => {
       <table className={sessions}>
         <caption>
           <span aria-hidden="true">Sessions</span>
-          <span className={visuallyHidden}>
-            Sessions for {day.clientId} on {formatDate(day.date)}, in time order
-          </span>
+          <span className={visuallyHidden}>{sessionsFor(day)}, in time order</span>
         </caption>
         <thead>
           <tr>
-            <th scope="col">Service</th>
-            <th scope="col">Provider</th>
-            <th scope="col">Start</th>
-            <th scope="col">End</th>
-            <th scope="col">Status</th>
-            <th scope="col" className={countedTime}>
-              Counted time
-            </th>
+            {SESSION_COLUMNS.map(({ label, numeric }) => (
+              <th key={label} scope="col" className={numeric ? countedTime : undefined}>
+                {label}
+              </th>
+            ))}
           </tr>
         </thead>
         <tbody>
           {sessionsInTimeOrder(day).map((daySession, index) => (
             <tr key={`${index} ${daySession.session.sessionId}`}>
-              <td>{daySession.session.service}</td>
-              <td data-label="Provider">
-                {daySession.session.providerId}, {daySession.session.providerRole}
-              </td>
-              <td data-label="Start">{formatTime(daySession.session.start)}</td>
-              <td data-label="End">{formatTime(daySession.session.end)}</td>
-              <td data-label="Status">{daySession.session.status}</td>
-              <td data-label="Counted time" className={daySession.notCounted === null ? countedTime : `${countedTime} ${notCounted}`}>
-                {sessionCountedTime(daySession)}
-              </td>
+              {SESSION_COLUMNS.map(({ label, numeric, cell }, column) => (
+                <td key={label} data-label={column === 0 ? undefined : label} className={numeric ? numericClass(daySession) : undefined}>
+                  {cell(daySession)}
+                </td>
+              ))}
             </tr>
           ))}
         </tbody>
         <tfoot>
           {dayTotals(day).map(([label, value]) => (
             <tr key={label}>
-              <th scope="row" colSpan={5}>
+              <th scope="row" colSpan={SESSION_COLUMNS.length - 1}>
                 {label}
               </th>
               <td className={countedTime}>{value}</td>

@@ -1,4 +1,17 @@
-import type { CapRule, DayResult } from '@/daily-cap'
+import { type CapRule, type DayResult, NOT_COUNTED, type NotCounted } from '@/daily-cap'
+import { MINUTES_PER_HOUR, SERVICE } from '@/sessions'
+
+export const LABEL = {
+  plan: 'Plan',
+  countedTime: 'Counted time',
+  clientDaysOverTheCap: 'Client-days over the cap',
+  timeOverTheCap: 'Time over the cap',
+  amountOverTheCap: 'Amount over the cap',
+} as const
+
+const NOT_COUNTED_LABEL: Record<NotCounted, string> = { [NOT_COUNTED.cancelled]: 'cancelled', [NOT_COUNTED.service]: 'service' }
+
+const CENTS_PER_DOLLAR = 100
 
 const dateFormat = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
 const dayMonthFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })
@@ -9,17 +22,17 @@ const list = new Intl.ListFormat('en', { type: 'conjunction' })
 const either = new Intl.ListFormat('en', { type: 'disjunction' })
 
 export const formatDuration = (minutes: number): string => {
-  const hours = Math.floor(minutes / 60)
-  const min = minutes % 60
+  const hours = Math.floor(minutes / MINUTES_PER_HOUR)
+  const min = minutes % MINUTES_PER_HOUR
   if (hours === 0) return `${min} min`
   return min === 0 ? `${hours} h` : `${hours} h ${min} min`
 }
 
 const twoDigits = (value: number): string => String(value).padStart(2, '0')
 
-export const formatTime = (minuteOfDay: number): string => `${twoDigits(Math.floor(minuteOfDay / 60))}:${twoDigits(minuteOfDay % 60)}`
+export const formatTime = (minuteOfDay: number): string => `${twoDigits(Math.floor(minuteOfDay / MINUTES_PER_HOUR))}:${twoDigits(minuteOfDay % MINUTES_PER_HOUR)}`
 
-export const formatAmount = (cents: number): string => dollars.format(cents / 100)
+export const formatAmount = (cents: number): string => dollars.format(cents / CENTS_PER_DOLLAR)
 
 const utcDate = (isoDate: string): Date => new Date(`${isoDate}T00:00:00Z`)
 
@@ -55,7 +68,7 @@ export const ruleStatement = (rules: Readonly<Record<string, CapRule>>, rateCent
       `On ${one ? 'this plan' : 'these plans'} only ${list.format(rule.countedServices)} ${rule.countedServices.length === 1 ? 'counts' : 'count'} toward the daily cap.`,
     )
   }
-  if (capped.some((group) => group.rule.countedServices.includes('Supervision'))) {
+  if (capped.some((group) => group.rule.countedServices.includes(SERVICE.supervision))) {
     sentences.push('Each session counts in full, so a supervisor’s time inside a therapist’s session counts as well.')
   }
   sentences.push('Cancelled sessions do not count.')
@@ -64,20 +77,22 @@ export const ruleStatement = (rules: Readonly<Record<string, CapRule>>, rateCent
       `${list.format(uncapped)} ${uncapped.length === 1 ? 'has' : 'have'} no daily cap, so client-days on ${uncapped.length === 1 ? 'it' : 'them'} are never listed, however long.`,
     )
   }
-  const rate = dollarsNoZeroCents.format(rateCentsPerHour / 100)
+  const rate = dollarsNoZeroCents.format(rateCentsPerHour / CENTS_PER_DOLLAR)
   sentences.push(`Time over the cap is valued at the hourly rate, ${rate} an hour.`)
   return sentences
 }
 
 export const supervisionNote = (rules: Readonly<Record<string, CapRule>>): string | null => {
   const capped = Object.entries(rules).filter(([, rule]) => rule.capMinutes !== null)
-  const plans = capped.filter(([, rule]) => rule.countedServices.includes('Supervision')).map(([plan]) => plan)
+  const plans = capped.filter(([, rule]) => rule.countedServices.includes(SERVICE.supervision)).map(([plan]) => plan)
   if (plans.length === 0) return null
   const where = plans.length === capped.length ? 'On plans with a daily cap' : `On ${list.format(plans)}`
   return `${where}, a supervisor’s time inside a therapist’s session counts on top of the therapist’s time, so a client-day can count more hours than passed on the clock.`
 }
 
 export type DaySession = DayResult['sessions'][number]
+
+export const sessionsFor = (day: DayResult): string => `Sessions for ${day.clientId} on ${formatDate(day.date)}`
 
 export const sessionsInTimeOrder = (day: DayResult): DaySession[] =>
   day.sessions.toSorted((left, right) => left.session.start - right.session.start || left.session.end - right.session.end)
@@ -88,10 +103,10 @@ export const timeToComeOff = (day: DayResult): [lead: string, time: string, rest
 }
 
 export const sessionCountedTime = ({ session, notCounted }: DaySession): string =>
-  notCounted === null ? formatDuration(session.end - session.start) : `not counted: ${notCounted === 'cancelled' ? 'cancelled' : 'service'}`
+  notCounted === null ? formatDuration(session.end - session.start) : `not counted: ${NOT_COUNTED_LABEL[notCounted]}`
 
 export const dayTotals = (day: DayResult): [label: string, value: string][] => [
-  ['Counted time', formatDuration(day.countedMinutes)],
+  [LABEL.countedTime, formatDuration(day.countedMinutes)],
   ['Daily cap', formatDuration(day.capMinutes)],
   ['Over the cap', formatDuration(day.overMinutes)],
 ]

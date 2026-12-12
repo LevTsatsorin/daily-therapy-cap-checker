@@ -18,6 +18,7 @@ Read `CLAUDE.md` and `.claude/rules/`, then the diff (`git diff dev...HEAD`), th
 5. **Silent loss.** No path drops a row, session or client-day without telling the user.
 6. **Scope.** Nothing beyond `tasks.md`: no unused option, abstraction with one implementation, dependency a few lines would replace, or code for a requirement not in the specs.
 7. **Words.** UI text and `docs/` are plain language; terms match `GLOSSARY.md`, none from its `_Avoid_` lists.
+8. **Repeated literals.** A fixed value (column name, label, service, status, not-counted reason) written more than once in `src` outside `tests/` is CHANGES_NEEDED: it is declared once as a constant and read from it. Same value means same meaning (renaming one would mean renaming the other): values that only happen to be equal (a cap shared by several plans, an element id that equals a column name) stay separate. Not covered: HTML and ARIA attribute values, Intl options, and members of a TypeScript literal union the compiler checks. Literals in tests are fine.
 
 Not blocking: style the linter accepts, naming taste, alternative designs that are merely different.
 
