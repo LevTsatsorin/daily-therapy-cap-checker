@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, type Locator, type Page, test } from '@playwright/test'
+import { readFile } from 'node:fs/promises'
 
 const COLUMNS = ['session_id', 'date', 'client_id', 'plan', 'service', 'provider_id', 'provider_role', 'start_time', 'end_time', 'status']
 const HEADER = COLUMNS.join(',')
@@ -38,6 +39,18 @@ const chooseUnreadableFile = async (page: Page, name: string) => {
     File.prototype.text = () => Promise.reject(new Error('unreadable'))
   })
   await chooseFile(page, name, [HEADER])
+}
+const DOWNLOAD_LABEL = 'Download CSV'
+const CSV_HEADER = 'date,client_id,plan,counted_minutes,minutes_over_the_cap,amount_over_the_cap'
+const BYTE_ORDER_MARK = Buffer.from([0xef, 0xbb, 0xbf])
+// Clicks the download and reads the file: its suggested name, raw bytes and lines without the byte-order mark.
+const downloadList = async (page: Page, press?: 'Enter') => {
+  const downloaded = page.waitForEvent('download')
+  if (press) await page.keyboard.press(press)
+  else await page.getByRole('button', { name: DOWNLOAD_LABEL }).click()
+  const download = await downloaded
+  const bytes = await readFile(await download.path())
+  return { name: download.suggestedFilename(), bytes, lines: bytes.subarray(BYTE_ORDER_MARK.length).toString('utf8').split('\r\n') }
 }
 const columnHeader = (page: Page, name: string) => overCapTable(page).getByRole('columnheader', { name, exact: true })
 const SORT_HEADINGS = ['Date', 'Client', 'Plan', 'Counted time', 'Time over the cap', 'Amount over the cap']
@@ -173,6 +186,7 @@ test.describe('over-cap-report', () => {
     await expect(fileShown(page)).toHaveText('quiet-week.csv · 14–15 Dec 2026')
     await expect(page.getByText('No client-day is over the cap. 2 client-days on plans with a daily cap were checked.')).toBeVisible()
     await expect(page.getByRole('table')).toHaveCount(0)
+    await expect(page.getByRole('button', { name: DOWNLOAD_LABEL })).toHaveCount(0)
     await expect(page.getByRole('definition')).toHaveCount(0)
   })
 
@@ -187,6 +201,7 @@ test.describe('over-cap-report', () => {
     await expect(page.getByText('No client-day is over the cap')).toHaveCount(0)
     await expect(notice(page, 'Not checked').locator('p')).toHaveText('1 session on Lone Star Health: it has no cap rule.')
     await expect(page.getByRole('table')).toHaveCount(0)
+    await expect(page.getByRole('button', { name: DOWNLOAD_LABEL })).toHaveCount(0)
   })
 
   test('Supervision on a full day: the detail totals counted time 9 h against the daily cap of 8 h, marks the Group session as not counted because only Direct therapy and Supervision count and the cancelled session as cancelled, and says 1 h must come off the day by shortening or moving Direct therapy or Supervision', async ({ page }) => {
@@ -541,6 +556,40 @@ test.describe('over-cap-report', () => {
     await expect(dayRows(page).first().getByRole('button')).toBeFocused()
   })
 
+  test('Download the sample: a CSV file with a byte-order mark, a header row and the 26 client-days, the first being 2026-11-02, C-014, Pecan Valley Care, 510, 30, 35.00', async ({ page }) => {
+    const { name, bytes, lines } = await downloadList(page)
+    expect(name).toBe('over-the-cap-2026-11-02-to-2026-11-27.csv')
+    expect(bytes.subarray(0, BYTE_ORDER_MARK.length)).toEqual(BYTE_ORDER_MARK)
+    expect(lines[0]).toBe(CSV_HEADER)
+    expect(lines.slice(1, -1)).toHaveLength(26)
+    expect(lines.at(-1)).toBe('')
+    expect(lines[1]).toBe('2026-11-02,C-014,Pecan Valley Care,510,30,35.00')
+  })
+
+  test('Download follows the filter and the order: one plan, largest amount first, as listed', async ({ page }) => {
+    await page.getByRole('combobox', { name: 'Plan' }).selectOption({ label: 'Bluebonnet Health Plan' })
+    const amount = columnHeader(page, 'Amount over the cap')
+    await amount.getByRole('button').click()
+    await amount.getByRole('button').click()
+    await expect(amount).toHaveAttribute('aria-sort', 'descending')
+    const { name, lines } = await downloadList(page)
+    const rows = lines.slice(1, -1).map((line) => line.split(','))
+    expect(rows).toHaveLength(14)
+    expect(new Set(rows.map((fields) => fields[2]))).toEqual(new Set(['Bluebonnet Health Plan']))
+    const amounts = rows.map((fields) => Number(fields[5]))
+    expect(amounts).toEqual(amounts.toSorted((left, right) => right - left))
+    const listed = await listedDays(page)
+    expect(rows.map((fields) => [fields[0], fields[1]])).toEqual(listed.map((day) => [day.date, day.client]))
+    expect(name).toBe(`over-the-cap-${listed.map((day) => day.date).toSorted()[0]}-to-${listed.map((day) => day.date).toSorted().at(-1)}.csv`)
+  })
+
+  test('Value that looks like a formula: a client named =1+1 is downloaded as text', async ({ page }) => {
+    await chooseFile(page, 'formula.csv', [HEADER, row('U-1', '2026-12-14', '=1+1', 'Bluebonnet Health Plan', 'Direct therapy', '08:00', '18:00')])
+    await expect(dayRows(page).getByRole('cell').nth(1)).toHaveText('=1+1')
+    const { lines } = await downloadList(page)
+    expect(lines[1]).toBe("2026-12-14,'=1+1,Bluebonnet Health Plan,600,120,140.00")
+  })
+
   test('Plan name typed differently: "bluebonnet health plan" is checked and shown under Bluebonnet Health Plan, with no plan named as not checked', async ({ page }) => {
     await chooseFile(page, 'lower-case-plan.csv', [HEADER, row('U-1', '2026-12-14', 'C-602', 'bluebonnet health plan', 'Direct therapy', '08:00', '18:00')])
     await expect(fileShown(page)).toHaveText('lower-case-plan.csv · 14 Dec 2026')
@@ -800,6 +849,8 @@ test.describe('session-import', () => {
     await chooseFile(page, 'full-day.csv', fullDay)
     await expect(fileShown(page)).toHaveText('full-day.csv · 14 Dec 2026')
     await expect(dayRows(page)).toHaveCount(1)
+    const { lines } = await downloadList(page)
+    expect(lines[1]).toBe('2026-12-14,C-201,Bluebonnet Health Plan,540,60,70.00')
     expect(requests).toEqual([])
     expect(await page.evaluate(() => [localStorage.length, sessionStorage.length])).toEqual([0, 0])
     expect(await page.context().cookies()).toEqual([])
@@ -823,6 +874,12 @@ test.describe('session-import', () => {
     await page.keyboard.type('Pecan')
     await expect(plan).toHaveValue('Pecan Valley Care')
     await expect(page.getByRole('definition')).toHaveText(['1', '30 min', '$35.00', AMOUNT_NOTE])
+
+    await page.keyboard.press('Tab')
+    await expect(page.getByRole('button', { name: DOWNLOAD_LABEL })).toBeFocused()
+    const { name, lines } = await downloadList(page, 'Enter')
+    expect(name).toBe('over-the-cap-2026-12-15.csv')
+    expect(lines).toEqual([CSV_HEADER, '2026-12-15,C-902,Pecan Valley Care,510,30,35.00', ''])
 
     await page.keyboard.press('Tab')
     await expect(page.getByRole('region', { name: /Pecan Valley Care client-days over the cap/ })).toBeFocused()

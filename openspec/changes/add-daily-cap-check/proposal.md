@@ -6,13 +6,13 @@ Plans that pay at most 8 hours of therapy per client per day refuse the extra ho
 
 - A web page a scheduler opens from a link: drop in a schedule export, see every client-day over the cap, by how much, and what it costs.
 - The four weeks we were given are loaded on first open, so the page is useful before any file is chosen.
-- The list of client-days can be narrowed to one plan and sorted by any column.
+- The list of client-days can be narrowed to one plan, sorted by any column and downloaded as a CSV file.
 - The cap rules Billing confirmed (`docs/adr/0004`), held per plan and stated on the page, so a change is configuration, not code.
 
 Out of scope, on purpose:
 
 - Blocking a booking inside the scheduling tool. We have no access to it; a check beside it ships Monday.
-- Filters by client or date, time remaining on days under the cap, and a file download.
+- Filters by client or date, and time remaining on days under the cap.
 - 15-minute billing units and rounding. Every session in the data is on a 15-minute grid, so hours and units agree.
 - Telling the scheduler which session to cut. Any session that counts can give up the time.
 - Per-plan or per-service rates. One hourly rate, $70.
