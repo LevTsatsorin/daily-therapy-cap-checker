@@ -180,6 +180,11 @@ describe('blank lines in the file', () => {
     expect(readScheduleExport(text).leftOutRows).toEqual([{ row: 5, reason: 'Session S-1 repeats row 3.' }])
   })
 
+  it('a line with a value only past the last header column is a row, listed as left out', () => {
+    const text = `${HEADER}\n${line('S-1')}\n,,,,,,,,,,S-9\n`
+    expect(readScheduleExport(text).leftOutRows).toEqual([{ row: 3, reason: 'Date "" is not a date in the form YYYY-MM-DD.' }])
+  })
+
   it('the header and only blank lines: a file with no sessions', () => {
     expect(readScheduleExport(`${HEADER}\n\n , ,\n\r\n\n`)).toEqual({ missingColumns: [], sessions: [], leftOutRows: [] })
   })

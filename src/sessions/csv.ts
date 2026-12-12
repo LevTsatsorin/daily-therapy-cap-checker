@@ -20,12 +20,13 @@ const splitLine = (line: string): string[] => {
   return fields.map((value) => value.trim())
 }
 
-export const parseCsv = (text: string): { header: string[]; rows: Record<string, string>[] } => {
+export const parseCsv = (text: string): { header: string[]; rows: (Record<string, string> | null)[] } => {
   const lines = text.replace(/^\uFEFF/, '').split(/\r?\n/)
   if (lines.at(-1) === '') lines.pop()
   const header = splitLine(lines[0] ?? '')
   const rows = lines.slice(1).map((line) => {
     const fields = splitLine(line)
+    if (fields.every((value) => value === '')) return null
     return Object.fromEntries(header.map((name, index) => [name, fields[index] ?? '']))
   })
   return { header, rows }
