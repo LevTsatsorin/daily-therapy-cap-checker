@@ -56,14 +56,4 @@ About 6 hours of my own time:
 - 11 December, 2 h: the screen, the file choice, code style and the source layout.
 - 12 December, 3 h: changes to the screen after reviews, sorting, the CSV download, these documents.
 
-The commit history gives a higher figure, because it counts the whole gap between two commits, including time away from the keyboard and work on another project. `python3 scripts/time_log.py` takes the time each commit was authored and groups it by task group in `tasks.md`; "other" is work committed without a task id:
-
-```
-    1  0 h 24 min
-    2  0 h 18 min
-    3  0 h 58 min
-    4  0 h 22 min
-    5  0 h 43 min
-other  4 h 44 min
-total  7 h 29 min  (work before the first commit is not included)
-```
+A split by task group in `tasks.md`, from the commit history: `python3 scripts/time_log.py`.
