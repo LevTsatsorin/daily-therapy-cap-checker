@@ -139,3 +139,48 @@ describe('readScheduleExport', () => {
     expect(result.missingColumns).toEqual([])
   })
 })
+
+describe('blank lines in the file', () => {
+  const line = (sessionId: string, more: Partial<typeof ROW> = {}): string => Object.values({ ...ROW, session_id: sessionId, ...more }).join(',')
+  const sessionIds = (text: string) => readScheduleExport(text).sessions.map((session) => session.sessionId)
+
+  it('an empty line between two rows is skipped without a warning', () => {
+    const text = `${HEADER}\n${line('S-1')}\n\n${line('S-2')}\n`
+    expect(sessionIds(text)).toEqual(['S-1', 'S-2'])
+    expect(readScheduleExport(text).leftOutRows).toEqual([])
+  })
+
+  it('several empty lines at the end are skipped without a warning', () => {
+    expect(readScheduleExport(`${HEADER}\n${line('S-1')}\n\n\n\n`)).toEqual({ missingColumns: [], sessions: [SESSION], leftOutRows: [] })
+  })
+
+  it.each([
+    ['only commas', ',,,,,,,,,'],
+    ['only spaces', '    '],
+    ['commas and spaces', ' , ,  , '],
+  ])('a line of %s is skipped without a warning', (_kind, blank) => {
+    const text = `${HEADER}\n${line('S-1')}\n${blank}\n${line('S-2')}\n`
+    expect(sessionIds(text)).toEqual(['S-1', 'S-2'])
+    expect(readScheduleExport(text).leftOutRows).toEqual([])
+  })
+
+  it('CRLF blank lines are skipped without a warning', () => {
+    const text = `${HEADER}\r\n${line('S-1')}\r\n\r\n${line('S-2')}\r\n\r\n\r\n`
+    expect(sessionIds(text)).toEqual(['S-1', 'S-2'])
+    expect(readScheduleExport(text).leftOutRows).toEqual([])
+  })
+
+  it('a row left out after a blank line keeps its line number in the file: line 5', () => {
+    const text = `${HEADER}\n${line('S-1')}\n\n${line('S-2')}\n${line('S-3', { start_time: '10:00', end_time: '09:00' })}\n`
+    expect(readScheduleExport(text).leftOutRows).toEqual([{ row: 5, reason: 'End time 09:00 is not later than start time 10:00.' }])
+  })
+
+  it('a repeated session after blank lines names both rows by their line numbers in the file', () => {
+    const text = `${HEADER}\n\n${line('S-1')}\n\n${line('S-1')}\n`
+    expect(readScheduleExport(text).leftOutRows).toEqual([{ row: 5, reason: 'Session S-1 repeats row 3.' }])
+  })
+
+  it('the header and only blank lines: a file with no sessions', () => {
+    expect(readScheduleExport(`${HEADER}\n\n , ,\n\r\n\n`)).toEqual({ missingColumns: [], sessions: [], leftOutRows: [] })
+  })
+})

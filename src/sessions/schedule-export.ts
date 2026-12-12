@@ -72,7 +72,9 @@ export const readScheduleExport = (text: string): ScheduleExport => {
   const sessions: Session[] = []
   const leftOutRows: LeftOutRow[] = []
   const firstRowOf = new Map<string, number>()
+  // One record per line, so a row's number is its line in the file; a line with no values is not a row.
   rows.forEach((fields, index) => {
+    if (Object.values(fields).every((value) => value === '')) return
     const row = index + 2
     const sessionId = fields[COLUMN.sessionId]
     const earlier = firstRowOf.get(sessionId)
