@@ -26,7 +26,7 @@ Working rules: `CLAUDE.md` → Workflow. Budget: 8 h of own time, 1 h already sp
 
 ## 4. Review and release (budget 0.75 h)
 
-- [ ] 4.1 Human: someone who has not seen the tool opens the link, finds one client-day over the cap and says how much time must come off and why, unaided. Check: they succeed; otherwise fix and repeat.
+- [x] 4.1 Human: someone who has not seen the tool opens the link, finds one client-day over the cap and says how much time must come off and why, unaided. Check: they succeed; otherwise fix and repeat.
 - [x] 4.2 Check: the public link shows the golden day count in a private window.
 
 ## 5. Hand-in (budget 1 h)
