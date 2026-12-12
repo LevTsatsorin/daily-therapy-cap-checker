@@ -6,4 +6,6 @@ This page finds those days before they happen: https://daily-therapy-cap-checker
 
 **Every Friday:** export next week's sessions from the scheduling tool and choose the file on the page. For each client-day listed, click the row to see how much time to take off, then change the sessions. The file stays on your computer.
 
+Billing: the same page works on an export of delivered sessions.
+
 Questions: ask the Billing Lead.
