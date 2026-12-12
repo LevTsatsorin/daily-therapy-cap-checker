@@ -50,16 +50,20 @@ A change to a plan's daily cap, its counted services or the hourly rate is an ed
 
 ## Time
 
-Computed from commit times by `python3 scripts/time_log.py`, by task group in `tasks.md`; "other" is work committed without a task id (restructuring, screen changes after review, constants, fixes after code review):
+About 6 hours of my own time:
+
+- 10 December, 1 h: reading the task, exploring the data, the specs and decisions, project set-up, the counting logic.
+- 11 December, 2 h: the screen, the file choice, code style and the source layout.
+- 12 December, 3 h: changes to the screen after reviews, sorting, the CSV download, these documents.
+
+The commit history gives a higher figure, because it counts the whole gap between two commits, including time away from the keyboard and work on another project. `python3 scripts/time_log.py` takes the time each commit was authored and groups it by task group in `tasks.md`; "other" is work committed without a task id:
 
 ```
     1  0 h 24 min
     2  0 h 18 min
     3  0 h 58 min
     4  0 h 22 min
-    5  0 h 36 min
+    5  0 h 43 min
 other  4 h 44 min
-total  7 h 22 min  (work before the first commit is not included)
+total  7 h 29 min  (work before the first commit is not included)
 ```
-
-Plus 1 h of preparation before the first commit (brief, data exploration, specs).
