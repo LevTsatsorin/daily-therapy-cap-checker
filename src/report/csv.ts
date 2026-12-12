@@ -25,6 +25,6 @@ export const daysCsvFileName = (days: readonly DayResult[]): string => {
   const dates = days.map((day) => day.date).toSorted()
   const first = dates.at(0)
   const last = dates.at(-1)
-  if (first === undefined || last === undefined) return 'over-the-cap.csv'
-  return `over-the-cap-${first === last ? first : `${first}-to-${last}`}.csv`
+  const range = first === undefined || last === undefined ? '' : first === last ? `-${first}` : `-${first}-to-${last}`
+  return `over-the-cap${range}.csv`
 }
