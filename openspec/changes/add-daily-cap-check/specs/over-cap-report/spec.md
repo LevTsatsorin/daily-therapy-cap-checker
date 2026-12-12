@@ -42,6 +42,25 @@ On screens wide enough to show the list as a table, the scheduler SHALL be able 
 - **WHEN** a day detail is open and the scheduler sorts by another column
 - **THEN** that day detail is still open
 
+### Requirement: Download the list
+
+Whenever the list holds at least one client-day, the page SHALL offer to download it as a CSV file made in the browser, with nothing sent anywhere. The file SHALL hold the client-days as listed (after the plan filter, in the order shown), one per row under a header row, with these columns: date as YYYY-MM-DD, client, plan, counted time in minutes, time over the cap in minutes, and amount over the cap in dollars as a plain number with two decimals. The file SHALL open in a spreadsheet with each value in its own column: values are quoted where needed, and a client or plan value that a spreadsheet would run as a formula SHALL be written so that it stays text. The file name SHALL say what it is and which dates it covers. With no client-day listed there is nothing to download and the offer is not shown.
+
+#### Scenario: Download the sample
+
+- **WHEN** a biller downloads the list on first open
+- **THEN** the file has a header row and 26 rows, the first being 2026-11-02, C-014, Pecan Valley Care, 510, 30, 35.00
+
+#### Scenario: Download follows the filter and the order
+
+- **WHEN** the list is narrowed to one plan and sorted by amount, largest first, and then downloaded
+- **THEN** the file holds only that plan's client-days, largest amount first
+
+#### Scenario: Value that looks like a formula
+
+- **WHEN** a client in the schedule export is named "=1+1"
+- **THEN** the downloaded file holds it as text, not as a formula
+
 ### Requirement: Day detail
 
 For a listed client-day the system SHALL show its sessions in time order with service, provider, start, end and status, and SHALL state how much time must come off that client-day to bring it to its daily cap, naming the services that count and saying that their sessions can be shortened or moved. Every session SHALL show the time it adds to the counted time; a session that does not count SHALL instead be marked as not counted. The reason (cancelled, or that only the services named by the cap rule count) SHALL appear at once on hover and on keyboard focus, SHALL be available to assistive technology, and SHALL be visible where the sessions are shown as cards (narrower than 641 pixels). Under the sessions the detail SHALL total the counted time and show the daily cap taken away from it, leaving the time over the cap.

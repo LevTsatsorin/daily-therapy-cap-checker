@@ -1,6 +1,7 @@
-import { type FC, useMemo, useRef, useState } from 'react'
+import { type FC, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 
 import { checkDailyCap, daysOverCap, PLAN_RULES, RATE_CENTS_PER_HOUR, totalsOverCap } from '@/daily-cap'
+import { DownloadButton } from '@/report/components/DownloadButton'
 import { FileChoice } from '@/report/components/FileChoice'
 import { FileNotice } from '@/report/components/FileNotice'
 import { OverCapTable } from '@/report/components/OverCapTable'
@@ -24,11 +25,12 @@ import {
   ruleStatement,
   supervisionNote,
 } from '@/report/format'
-import { DEFAULT_SORT, nextSort } from '@/report/sort'
+import { DEFAULT_SORT, nextSort, sortDays } from '@/report/sort'
 import { readScheduleExport, type ScheduleExport } from '@/sessions'
 
 import '@/report/styles/theme.css'
-import { definition, intro, nothingOver, page, results, resultsHead, source } from '@/report/styles/Report.css'
+import { definition, intro, listControls, nothingOver, page, results, resultsHead, source } from '@/report/styles/Report.css'
+import { narrowScreen } from '@/report/styles/theme.css'
 
 const RESULTS_HEADING_ID = 'results-heading'
 
@@ -36,6 +38,14 @@ const rules = ruleStatement(PLAN_RULES, RATE_CENTS_PER_HOUR)
 const note = supervisionNote(PLAN_RULES)
 const capDefinition = dailyCapDefinition(PLAN_RULES)
 const amountExplained = amountNote(RATE_CENTS_PER_HOUR)
+
+// The cards on a narrow screen stay in date order and offer no sorting.
+const watchNarrowScreen = (onChange: () => void) => {
+  const query = window.matchMedia(narrowScreen)
+  query.addEventListener('change', onChange)
+  return () => query.removeEventListener('change', onChange)
+}
+const isNarrowScreen = (): boolean => window.matchMedia(narrowScreen).matches
 
 type ShownFile = { name: string | null; scheduleExport: ScheduleExport }
 
@@ -53,6 +63,9 @@ export const Report: FC<ReportProps> = ({ sampleData }) => {
   const plans = useMemo(() => [...new Set(daysOver.map((day) => day.plan))].sort(), [daysOver])
   const shown = useMemo(() => (plan === ALL_PLANS ? daysOver : daysOver.filter((day) => day.plan === plan)), [daysOver, plan])
   const totals = useMemo(() => totalsOverCap(shown), [shown])
+  const wide = !useSyncExternalStore(watchNarrowScreen, isNarrowScreen)
+  const order = wide ? sort : DEFAULT_SORT
+  const listed = useMemo(() => sortDays(shown, order), [shown, order])
   const dates = useMemo(() => formatDateRange(file.scheduleExport.sessions.map((session) => session.date)), [file])
 
   const latestRead = useRef(0)
@@ -111,7 +124,12 @@ export const Report: FC<ReportProps> = ({ sampleData }) => {
                 {file.name ?? 'Sample data'} <span aria-hidden="true">·</span> {dates}
               </p>
             </div>
-            {daysOver.length > 0 && <PlanFilter plans={plans} selected={plan} onChange={setPlan} />}
+            {daysOver.length > 0 && (
+              <div className={listControls}>
+                <PlanFilter plans={plans} selected={plan} onChange={setPlan} />
+                {listed.length > 0 && <DownloadButton days={listed} />}
+              </div>
+            )}
           </div>
 
           {leftOutRows.length > 0 && <FileNotice kind="warning" heading={leftOutWarning(leftOutRows.length)} leftOutRows={leftOutRows} />}
@@ -123,9 +141,10 @@ export const Report: FC<ReportProps> = ({ sampleData }) => {
             <>
               <Summary totals={totals} amountNote={amountExplained} />
               <OverCapTable
-                days={shown}
+                days={listed}
                 caption={plan === ALL_PLANS ? LABEL.clientDaysOverTheCap : `${plan} ${LABEL.clientDaysOverTheCap.toLowerCase()}`}
-                sort={sort}
+                sort={order}
+                wide={wide}
                 onSort={(column) => setSort((current) => nextSort(current, column))}
                 openDays={openDays}
                 onToggle={toggleDay}

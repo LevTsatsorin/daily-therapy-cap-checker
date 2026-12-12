@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css'
 
-import { vars, wideScreen } from '@/report/styles/theme.css'
+import { narrowScreen, vars, wideScreen } from '@/report/styles/theme.css'
 
 export const page = style({
   maxWidth: '68rem',
@@ -47,4 +47,13 @@ export const source = style({
   fontSize: '0.875rem',
   color: vars.muted,
   overflowWrap: 'anywhere',
+})
+
+// The plan filter, then the download, wrapping under it on a narrow screen.
+export const listControls = style({
+  display: 'flex',
+  flexWrap: 'wrap',
+  alignItems: 'center',
+  gap: '0.5rem 0.75rem',
+  '@media': { [narrowScreen]: { width: '100%' } },
 })

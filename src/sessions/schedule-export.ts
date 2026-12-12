@@ -4,7 +4,7 @@ import { MINUTES_PER_HOUR, SERVICES, type Session } from '@/sessions/types'
 export type LeftOutRow = { row: number; reason: string }
 export type ScheduleExport = { missingColumns: string[]; sessions: Session[]; leftOutRows: LeftOutRow[] }
 
-const COLUMN = {
+export const COLUMN = {
   sessionId: 'session_id',
   date: 'date',
   clientId: 'client_id',
