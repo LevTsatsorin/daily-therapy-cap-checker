@@ -26,6 +26,7 @@ describe('per-plan cap rule', () => {
     expect(checkDailyCap([session('Direct therapy', '08:00', '18:00', { plan: 'Texas Standard Medicaid' })])).toEqual({
       days: [],
       plansNotChecked: [],
+      sessionsNotChecked: 0,
     })
   })
 
@@ -35,7 +36,19 @@ describe('per-plan cap rule', () => {
       session('Direct therapy', '08:00', '18:00', { plan: 'Alpha Plan' }),
       session('Supervision', '09:00', '10:00', { plan: 'Zeta Plan' }),
     ])
-    expect(result).toEqual({ days: [], plansNotChecked: ['Alpha Plan', 'Zeta Plan'] })
+    expect(result).toEqual({ days: [], plansNotChecked: ['Alpha Plan', 'Zeta Plan'], sessionsNotChecked: 3 })
+  })
+
+  it('plan without a cap rule: the number of sessions not checked counts every session on such plans, cancelled included, and none on known plans', () => {
+    const result = checkDailyCap([
+      session('Direct therapy', '08:00', '12:00', { plan: 'Lone Star Family Plan' }),
+      session('Supervision', '09:00', '10:00', { plan: 'Lone Star Family Plan', status: 'Cancelled' }),
+      session('Parent training', '13:00', '14:00', { plan: 'Red River Health' }),
+      session('Direct therapy', '08:00', '18:00'),
+      session('Direct therapy', '08:00', '18:00', { plan: 'Texas Standard Medicaid' }),
+    ])
+    expect(result.plansNotChecked).toEqual(['Lone Star Family Plan', 'Red River Health'])
+    expect(result.sessionsNotChecked).toBe(3)
   })
 
   it('plan name typed differently: "bluebonnet health plan" with 10 hours of Direct therapy is over the cap by 120 minutes, shown under Bluebonnet Health Plan', () => {
@@ -56,6 +69,7 @@ describe('per-plan cap rule', () => {
     expect(checkDailyCap([session('Direct therapy', '08:00', '18:00', { plan: ' texas STANDARD medicaid' })])).toEqual({
       days: [],
       plansNotChecked: [],
+      sessionsNotChecked: 0,
     })
   })
 

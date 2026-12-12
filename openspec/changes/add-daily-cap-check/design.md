@@ -41,7 +41,8 @@ type Session = { sessionId; date /* 'YYYY-MM-DD' */; clientId; plan; service: Se
 type CapRule = { capMinutes: number | null /* null = no daily cap */; countedServices: readonly Service[] }
 type DayResult = { date; clientId; plan; capMinutes: number; countedMinutes; overMinutes; overCents;
                    sessions: { session: Session; notCounted: 'cancelled' | 'service' | null }[] }
-type CheckResult = { days: DayResult[] /* capped plans only */; plansNotChecked: string[] }
+type CheckResult = { days: DayResult[] /* capped plans only */; plansNotChecked: string[];
+                     sessionsNotChecked: number /* sessions on those plans */ }
 ```
 
 Alternative: `Date` objects. Rejected: time-zone behaviour differs by machine, and the check must not.

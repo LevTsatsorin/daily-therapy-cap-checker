@@ -27,6 +27,16 @@ const noDataLabel = async (page: Page) => {
 }
 const overCapTable = (page: Page) => page.getByRole('table', { name: /client-days over the cap/i })
 const dayRows = (page: Page) => overCapTable(page).locator('tbody').getByRole('row')
+const WARNING_WASH = 'rgb(253, 244, 228)'
+const notice = (page: Page, heading: string) => page.locator('[role="status"], [role="alert"]').filter({ has: page.getByRole('heading', { name: heading, exact: true }) })
+const fileNotRead = (page: Page) => page.getByRole('alert').filter({ has: page.getByRole('heading', { name: 'File not read', exact: true }) })
+// A file the browser fails to read as text.
+const chooseUnreadableFile = async (page: Page, name: string) => {
+  await page.evaluate(() => {
+    File.prototype.text = () => Promise.reject(new Error('unreadable'))
+  })
+  await chooseFile(page, name, [HEADER])
+}
 const columnHeader = (page: Page, name: string) => overCapTable(page).getByRole('columnheader', { name, exact: true })
 const SORT_HEADINGS = ['Date', 'Client', 'Plan', 'Counted time', 'Time over the cap', 'Amount over the cap']
 
@@ -164,7 +174,7 @@ test.describe('over-cap-report', () => {
     await expect(fileShown(page)).toHaveText('no-daily-cap.csv · 14 Dec 2026')
     await expect(page.getByText('No client-day on a plan with a daily cap was in the file, so nothing was checked against a daily cap.')).toBeVisible()
     await expect(page.getByText('No client-day is over the cap')).toHaveCount(0)
-    await expect(page.getByText('Lone Star Health has no cap rule, so its sessions were not checked.')).toBeVisible()
+    await expect(notice(page, 'Not checked').locator('p')).toHaveText('1 session on Lone Star Health: it has no cap rule.')
     await expect(page.getByRole('table')).toHaveCount(0)
   })
 
@@ -187,8 +197,8 @@ test.describe('over-cap-report', () => {
     await expect(sessions).toHaveCount(4)
     await expect(sessions.nth(0).getByRole('cell')).toHaveText(['Direct therapy', 'T-01, Therapist', '08:00', '16:00', 'Scheduled', '8 h'])
     await expect(sessions.nth(1).getByRole('cell')).toHaveText(['Supervision', 'B-01, Supervisor', '10:00', '11:00', 'Scheduled', '1 h'])
-    await expect(sessions.nth(2).getByRole('cell')).toHaveText(['Group session', 'T-01, Therapist', '16:00', '17:00', 'Scheduled', 'not counted: only Direct therapy and Supervision count'])
-    await expect(sessions.nth(3).getByRole('cell')).toHaveText(['Direct therapy', 'T-01, Therapist', '17:00', '18:00', 'Cancelled', 'not counted: cancelled'])
+    await expect(sessions.nth(2).getByRole('cell')).toHaveText(['Group session', 'T-01, Therapist', '16:00', '17:00', 'Scheduled', /not counted: only Direct therapy and Supervision count$/])
+    await expect(sessions.nth(3).getByRole('cell')).toHaveText(['Direct therapy', 'T-01, Therapist', '17:00', '18:00', 'Cancelled', /not counted: cancelled$/])
     await expectTotals(table, [
       ['Counted time', '9 h'],
       ['Daily cap', '\u2212 8 h'],
@@ -328,15 +338,70 @@ test.describe('over-cap-report', () => {
     await expect(dayRows(page)).toHaveCount(1)
     await expect(dayRows(page).getByRole('cell')).toHaveText(['Mon 14 Dec 2026', 'C-501', 'Bluebonnet Health Plan', '9 h', '1 h', '$70.00'])
     await expect(overCapTable(page)).not.toContainText('Texas Standard Medicaid')
-    await expect(page.getByText('sessions were not checked')).toHaveCount(0)
+    await expect(notice(page, 'Not checked')).toHaveCount(0)
   })
 
-  test('New plan in an export: a notice names the plan and says its sessions were not checked', async ({ page }) => {
+  test('New plan in an export: a notice headed Not checked names the plan in bold and says how many sessions were not checked, across the page column, on the warning background', async ({ page }) => {
     await chooseFile(page, 'new-plan.csv', partlyBad)
-    await expect(page.getByRole('status').filter({ hasText: 'Lone Star Health' })).toHaveText(
-      'Lone Star Health has no cap rule, so its sessions were not checked.',
-    )
+    const notChecked = notice(page, 'Not checked')
+    await expect(notChecked).toHaveAttribute('role', 'status')
+    await expect(notChecked.getByRole('heading')).toHaveText('Not checked')
+    await expect(notChecked.locator('p')).toHaveText('1 session on Lone Star Health: it has no cap rule.')
+    await expect(notChecked.locator('p strong')).toHaveText(['Lone Star Health'])
+    await expect(notChecked.locator('p')).toHaveCSS('font-weight', '400')
+    await expect(notChecked).toHaveCSS('background-color', WARNING_WASH)
+    await expect(notice(page, '1 row was left out of the check, so client-days over the cap may be missing.')).toHaveCSS('background-color', WARNING_WASH)
+    const noticeBox = await notChecked.boundingBox()
+    const resultsBox = await results(page).boundingBox()
+    if (!noticeBox || !resultsBox) throw new Error('notice or results not on the page')
+    expect(noticeBox.width).toBeCloseTo(resultsBox.width, 0)
     await expect(overCapTable(page)).not.toContainText('Lone Star Health')
+  })
+
+  test('Sessions not checked: two plans without a cap rule are named in one notice with the number of their sessions, cancelled included', async ({ page }) => {
+    await chooseFile(page, 'two-new-plans.csv', [
+      HEADER,
+      row('U-1', '2026-12-14', 'C-211', 'Red River Health', 'Direct therapy', '08:00', '12:00'),
+      row('U-2', '2026-12-14', 'C-211', 'Red River Health', 'Supervision', '09:00', '10:00', 'Cancelled'),
+      row('U-3', '2026-12-15', 'C-212', 'Lone Star Health', 'Direct therapy', '08:00', '18:00'),
+      row('U-4', '2026-12-15', 'C-213', 'Bluebonnet Health Plan', 'Direct therapy', '08:00', '16:00'),
+    ])
+    await expect(notice(page, 'Not checked').locator('p')).toHaveText('3 sessions on Lone Star Health and Red River Health: they have no cap rule.')
+    await expect(notice(page, 'Not checked').locator('p strong')).toHaveText(['Lone Star Health', 'Red River Health'])
+  })
+
+  test('File that could not be read: an error headed File not read names the file as code, and the results shown have not changed', async ({ page }) => {
+    await chooseUnreadableFile(page, 'locked.csv')
+    const error = fileChoice(page).getByRole('alert')
+    await expect(error.getByRole('heading')).toHaveText('File not read')
+    await expect(error.locator('p')).toHaveText('locked.csv could not be read. The results shown have not changed.')
+    await expect(error.locator('p code')).toHaveText(['locked.csv'])
+    await expect(fileShown(page)).toHaveText(SAMPLE_LABEL)
+    await expect(dayRows(page)).toHaveCount(26)
+  })
+
+  test('Not counted session: the cell says not counted, with the reason on hover and for screen readers at 1280 px, and on the card at 375 px', async ({ page }) => {
+    await chooseFile(page, 'full-day.csv', fullDay)
+    await page.getByRole('button', { name: 'Sessions for C-201 on Mon 14 Dec 2026' }).click()
+    const sessions = page.getByRole('table', { name: 'Sessions for C-201 on Mon 14 Dec 2026, in time order' }).locator('tbody').getByRole('row')
+    const reasons = [
+      [sessions.nth(2).getByRole('cell').last(), 'only Direct therapy and Supervision count'],
+      [sessions.nth(3).getByRole('cell').last(), 'cancelled'],
+    ] as const
+    const fullWidth = async (cell: Locator, reason: string) => (await cell.getByText(`not counted: ${reason}`, { exact: true }).boundingBox())?.width ?? 0
+    for (const [cell, reason] of reasons) {
+      await expect(cell).toHaveAccessibleName(`not counted: ${reason}`)
+      await expect(cell).toHaveAccessibleDescription('')
+      await expect(cell.getByText('not counted', { exact: true })).toBeVisible()
+      await expect(cell.getByText('not counted', { exact: true })).toHaveAttribute('title', `not counted: ${reason}`)
+      expect(await fullWidth(cell, reason)).toBeLessThanOrEqual(1)
+    }
+    await page.setViewportSize({ width: 375, height: 900 })
+    for (const [cell, reason] of reasons) {
+      await expect(cell).toHaveAccessibleName(`not counted: ${reason}`)
+      await expect(cell.getByText('not counted', { exact: true })).toBeHidden()
+      expect(await fullWidth(cell, reason)).toBeGreaterThan(100)
+    }
   })
 
   test('Sort by amount: the heading sorts smallest first, then largest first, and says which; equal amounts keep date order, then client; the plan filter keeps the order', async ({ page }) => {
@@ -452,7 +517,7 @@ test.describe('over-cap-report', () => {
       await chooseFile(page, 'partly-bad.csv', partlyBad)
       await expect(page.getByText('1 row was left out')).toBeVisible()
       await expect(page.getByRole('alert')).toHaveCount(0)
-      await expect(page.getByText('Lone Star Health has no cap rule')).toBeVisible()
+      await expect(notice(page, 'Not checked')).toBeVisible()
       await expectNoViolationsAndNoSidewaysScroll(page)
       await page.getByRole('button', { name: 'Sessions for C-201 on Mon 14 Dec 2026' }).click()
       await expect(page.getByRole('cell', { name: 'not counted: only Direct therapy and Supervision count' })).toBeVisible()
@@ -465,6 +530,14 @@ test.describe('over-cap-report', () => {
 
       await chooseFile(page, 'other-dates.csv', otherDates)
       await expect(page.getByRole('alert')).toContainText('No sessions could be read')
+      await expectNoViolationsAndNoSidewaysScroll(page)
+
+      await chooseFile(page, 'empty.csv', [HEADER])
+      await expect(fileNotRead(page)).toContainText('has no sessions')
+      await expectNoViolationsAndNoSidewaysScroll(page)
+
+      await chooseUnreadableFile(page, 'locked.csv')
+      await expect(fileChoice(page).getByRole('alert')).toContainText('could not be read')
       await expectNoViolationsAndNoSidewaysScroll(page)
     })
   }
@@ -570,7 +643,11 @@ test.describe('session-import', () => {
 
   test('Missing column: the previous results stay and a message names the missing column', async ({ page }) => {
     await chooseFile(page, 'no-plan.csv', noPlanColumn)
-    await expect(fileChoice(page).getByRole('alert')).toHaveText('no-plan.csv was not read: it has no “plan” column. The results shown have not changed.')
+    const error = fileChoice(page).getByRole('alert')
+    await expect(error.getByRole('heading')).toHaveText('File not read')
+    await expect(error.locator('p')).toHaveText('no-plan.csv has no plan column. The results shown have not changed.')
+    await expect(error.locator('p code')).toHaveText(['no-plan.csv', 'plan'])
+    await expect(error.locator('p')).toHaveCSS('font-weight', '400')
     await expect(fileShown(page)).toHaveText(SAMPLE_LABEL)
     await expect(page.getByRole('definition')).toHaveText(SAMPLE_TOTALS)
     await expect(dayRows(page)).toHaveCount(26)
@@ -612,7 +689,9 @@ test.describe('session-import', () => {
   test('Dates in another format: an error says no sessions could be read and gives the expected date format, with no results and no all-clear', async ({ page }) => {
     await chooseFile(page, 'other-dates.csv', otherDates)
     const error = page.getByRole('alert')
-    await expect(error.getByText('No sessions could be read from other-dates.csv, so nothing was checked: 3 rows were left out.')).toBeVisible()
+    await expect(error.getByRole('heading')).toHaveText('File not read')
+    await expect(error.locator('p')).toHaveText('No sessions could be read from other-dates.csv, so nothing was checked: 3 rows were left out.')
+    await expect(error.locator('p code')).toHaveText(['other-dates.csv'])
     await expect(error.getByText('Row 2: Date "11/2/2026" is not a date in the form YYYY-MM-DD.')).toBeVisible()
     await expect(page.getByText('No client-day is over the cap')).toHaveCount(0)
     await expect(page.getByRole('definition')).toHaveCount(0)
@@ -622,7 +701,9 @@ test.describe('session-import', () => {
 
   test('Empty file: an error says the file has no sessions', async ({ page }) => {
     await chooseFile(page, 'empty.csv', [HEADER])
-    await expect(page.getByRole('alert')).toHaveText('empty.csv has no sessions: it holds the column names and no rows, so nothing was checked.')
+    await expect(fileNotRead(page).getByRole('heading')).toHaveText('File not read')
+    await expect(fileNotRead(page).locator('p')).toHaveText('empty.csv has no sessions: it holds the column names and no rows, so nothing was checked.')
+    await expect(fileNotRead(page).locator('p code')).toHaveText(['empty.csv'])
     await expect(page.getByText('No client-day is over the cap')).toHaveCount(0)
     await expect(page.getByRole('table')).toHaveCount(0)
     await noDataLabel(page)

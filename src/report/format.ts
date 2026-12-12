@@ -118,8 +118,8 @@ const NOT_COUNTED_LABEL: Record<NotCounted, (countedServices: readonly Service[]
   [NOT_COUNTED.service]: onlyServicesCount,
 }
 
-export const sessionCountedTime = ({ session, notCounted }: DaySession, countedServices: readonly Service[]): string =>
-  notCounted === null ? formatDuration(session.end - session.start) : `not counted: ${NOT_COUNTED_LABEL[notCounted](countedServices)}`
+export const sessionCountedTime = ({ session, notCounted }: DaySession, countedServices: readonly Service[]): [text: string, reason: string | null] =>
+  notCounted === null ? [formatDuration(session.end - session.start), null] : ['not counted', NOT_COUNTED_LABEL[notCounted](countedServices)]
 
 export const dayTotals = (day: DayResult): [label: string, value: string][] => [
   [LABEL.countedTime, formatDuration(day.countedMinutes)],
@@ -129,22 +129,43 @@ export const dayTotals = (day: DayResult): [label: string, value: string][] => [
 
 const counted = (amount: number, one: string, many: string): string => `${amount} ${amount === 1 ? one : many}`
 
+// Text with the parts a notice emphasises: plan names in bold, file and column names as code.
+export type PhrasePart = string | { strong: string } | { code: string }
+export type Phrase = readonly PhrasePart[]
+
+export const NOTICE_HEADING = { fileNotRead: 'File not read', notChecked: 'Not checked' } as const
+
+const RESULTS_UNCHANGED = 'The results shown have not changed.'
+
+const listOf = (items: readonly string[], part: (item: string) => PhrasePart): PhrasePart[] =>
+  list.formatToParts(items).map((listPart) => (listPart.type === 'element' ? part(listPart.value) : listPart.value))
+
 export const rowsLeftOut = (rows: number): string => `${counted(rows, 'row was', 'rows were')} left out`
 
 export const leftOutWarning = (rows: number): string => `${rowsLeftOut(rows)} of the check, so client-days over the cap may be missing.`
 
-export const noSessionsRead = (fileName: string, rows: number): string =>
-  `No sessions could be read from ${fileName}, so nothing was checked: ${rowsLeftOut(rows)}.`
+export const noSessionsRead = (fileName: string, rows: number): Phrase => [
+  'No sessions could be read from ',
+  { code: fileName },
+  `, so nothing was checked: ${rowsLeftOut(rows)}.`,
+]
 
-export const fileNotRead = (fileName: string): string => `${fileName} could not be read. The results shown have not changed.`
+export const fileNotRead = (fileName: string): Phrase => [{ code: fileName }, ` could not be read. ${RESULTS_UNCHANGED}`]
 
-export const noSessionsInFile = (fileName: string): string => `${fileName} has no sessions: it holds the column names and no rows, so nothing was checked.`
+export const noSessionsInFile = (fileName: string): Phrase => [{ code: fileName }, ' has no sessions: it holds the column names and no rows, so nothing was checked.']
 
-export const missingColumnsMessage = (fileName: string, columns: readonly string[]): string =>
-  `${fileName} was not read: it has no ${list.format(columns.map((column) => `“${column}”`))} ${columns.length === 1 ? 'column' : 'columns'}. The results shown have not changed.`
+export const missingColumnsMessage = (fileName: string, columns: readonly string[]): Phrase => [
+  { code: fileName },
+  ' has no ',
+  ...listOf(columns, (column) => ({ code: column })),
+  ` ${columns.length === 1 ? 'column' : 'columns'}. ${RESULTS_UNCHANGED}`,
+]
 
-export const plansNotCheckedNotice = (plans: readonly string[]): string =>
-  `${list.format(plans)} ${plans.length === 1 ? 'has no cap rule, so its' : 'have no cap rule, so their'} sessions were not checked.`
+export const plansNotCheckedNotice = (plans: readonly string[], sessions: number): Phrase => [
+  `${counted(sessions, 'session', 'sessions')} on `,
+  ...listOf(plans, (plan) => ({ strong: plan })),
+  `: ${plans.length === 1 ? 'it has' : 'they have'} no cap rule.`,
+]
 
 export const nothingOverTheCap = (checked: number): string =>
   checked === 0

@@ -1,6 +1,6 @@
 import { globalStyle, style } from '@vanilla-extract/css'
 
-import { narrowScreen, vars, wideScreen } from '@/report/styles/theme.css'
+import { narrowScreen, vars, visuallyHidden, wideScreen } from '@/report/styles/theme.css'
 
 export const action = style({
   maxWidth: '65ch',
@@ -23,6 +23,20 @@ export const notCounted = style({
   color: vars.muted,
   textWrap: 'pretty',
 })
+
+// A dotted underline says there is more on hover; the cards show it instead.
+export const notCountedShort = style({
+  textDecorationLine: 'underline',
+  textDecorationStyle: 'dotted',
+  textUnderlineOffset: '0.2em',
+  cursor: 'help',
+  '@media': { [narrowScreen]: { display: 'none' } },
+})
+
+export const notCountedFull = style([
+  visuallyHidden,
+  { '@media': { [narrowScreen]: { position: 'static', width: 'auto', height: 'auto', overflow: 'visible', clipPath: 'none', whiteSpace: 'normal' } } },
+])
 
 globalStyle(`${sessions} caption`, {
   captionSide: 'top',

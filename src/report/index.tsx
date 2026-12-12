@@ -18,6 +18,8 @@ import {
   noSessionsInFile,
   noSessionsRead,
   nothingOverTheCap,
+  NOTICE_HEADING,
+  type Phrase,
   plansNotCheckedNotice,
   ruleStatement,
   supervisionNote,
@@ -41,7 +43,7 @@ type ReportProps = { sampleData: string }
 
 export const Report: FC<ReportProps> = ({ sampleData }) => {
   const [file, setFile] = useState<ShownFile>(() => ({ name: null, scheduleExport: readScheduleExport(sampleData) }))
-  const [notRead, setNotRead] = useState<string | null>(null)
+  const [notRead, setNotRead] = useState<Phrase | null>(null)
   const [plan, setPlan] = useState(ALL_PLANS)
   const [sort, setSort] = useState(DEFAULT_SORT)
   const [openDays, setOpenDays] = useState<ReadonlySet<string>>(new Set())
@@ -95,9 +97,9 @@ export const Report: FC<ReportProps> = ({ sampleData }) => {
 
       {sessions.length === 0 ? (
         leftOutRows.length > 0 ? (
-          <FileNotice kind="error" message={noSessionsRead(fileName, leftOutRows.length)} leftOutRows={leftOutRows} />
+          <FileNotice kind="error" heading={NOTICE_HEADING.fileNotRead} body={noSessionsRead(fileName, leftOutRows.length)} leftOutRows={leftOutRows} />
         ) : (
-          <FileNotice kind="error" message={noSessionsInFile(fileName)} />
+          <FileNotice kind="error" heading={NOTICE_HEADING.fileNotRead} body={noSessionsInFile(fileName)} />
         )
       ) : (
         <section className={results} aria-labelledby={RESULTS_HEADING_ID}>
@@ -112,8 +114,10 @@ export const Report: FC<ReportProps> = ({ sampleData }) => {
             {daysOver.length > 0 && <PlanFilter plans={plans} selected={plan} onChange={setPlan} />}
           </div>
 
-          {leftOutRows.length > 0 && <FileNotice kind="warning" message={leftOutWarning(leftOutRows.length)} leftOutRows={leftOutRows} />}
-          {check.plansNotChecked.length > 0 && <FileNotice kind="note" message={plansNotCheckedNotice(check.plansNotChecked)} />}
+          {leftOutRows.length > 0 && <FileNotice kind="warning" heading={leftOutWarning(leftOutRows.length)} leftOutRows={leftOutRows} />}
+          {check.plansNotChecked.length > 0 && (
+            <FileNotice kind="warning" heading={NOTICE_HEADING.notChecked} body={plansNotCheckedNotice(check.plansNotChecked, check.sessionsNotChecked)} />
+          )}
 
           {daysOver.length > 0 ? (
             <>

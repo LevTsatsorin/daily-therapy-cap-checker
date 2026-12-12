@@ -13,8 +13,23 @@ import {
 } from '@/report/format'
 import type { Service } from '@/sessions'
 
-import { action, countedTime, notCounted, sessions } from '@/report/styles/DayDetail.css'
+import { action, countedTime, notCounted, notCountedFull, notCountedShort, sessions } from '@/report/styles/DayDetail.css'
 import { visuallyHidden } from '@/report/styles/theme.css'
+
+// Screen readers get the full text once; the short text shows the reason on hover; a narrow screen shows the full text.
+const countedTimeCell = (daySession: DaySession, countedServices: readonly Service[]): ReactNode => {
+  const [text, reason] = sessionCountedTime(daySession, countedServices)
+  if (reason === null) return text
+  const full = `${text}: ${reason}`
+  return (
+    <>
+      <span className={notCountedShort} title={full} aria-hidden="true">
+        {text}
+      </span>
+      <span className={notCountedFull}>{full}</span>
+    </>
+  )
+}
 
 type SessionColumn = { label: string; numeric?: true; cell: (daySession: DaySession, countedServices: readonly Service[]) => ReactNode }
 
@@ -32,7 +47,7 @@ const SESSION_COLUMNS: readonly SessionColumn[] = [
   { label: 'Start', cell: ({ session }) => formatTime(session.start) },
   { label: 'End', cell: ({ session }) => formatTime(session.end) },
   { label: 'Status', cell: ({ session }) => session.status },
-  { label: LABEL.countedTime, numeric: true, cell: sessionCountedTime },
+  { label: LABEL.countedTime, numeric: true, cell: countedTimeCell },
 ]
 
 const numericClass = (daySession: DaySession): string => (daySession.notCounted === null ? countedTime : `${countedTime} ${notCounted}`)

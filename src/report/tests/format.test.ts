@@ -227,18 +227,18 @@ describe('sessionCountedTime', () => {
       session('Supervision', '10:00', '11:15'),
     ])
     expect(sessionsInTimeOrder(day).map((daySession) => sessionCountedTime(daySession, ['Direct therapy', 'Supervision']))).toEqual([
-      '1 h',
-      'not counted: cancelled',
-      '1 h 15 min',
-      'not counted: only Direct therapy and Supervision count',
+      ['1 h', null],
+      ['not counted', 'cancelled'],
+      ['1 h 15 min', null],
+      ['not counted', 'only Direct therapy and Supervision count'],
     ])
   })
 
   it('a plan that counts one service: names it alone', () => {
     const day = dayOf([session('Direct therapy', '08:00', '16:00'), session('Parent training', '16:00', '17:00')])
     expect(sessionsInTimeOrder(day).map((daySession) => sessionCountedTime(daySession, ['Direct therapy']))).toEqual([
-      '8 h',
-      'not counted: only Direct therapy counts',
+      ['8 h', null],
+      ['not counted', 'only Direct therapy counts'],
     ])
   })
 })
@@ -284,33 +284,42 @@ describe('file messages', () => {
   })
 
   it.each([
-    [1, 'No sessions could be read from dates.csv, so nothing was checked: 1 row was left out.'],
-    [40, 'No sessions could be read from dates.csv, so nothing was checked: 40 rows were left out.'],
-  ])('no sessions read, %i rows', (rows, text) => {
-    expect(noSessionsRead('dates.csv', rows)).toBe(text)
+    [1, ['No sessions could be read from ', { code: 'dates.csv' }, ', so nothing was checked: 1 row was left out.']],
+    [40, ['No sessions could be read from ', { code: 'dates.csv' }, ', so nothing was checked: 40 rows were left out.']],
+  ])('no sessions read, %i rows', (rows, phrase) => {
+    expect(noSessionsRead('dates.csv', rows)).toEqual(phrase)
   })
 
-  it('file that could not be read', () => {
-    expect(fileNotRead('week.csv')).toBe('week.csv could not be read. The results shown have not changed.')
+  it('file that could not be read: the file name as code', () => {
+    expect(fileNotRead('week.csv')).toEqual([{ code: 'week.csv' }, ' could not be read. The results shown have not changed.'])
   })
 
-  it('file with no sessions', () => {
-    expect(noSessionsInFile('empty.csv')).toBe('empty.csv has no sessions: it holds the column names and no rows, so nothing was checked.')
-  })
-
-  it.each([
-    [['plan'], 'week.csv was not read: it has no “plan” column. The results shown have not changed.'],
-    [['plan', 'status'], 'week.csv was not read: it has no “plan” and “status” columns. The results shown have not changed.'],
-    [['date', 'plan', 'status'], 'week.csv was not read: it has no “date”, “plan”, and “status” columns. The results shown have not changed.'],
-  ])('missing columns %j', (columns, text) => {
-    expect(missingColumnsMessage('week.csv', columns)).toBe(text)
+  it('file with no sessions: the file name as code', () => {
+    expect(noSessionsInFile('empty.csv')).toEqual([{ code: 'empty.csv' }, ' has no sessions: it holds the column names and no rows, so nothing was checked.'])
   })
 
   it.each([
-    [['Lone Star Plan'], 'Lone Star Plan has no cap rule, so its sessions were not checked.'],
-    [['Lone Star Plan', 'Red River Health'], 'Lone Star Plan and Red River Health have no cap rule, so their sessions were not checked.'],
-  ])('plans not checked %j', (plans, text) => {
-    expect(plansNotCheckedNotice(plans)).toBe(text)
+    [['plan'], [{ code: 'week.csv' }, ' has no ', { code: 'plan' }, ' column. The results shown have not changed.']],
+    [['plan', 'status'], [{ code: 'week.csv' }, ' has no ', { code: 'plan' }, ' and ', { code: 'status' }, ' columns. The results shown have not changed.']],
+    [
+      ['date', 'plan', 'status'],
+      [{ code: 'week.csv' }, ' has no ', { code: 'date' }, ', ', { code: 'plan' }, ', and ', { code: 'status' }, ' columns. The results shown have not changed.'],
+    ],
+  ])('missing columns %j: file and column names as code', (columns, phrase) => {
+    expect(missingColumnsMessage('week.csv', columns)).toEqual(phrase)
+  })
+
+  it.each([
+    [['Lone Star Plan'], 1, ['1 session on ', { strong: 'Lone Star Plan' }, ': it has no cap rule.']],
+    [['Lone Star Plan'], 12, ['12 sessions on ', { strong: 'Lone Star Plan' }, ': it has no cap rule.']],
+    [['Lone Star Plan', 'Red River Health'], 2, ['2 sessions on ', { strong: 'Lone Star Plan' }, ' and ', { strong: 'Red River Health' }, ': they have no cap rule.']],
+    [
+      ['Alamo Plan', 'Lone Star Plan', 'Red River Health'],
+      5,
+      ['5 sessions on ', { strong: 'Alamo Plan' }, ', ', { strong: 'Lone Star Plan' }, ', and ', { strong: 'Red River Health' }, ': they have no cap rule.'],
+    ],
+  ])('plans not checked %j, %i sessions: plan names in bold', (plans, sessions, phrase) => {
+    expect(plansNotCheckedNotice(plans, sessions)).toEqual(phrase)
   })
 
   it.each([
