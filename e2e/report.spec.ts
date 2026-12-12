@@ -316,6 +316,16 @@ test.describe('over-cap-report', () => {
       await expectNoViolationsAndNoSidewaysScroll(page)
     })
   }
+
+  test('Wider typeface: the table of client-days with an open day still fits its box at 641 and 768 px', async ({ page }) => {
+    await page.addStyleTag({ content: "html { font-family: Verdana, 'DejaVu Sans', sans-serif !important }" })
+    await page.getByRole('button', { name: 'Sessions for C-007 on Tue 3 Nov 2026' }).click()
+    await expect(page.getByRole('table', { name: /Sessions for C-007 on Tue 3 Nov 2026/ })).toBeVisible()
+    for (const width of [641, 768]) {
+      await page.setViewportSize({ width, height: 900 })
+      await expectTableFits(page)
+    }
+  })
 })
 
 test.describe('session-import', () => {

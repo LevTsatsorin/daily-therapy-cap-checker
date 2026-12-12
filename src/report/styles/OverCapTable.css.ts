@@ -1,6 +1,6 @@
 import { globalStyle, style } from '@vanilla-extract/css'
 
-import { narrowScreen, vars, wideScreen } from '@/report/styles/theme.css'
+import { belowWideScreen, narrowScreen, vars, wideScreen } from '@/report/styles/theme.css'
 
 export const scroll = style({
   marginTop: '1.5rem',
@@ -28,6 +28,7 @@ export const dayButton = style({
   border: '0',
   background: 'none',
   font: 'inherit',
+  textAlign: 'left',
   color: vars.accent,
   textDecoration: 'underline',
   textUnderlineOffset: '0.2em',
@@ -62,12 +63,10 @@ globalStyle(`${table} > tbody:not(${openDay}) > ${dayRow}:hover`, {
 globalStyle(`${table} > thead > tr > th, ${table} > tbody > tr > td`, {
   padding: '0.5rem 0.75rem',
   textAlign: 'left',
-  whiteSpace: 'nowrap',
   '@media': { [wideScreen]: { padding: '0.5rem 1rem' } },
 })
 
 globalStyle(`${table} > thead > tr > th`, {
-  whiteSpace: 'normal',
   fontSize: '0.8125rem',
   fontWeight: '600',
   color: vars.muted,
@@ -81,6 +80,11 @@ globalStyle(`${table} > tbody + tbody`, {
 
 globalStyle(`${table} > * > tr > ${num}`, {
   textAlign: 'right',
+})
+
+// A width hint, never below the cell's content: the long headers wrap so dates and plans keep their line.
+globalStyle(`${table} > thead > tr > th${num}`, {
+  '@media': { [belowWideScreen]: { width: '6.5rem' } },
 })
 
 globalStyle(`${table}, ${table} > tbody, ${table} > tbody > tr, ${table} > tbody > tr > td`, {
@@ -124,6 +128,7 @@ globalStyle(`${table} > tbody > tr:first-child > td:first-child`, {
 })
 
 globalStyle(`${table} > tbody > tr > td${num}`, {
+  whiteSpace: 'nowrap',
   '@media': {
     [narrowScreen]: {
       flexBasis: '100%',
@@ -145,6 +150,15 @@ globalStyle(`${table} > tbody > tr > td${num}::before`, {
 
 globalStyle(`${table} > tbody > tr > td${detailCell}`, {
   padding: '0.25rem 0.75rem 1rem',
-  whiteSpace: 'normal',
   '@media': { [wideScreen]: { padding: '0.25rem 1rem 1rem' }, [narrowScreen]: { flexBasis: '100%', minWidth: '0', padding: '0.5rem 0 0' } },
+})
+
+// The open day's panel takes the table's width instead of widening its columns.
+globalStyle(`${detailCell} > *`, {
+  width: '0',
+  minWidth: '100%',
+})
+
+globalStyle(`${table} > tbody > tr > td:nth-child(2):not(${detailCell})`, {
+  whiteSpace: 'nowrap',
 })
