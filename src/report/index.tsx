@@ -8,6 +8,8 @@ import { ALL_PLANS, PlanFilter } from '@/report/components/PlanFilter'
 import { RuleStatement } from '@/report/components/RuleStatement'
 import { Summary } from '@/report/components/Summary'
 import {
+  amountNote,
+  dailyCapDefinition,
   fileNotRead,
   formatDateRange,
   LABEL,
@@ -23,12 +25,14 @@ import {
 import { readScheduleExport, type ScheduleExport } from '@/sessions'
 
 import '@/report/styles/theme.css'
-import { intro, nothingOver, page, results, resultsHead, source } from '@/report/styles/Report.css'
+import { definition, intro, nothingOver, page, results, resultsHead, source } from '@/report/styles/Report.css'
 
 const RESULTS_HEADING_ID = 'results-heading'
 
 const rules = ruleStatement(PLAN_RULES, RATE_CENTS_PER_HOUR)
 const note = supervisionNote(PLAN_RULES)
+const capDefinition = dailyCapDefinition(PLAN_RULES)
+const amountExplained = amountNote(RATE_CENTS_PER_HOUR)
 
 type ShownFile = { name: string | null; scheduleExport: ScheduleExport }
 
@@ -45,7 +49,7 @@ export const Report: FC<ReportProps> = ({ sampleData }) => {
   const plans = useMemo(() => [...new Set(daysOver.map((day) => day.plan))].sort(), [daysOver])
   const shown = useMemo(() => (plan === ALL_PLANS ? daysOver : daysOver.filter((day) => day.plan === plan)), [daysOver, plan])
   const totals = useMemo(() => totalsOverCap(shown), [shown])
-  const sampleDates = useMemo(() => (file.name === null ? formatDateRange(file.scheduleExport.sessions.map((session) => session.date)) : ''), [file])
+  const dates = useMemo(() => formatDateRange(file.scheduleExport.sessions.map((session) => session.date)), [file])
 
   const latestRead = useRef(0)
   const chooseFile = async (chosen: File) => {
@@ -97,12 +101,9 @@ export const Report: FC<ReportProps> = ({ sampleData }) => {
           <div className={resultsHead}>
             <div>
               <h2 id={RESULTS_HEADING_ID}>Over the cap</h2>
+              <p className={definition}>{capDefinition}</p>
               <p className={source} role="status">
-                {file.name ?? (
-                  <>
-                    Sample data <span aria-hidden="true">·</span> {sampleDates}
-                  </>
-                )}
+                {file.name ?? 'Sample data'} <span aria-hidden="true">·</span> {dates}
               </p>
             </div>
             {daysOver.length > 0 && <PlanFilter plans={plans} selected={plan} onChange={setPlan} />}
@@ -113,7 +114,7 @@ export const Report: FC<ReportProps> = ({ sampleData }) => {
 
           {daysOver.length > 0 ? (
             <>
-              <Summary totals={totals} />
+              <Summary totals={totals} amountNote={amountExplained} />
               <OverCapTable
                 days={shown}
                 caption={plan === ALL_PLANS ? LABEL.clientDaysOverTheCap : `${plan} ${LABEL.clientDaysOverTheCap.toLowerCase()}`}

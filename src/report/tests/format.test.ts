@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest'
 
 import { type CapRule, checkDailyCap } from '@/daily-cap'
 import {
+  amountNote,
+  dailyCapDefinition,
   dayTotals,
   fileNotRead,
   formatAmount,
@@ -155,7 +157,7 @@ describe('timeToComeOff', () => {
       session('Direct therapy', '08:00', '16:00'),
       session('Supervision', '10:00', '11:00'),
     ])
-    expect(timeToComeOff(day)).toEqual(['Take ', '1 h', ' off Direct therapy or Supervision.'])
+    expect(timeToComeOff(day)).toEqual(['1 h', ' must come off this day: shorten or move Direct therapy or Supervision.'])
   })
 
   it('only Direct therapy counted: names Direct therapy alone, in hours and minutes', () => {
@@ -164,8 +166,8 @@ describe('timeToComeOff', () => {
       session('Supervision', '12:00', '13:00', 'Cancelled'),
       session('Parent training', '17:15', '18:00'),
     ])
-    expect(timeToComeOff(day).join('')).toBe('Take 1 h 15 min off Direct therapy.')
-    expect(timeToComeOff(day)[1]).toBe('1 h 15 min')
+    expect(timeToComeOff(day).join('')).toBe('1 h 15 min must come off this day: shorten or move Direct therapy.')
+    expect(timeToComeOff(day)[0]).toBe('1 h 15 min')
   })
 })
 
@@ -178,7 +180,7 @@ describe('dayTotals', () => {
     ])
     expect(dayTotals(day)).toEqual([
       ['Counted time', '9 h'],
-      ['Daily cap', '8 h'],
+      ['Daily cap', '\u2212 8 h'],
       ['Over the cap', '1 h'],
     ])
   })
@@ -192,10 +194,10 @@ describe('dayTotals', () => {
     }
     expect(dayTotals(day)).toEqual([
       ['Counted time', '8 h'],
-      ['Daily cap', '6 h'],
+      ['Daily cap', '\u2212 6 h'],
       ['Over the cap', '2 h'],
     ])
-    expect(timeToComeOff(day).join('')).toBe('Take 2 h off Direct therapy.')
+    expect(timeToComeOff(day).join('')).toBe('2 h must come off this day: shorten or move Direct therapy.')
   })
 })
 
@@ -224,7 +226,45 @@ describe('sessionCountedTime', () => {
       session('Direct therapy', '07:00', '08:00'),
       session('Supervision', '10:00', '11:15'),
     ])
-    expect(sessionsInTimeOrder(day).map(sessionCountedTime)).toEqual(['1 h', 'not counted: cancelled', '1 h 15 min', 'not counted: service'])
+    expect(sessionsInTimeOrder(day).map((daySession) => sessionCountedTime(daySession, ['Direct therapy', 'Supervision']))).toEqual([
+      '1 h',
+      'not counted: cancelled',
+      '1 h 15 min',
+      'not counted: only Direct therapy and Supervision count',
+    ])
+  })
+
+  it('a plan that counts one service: names it alone', () => {
+    const day = dayOf([session('Direct therapy', '08:00', '16:00'), session('Parent training', '16:00', '17:00')])
+    expect(sessionsInTimeOrder(day).map((daySession) => sessionCountedTime(daySession, ['Direct therapy']))).toEqual([
+      '8 h',
+      'not counted: only Direct therapy counts',
+    ])
+  })
+})
+
+describe('dailyCapDefinition', () => {
+  it('every plan with a daily cap has the same cap: gives it', () => {
+    expect(dailyCapDefinition({ 'Plan A': rules['Plan A'], 'Plan B': rules['Plan B'], 'Plan D': rules['Plan D'] })).toBe(
+      'Daily cap: the most therapy time a plan pays for one client on one date (8 h).',
+    )
+  })
+
+  it('plans with a daily cap differ: no number', () => {
+    expect(dailyCapDefinition(rules)).toBe('Daily cap: the most therapy time a plan pays for one client on one date.')
+  })
+
+  it('no plan has a daily cap: no number', () => {
+    expect(dailyCapDefinition({ 'Plan D': rules['Plan D'] })).toBe('Daily cap: the most therapy time a plan pays for one client on one date.')
+  })
+})
+
+describe('amountNote', () => {
+  it.each([
+    [7000, 'what the plans will refuse, at $70 an hour'],
+    [7050, 'what the plans will refuse, at $70.50 an hour'],
+  ])('hourly rate of %i cents: %s', (cents, text) => {
+    expect(amountNote(cents)).toBe(text)
   })
 })
 

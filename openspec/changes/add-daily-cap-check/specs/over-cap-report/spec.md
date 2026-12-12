@@ -6,12 +6,12 @@ Let a scheduler see, without training, which clients are over their plan's daily
 
 ### Requirement: Over-the-cap list
 
-The system SHALL list every client-day over the cap in one table, earliest date first, with date, client, plan, counted time, time over the cap and amount over the cap. Above it, the system SHALL show the number of client-days over the cap, the total time over the cap and the total amount. Durations SHALL be shown as hours and minutes, amounts as dollars and cents. The scheduler SHALL be able to narrow the list to one plan.
+The system SHALL list every client-day over the cap in one table, earliest date first, with date, client, plan, counted time, time over the cap and amount over the cap. Above it, the system SHALL show the number of client-days over the cap, the total time over the cap and the total amount, and SHALL say that the amount is what the plans will refuse, at the hourly rate used. Next to the heading of the results the system SHALL say in one sentence what a daily cap is. Durations SHALL be shown as hours and minutes, amounts as dollars and cents. The scheduler SHALL be able to narrow the list to one plan.
 
 #### Scenario: Sample data
 
 - **WHEN** the sample data is shown
-- **THEN** the summary shows the day count, time and amount required by `daily-cap-check` for the provided data
+- **THEN** the summary shows the day count, time and amount required by `daily-cap-check` for the provided data, with a one-sentence definition of the daily cap at the heading and a note that the amount is what the plans will refuse, at $70 an hour
 
 #### Scenario: One plan
 
@@ -30,12 +30,12 @@ The system SHALL list every client-day over the cap in one table, earliest date 
 
 ### Requirement: Day detail
 
-For a listed client-day the system SHALL show its sessions in time order with service, provider, start, end and status, and SHALL state how much time must come off the sessions that count to bring the client-day to its daily cap. Every session SHALL show the time it adds to the counted time; a session that does not count SHALL instead be marked as not counted with the reason: cancelled, or service. Under the sessions the detail SHALL total the counted time and state the daily cap and the time over the cap.
+For a listed client-day the system SHALL show its sessions in time order with service, provider, start, end and status, and SHALL state how much time must come off that client-day to bring it to its daily cap, naming the services that count and saying that their sessions can be shortened or moved. Every session SHALL show the time it adds to the counted time; a session that does not count SHALL instead be marked as not counted with the reason: cancelled, or that only the services named by the cap rule count. Under the sessions the detail SHALL total the counted time and show the daily cap taken away from it, leaving the time over the cap.
 
 #### Scenario: Supervision on a full day
 
 - **WHEN** a scheduler opens a Bluebonnet Health Plan client-day with Direct therapy 08:00–16:00, Supervision 10:00–11:00 and Group session 16:00–17:00
-- **THEN** the detail states the daily cap of 8 h, marks the Group session as not counted, and says that 1 h must come off Direct therapy or Supervision
+- **THEN** the detail states the daily cap of 8 h, marks the Group session as not counted because only Direct therapy and Supervision count, and says that 1 h must come off the day by shortening or moving Direct therapy or Supervision
 
 ### Requirement: The rule is stated on the page
 
