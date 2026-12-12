@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright'
-import { expect, type Page, test } from '@playwright/test'
+import { expect, type Locator, type Page, test } from '@playwright/test'
 
 const COLUMNS = ['session_id', 'date', 'client_id', 'plan', 'service', 'provider_id', 'provider_role', 'start_time', 'end_time', 'status']
 const HEADER = COLUMNS.join(',')
@@ -40,7 +40,16 @@ const expectTwoColumnsAlignedToTable = async (page: Page, width: number) => {
   }
 }
 
-// The table of client-days, with an open day and its seven-column sessions table, fits its box without scrolling sideways.
+const expectTotals = async (table: Locator, totals: readonly (readonly [string, string])[]) => {
+  const rows = table.locator('tfoot').getByRole('row')
+  await expect(rows).toHaveCount(totals.length)
+  for (const [index, [label, value]] of totals.entries()) {
+    await expect(rows.nth(index).getByRole('rowheader')).toHaveText(label)
+    await expect(rows.nth(index).getByRole('cell')).toHaveText(value)
+  }
+}
+
+// The table of client-days, with an open day and its six-column sessions table, fits its box without scrolling sideways.
 const expectTableFits = async (page: Page) => {
   const region = page.getByRole('region', { name: /client-days over the cap/i })
   expect(await region.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true)
@@ -144,7 +153,7 @@ test.describe('over-cap-report', () => {
     await expect(page.getByRole('table')).toHaveCount(0)
   })
 
-  test('Supervision on a full day: the detail states the daily cap of 8 h, marks the Group session and the cancelled session as not counted, and says 1 h must come off Direct therapy or Supervision', async ({ page }) => {
+  test('Supervision on a full day: the detail totals counted time 9 h against the daily cap of 8 h, marks the Group session and the cancelled session as not counted, and says 1 h must come off Direct therapy or Supervision', async ({ page }) => {
     await chooseFile(page, 'full-day.csv', fullDay)
     await expect(dayRows(page)).toHaveCount(1)
     await expect(dayRows(page).getByRole('cell')).toHaveText(['Mon 14 Dec 2026', 'C-201', 'Bluebonnet Health Plan', '9 h', '1 h', '$70.00'])
@@ -153,16 +162,23 @@ test.describe('over-cap-report', () => {
     await button.click()
     await expect(button).toHaveAttribute('aria-expanded', 'true')
     const detail = page.locator(`#${await button.getAttribute('aria-controls')}`)
-    await expect(detail.getByText('Daily cap 8 h. Take 1 h off Direct therapy or Supervision.', { exact: true })).toBeVisible()
+    const action = detail.getByText('Take 1 h off Direct therapy or Supervision.', { exact: true })
+    await expect(action).toBeVisible()
+    await expect(action.locator('strong')).toHaveText('1 h')
     const table = page.getByRole('table', { name: 'Sessions for C-201 on Mon 14 Dec 2026, in time order' })
     await expect(table.locator('caption [aria-hidden="true"]')).toHaveText('Sessions')
-    await expect(table.getByRole('columnheader')).toHaveText(['Service', 'Provider', 'Start', 'End', 'Length', 'Status', 'Counts toward the cap'])
+    await expect(table.getByRole('columnheader')).toHaveText(['Service', 'Provider', 'Start', 'End', 'Status', 'Counted time'])
     const sessions = table.locator('tbody').getByRole('row')
     await expect(sessions).toHaveCount(4)
-    await expect(sessions.nth(0).getByRole('cell')).toHaveText(['Direct therapy', 'T-01, Therapist', '08:00', '16:00', '8 h', 'Scheduled', 'Yes'])
-    await expect(sessions.nth(1).getByRole('cell')).toHaveText(['Supervision', 'B-01, Supervisor', '10:00', '11:00', '1 h', 'Scheduled', 'Yes'])
-    await expect(sessions.nth(2).getByRole('cell')).toHaveText(['Group session', 'T-01, Therapist', '16:00', '17:00', '1 h', 'Scheduled', 'No, service not counted'])
-    await expect(sessions.nth(3).getByRole('cell')).toHaveText(['Direct therapy', 'T-01, Therapist', '17:00', '18:00', '1 h', 'Cancelled', 'No, cancelled'])
+    await expect(sessions.nth(0).getByRole('cell')).toHaveText(['Direct therapy', 'T-01, Therapist', '08:00', '16:00', 'Scheduled', '8 h'])
+    await expect(sessions.nth(1).getByRole('cell')).toHaveText(['Supervision', 'B-01, Supervisor', '10:00', '11:00', 'Scheduled', '1 h'])
+    await expect(sessions.nth(2).getByRole('cell')).toHaveText(['Group session', 'T-01, Therapist', '16:00', '17:00', 'Scheduled', 'not counted: service'])
+    await expect(sessions.nth(3).getByRole('cell')).toHaveText(['Direct therapy', 'T-01, Therapist', '17:00', '18:00', 'Cancelled', 'not counted: cancelled'])
+    await expectTotals(table, [
+      ['Counted time', '9 h'],
+      ['Daily cap', '8 h'],
+      ['Over the cap', '1 h'],
+    ])
   })
 
   test('Day detail: C-007 on Tue 3 Nov 2026 opens and closes by keyboard, with the time to come off and its sessions in time order', async ({ page }) => {
@@ -175,15 +191,54 @@ test.describe('over-cap-report', () => {
     await page.keyboard.press('Enter')
     await expect(button).toHaveAttribute('aria-expanded', 'true')
     const detail = page.locator(`#${await button.getAttribute('aria-controls')}`)
-    await expect(detail.getByText('Daily cap 8 h. Take 2 h off Direct therapy or Supervision.', { exact: true })).toBeVisible()
+    const action = detail.getByText('Take 2 h off Direct therapy or Supervision.', { exact: true })
+    await expect(action).toBeVisible()
+    await expect(action.locator('strong')).toHaveText('2 h')
     const rows = sessions.locator('tbody').getByRole('row')
     await expect(rows).toHaveCount(2)
-    await expect(rows.nth(0).getByRole('cell')).toHaveText(['Direct therapy', 'T-09, Therapist', '08:30', '16:30', '8 h', 'Completed', 'Yes'])
-    await expect(rows.nth(1).getByRole('cell')).toHaveText(['Supervision', 'B-10, Supervisor', '11:00', '13:00', '2 h', 'Completed', 'Yes'])
+    await expect(rows.nth(0).getByRole('cell')).toHaveText(['Direct therapy', 'T-09, Therapist', '08:30', '16:30', 'Completed', '8 h'])
+    await expect(rows.nth(1).getByRole('cell')).toHaveText(['Supervision', 'B-10, Supervisor', '11:00', '13:00', 'Completed', '2 h'])
+    await expectTotals(sessions, [
+      ['Counted time', '10 h'],
+      ['Daily cap', '8 h'],
+      ['Over the cap', '2 h'],
+    ])
 
     await page.keyboard.press('Space')
     await expect(button).toHaveAttribute('aria-expanded', 'false')
     await expect(sessions).toHaveCount(0)
+  })
+
+  test('Several open days: two neighbouring days open at once both stay open, each with its own sessions and totals', async ({ page }) => {
+    const first = page.getByRole('button', { name: 'Sessions for C-007 on Tue 3 Nov 2026' })
+    const second = page.getByRole('button', { name: 'Sessions for C-009 on Tue 3 Nov 2026' })
+    await first.click()
+    await second.click()
+    await expect(first).toHaveAttribute('aria-expanded', 'true')
+    await expect(second).toHaveAttribute('aria-expanded', 'true')
+
+    const firstPanel = page.locator(`#${await first.getAttribute('aria-controls')}`)
+    const secondPanel = page.locator(`#${await second.getAttribute('aria-controls')}`)
+    await expect(firstPanel.getByRole('table')).toHaveAccessibleName('Sessions for C-007 on Tue 3 Nov 2026, in time order')
+    await expect(secondPanel.getByRole('table')).toHaveAccessibleName('Sessions for C-009 on Tue 3 Nov 2026, in time order')
+    await expect(firstPanel.getByText('Take 2 h off Direct therapy or Supervision.', { exact: true })).toBeVisible()
+    await expect(secondPanel.getByText('Take 30 min off Direct therapy or Supervision.', { exact: true })).toBeVisible()
+    await expectTotals(firstPanel.getByRole('table'), [
+      ['Counted time', '10 h'],
+      ['Daily cap', '8 h'],
+      ['Over the cap', '2 h'],
+    ])
+    await expectTotals(secondPanel.getByRole('table'), [
+      ['Counted time', '8 h 30 min'],
+      ['Daily cap', '8 h'],
+      ['Over the cap', '30 min'],
+    ])
+
+    await first.click()
+    await expect(first).toHaveAttribute('aria-expanded', 'false')
+    await expect(firstPanel).toHaveCount(0)
+    await expect(second).toHaveAttribute('aria-expanded', 'true')
+    await expect(secondPanel.getByRole('table')).toBeVisible()
   })
 
   test('Day detail by row: a click anywhere on the row opens and closes it, the button toggles once per click and by keyboard, and selecting text does not toggle', async ({ page }) => {
@@ -197,7 +252,7 @@ test.describe('over-cap-report', () => {
     await expect(button).toHaveAttribute('aria-expanded', 'true')
     await expect(sessions).toBeVisible()
     await sessions.getByRole('cell', { name: 'B-10, Supervisor' }).click()
-    await page.getByText('Daily cap 8 h. Take 2 h off Direct therapy or Supervision.', { exact: true }).click()
+    await page.getByText('Take 2 h off Direct therapy or Supervision.', { exact: true }).click()
     await expect(button).toHaveAttribute('aria-expanded', 'true')
     await row.getByRole('cell', { name: '$140.00' }).click()
     await expect(button).toHaveAttribute('aria-expanded', 'false')
@@ -268,7 +323,7 @@ test.describe('over-cap-report', () => {
   })
 
   for (const width of [375, 768, 1024, 1280]) {
-    test(`Automated accessibility check: ${width} px wide, sample data, columns and rules closed and open, then a day detail open`, async ({ page }) => {
+    test(`Automated accessibility check: ${width} px wide, sample data, columns and rules closed and open, then one day and two neighbouring days open`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 })
       await expect(page.getByRole('table')).toBeVisible()
       await expectTwoColumnsAlignedToTable(page, width)
@@ -284,6 +339,12 @@ test.describe('over-cap-report', () => {
       await expectTwoColumnsAlignedToTable(page, width)
 
       await page.getByRole('button', { name: 'Sessions for C-007 on Tue 3 Nov 2026' }).click()
+      await expect(page.getByRole('table', { name: /Sessions for C-007 on Tue 3 Nov 2026/ })).toBeVisible()
+      await expectNoViolationsAndNoSidewaysScroll(page)
+      await expectTableFits(page)
+
+      await page.getByRole('button', { name: 'Sessions for C-009 on Tue 3 Nov 2026' }).click()
+      await expect(page.getByRole('table', { name: /Sessions for C-009 on Tue 3 Nov 2026/ })).toBeVisible()
       await expect(page.getByRole('table', { name: /Sessions for C-007 on Tue 3 Nov 2026/ })).toBeVisible()
       await expectNoViolationsAndNoSidewaysScroll(page)
       await expectTableFits(page)
@@ -303,7 +364,7 @@ test.describe('over-cap-report', () => {
       await expect(page.getByText('Lone Star Health has no cap rule')).toBeVisible()
       await expectNoViolationsAndNoSidewaysScroll(page)
       await page.getByRole('button', { name: 'Sessions for C-201 on Mon 14 Dec 2026' }).click()
-      await expect(page.getByRole('cell', { name: 'No, service not counted' })).toBeVisible()
+      await expect(page.getByRole('cell', { name: 'not counted: service' })).toBeVisible()
       await expectNoViolationsAndNoSidewaysScroll(page)
       await expectTableFits(page)
 
@@ -316,6 +377,29 @@ test.describe('over-cap-report', () => {
       await expectNoViolationsAndNoSidewaysScroll(page)
     })
   }
+
+  test('Day detail at 375 px: the totals are label and value pairs on one line each, under the session cards', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 900 })
+    await page.getByRole('button', { name: 'Sessions for C-007 on Tue 3 Nov 2026' }).click()
+    const table = page.getByRole('table', { name: 'Sessions for C-007 on Tue 3 Nov 2026, in time order' })
+    await expectTotals(table, [
+      ['Counted time', '10 h'],
+      ['Daily cap', '8 h'],
+      ['Over the cap', '2 h'],
+    ])
+    const footerRows = table.locator('tfoot').getByRole('row')
+    for (const index of [0, 1, 2]) {
+      const label = await footerRows.nth(index).getByRole('rowheader').boundingBox()
+      const value = await footerRows.nth(index).getByRole('cell').boundingBox()
+      if (!label || !value) throw new Error(`footer row ${index} not on the page`)
+      expect(Math.abs(label.y - value.y)).toBeLessThanOrEqual(2)
+      expect(value.x).toBeGreaterThan(label.x + label.width)
+    }
+    const lastCard = await table.locator('tbody').getByRole('row').last().boundingBox()
+    const firstTotal = await footerRows.first().boundingBox()
+    if (!lastCard || !firstTotal) throw new Error('last session or first total not on the page')
+    expect(firstTotal.y).toBeGreaterThanOrEqual(lastCard.y + lastCard.height - 1)
+  })
 
   test('Wider typeface: the table of client-days with an open day still fits its box at 641 and 768 px', async ({ page }) => {
     await page.addStyleTag({ content: "html { font-family: Verdana, 'DejaVu Sans', sans-serif !important }" })
@@ -486,6 +570,6 @@ test.describe('session-import', () => {
     await expect(button).toBeFocused()
     await page.keyboard.press('Enter')
     await expect(button).toHaveAttribute('aria-expanded', 'true')
-    await expect(page.getByText('Daily cap 8 h. Take 30 min off Direct therapy.', { exact: true })).toBeVisible()
+    await expect(page.getByText('Take 30 min off Direct therapy.', { exact: true })).toBeVisible()
   })
 })

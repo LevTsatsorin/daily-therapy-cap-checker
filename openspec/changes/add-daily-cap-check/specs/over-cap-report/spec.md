@@ -30,7 +30,7 @@ The system SHALL list every client-day over the cap in one table, earliest date 
 
 ### Requirement: Day detail
 
-For a listed client-day the system SHALL show its sessions in time order with service, provider, start, end, length and status, and SHALL state how much time must come off the sessions that count to bring the client-day to its daily cap. Every session SHALL say whether it counts toward the daily cap; a session that does not count SHALL give the reason: cancelled, or service not counted. The detail SHALL state the daily cap.
+For a listed client-day the system SHALL show its sessions in time order with service, provider, start, end and status, and SHALL state how much time must come off the sessions that count to bring the client-day to its daily cap. Every session SHALL show the time it adds to the counted time; a session that does not count SHALL instead be marked as not counted with the reason: cancelled, or service. Under the sessions the detail SHALL total the counted time and state the daily cap and the time over the cap.
 
 #### Scenario: Supervision on a full day
 

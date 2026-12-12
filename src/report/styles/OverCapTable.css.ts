@@ -60,6 +60,11 @@ globalStyle(`${table} > tbody:not(${openDay}) > ${dayRow}:hover`, {
   background: vars.hover,
 })
 
+globalStyle(`${table} > tbody${openDay} > ${dayRow}`, {
+  background: vars.openRow,
+  fontWeight: '600',
+})
+
 globalStyle(`${table} > thead > tr > th, ${table} > tbody > tr > td`, {
   padding: '0.5rem 0.75rem',
   textAlign: 'left',
@@ -76,6 +81,10 @@ globalStyle(`${table} > thead > tr > th`, {
 
 globalStyle(`${table} > tbody + tbody`, {
   borderTop: `1px solid ${vars.line}`,
+})
+
+globalStyle(`${table} > tbody${openDay}, ${table} > tbody${openDay} + tbody`, {
+  borderTop: `1px solid ${vars.lineStrong}`,
 })
 
 globalStyle(`${table} > * > tr > ${num}`, {
@@ -149,8 +158,8 @@ globalStyle(`${table} > tbody > tr > td${num}::before`, {
 })
 
 globalStyle(`${table} > tbody > tr > td${detailCell}`, {
-  padding: '0.25rem 0.75rem 1rem',
-  '@media': { [wideScreen]: { padding: '0.25rem 1rem 1rem' }, [narrowScreen]: { flexBasis: '100%', minWidth: '0', padding: '0.5rem 0 0' } },
+  padding: '0.75rem 0.75rem 1rem',
+  '@media': { [wideScreen]: { padding: '0.75rem 1rem 1rem' }, [narrowScreen]: { flexBasis: '100%', minWidth: '0', padding: '0.75rem 0 0' } },
 })
 
 // The open day's panel takes the table's width instead of widening its columns.
