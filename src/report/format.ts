@@ -120,11 +120,15 @@ const NOT_COUNTED_LABEL: Record<NotCounted, (countedServices: readonly Service[]
 
 const NOT_COUNTED_TEXT = 'not counted'
 
-// A session that does not count: the short mark, and the mark with its reason.
-export const sessionCountedTime = ({ session, notCounted }: DaySession, countedServices: readonly Service[]): [text: string, withReason: string | null] =>
-  notCounted === null
-    ? [formatDuration(session.end - session.start), null]
-    : [NOT_COUNTED_TEXT, `${NOT_COUNTED_TEXT}: ${NOT_COUNTED_LABEL[notCounted](countedServices)}`]
+// A session that does not count: the short mark, the reason, and the mark with its reason.
+export const sessionCountedTime = (
+  { session, notCounted }: DaySession,
+  countedServices: readonly Service[],
+): [text: string, reason: string | null, withReason: string | null] => {
+  if (notCounted === null) return [formatDuration(session.end - session.start), null, null]
+  const reason = NOT_COUNTED_LABEL[notCounted](countedServices)
+  return [NOT_COUNTED_TEXT, reason, `${NOT_COUNTED_TEXT}: ${reason}`]
+}
 
 export const dayTotals = (day: DayResult): [label: string, value: string][] => [
   [LABEL.countedTime, formatDuration(day.countedMinutes)],

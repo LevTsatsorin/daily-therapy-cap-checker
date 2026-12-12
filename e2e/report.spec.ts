@@ -206,8 +206,8 @@ test.describe('over-cap-report', () => {
     await expect(sessions).toHaveCount(4)
     await expect(sessions.nth(0).getByRole('cell')).toHaveText(['Direct therapy', 'T-01, Therapist', '08:00', '16:00', 'Scheduled', '8 h'])
     await expect(sessions.nth(1).getByRole('cell')).toHaveText(['Supervision', 'B-01, Supervisor', '10:00', '11:00', 'Scheduled', '1 h'])
-    await expect(sessions.nth(2).getByRole('cell')).toHaveText(['Group session', 'T-01, Therapist', '16:00', '17:00', 'Scheduled', /not counted: only Direct therapy and Supervision count$/])
-    await expect(sessions.nth(3).getByRole('cell')).toHaveText(['Direct therapy', 'T-01, Therapist', '17:00', '18:00', 'Cancelled', /not counted: cancelled$/])
+    await expect(sessions.nth(2).getByRole('cell')).toHaveText(['Group session', 'T-01, Therapist', '16:00', '17:00', 'Scheduled', /not counted: only Direct therapy and Supervision count/])
+    await expect(sessions.nth(3).getByRole('cell')).toHaveText(['Direct therapy', 'T-01, Therapist', '17:00', '18:00', 'Cancelled', /not counted: cancelled/])
     await expectTotals(table, [
       ['Counted time', '9 h'],
       ['Daily cap', '\u2212 8 h'],
@@ -389,28 +389,88 @@ test.describe('over-cap-report', () => {
     await expect(dayRows(page)).toHaveCount(26)
   })
 
-  test('Not counted session: the cell says not counted, with the reason on hover and for screen readers at 1280 px, and on the card at 375 px', async ({ page }) => {
+  test('Not counted session: the cell says not counted; at 1280 px the reason shows at once on hover and on keyboard focus, stays while the pointer is on it, Escape hides it, screen readers get it once; at 375 px it is on the card with no tab stop', async ({ page }) => {
     await chooseFile(page, 'full-day.csv', fullDay)
-    await page.getByRole('button', { name: 'Sessions for C-201 on Mon 14 Dec 2026' }).click()
+    const dayButton = page.getByRole('button', { name: 'Sessions for C-201 on Mon 14 Dec 2026' })
+    await dayButton.click()
     const sessions = page.getByRole('table', { name: 'Sessions for C-201 on Mon 14 Dec 2026, in time order' }).locator('tbody').getByRole('row')
     const reasons = [
       [sessions.nth(2).getByRole('cell').last(), 'only Direct therapy and Supervision count'],
       [sessions.nth(3).getByRole('cell').last(), 'cancelled'],
     ] as const
+    const mark = (cell: Locator) => cell.getByText('not counted', { exact: true })
+    const tip = (cell: Locator, reason: string) => cell.getByText(reason, { exact: true })
     const fullWidth = async (cell: Locator, reason: string) => (await cell.getByText(`not counted: ${reason}`, { exact: true }).boundingBox())?.width ?? 0
     for (const [cell, reason] of reasons) {
       await expect(cell).toHaveAccessibleName(`not counted: ${reason}`)
       await expect(cell).toHaveAccessibleDescription('')
-      await expect(cell.getByText('not counted', { exact: true })).toBeVisible()
-      await expect(cell.getByText('not counted', { exact: true })).toHaveAttribute('title', `not counted: ${reason}`)
+      await expect(cell.locator('[title]')).toHaveCount(0)
+      await expect(mark(cell)).toBeVisible()
       expect(await fullWidth(cell, reason)).toBeLessThanOrEqual(1)
+      await expect(tip(cell, reason)).toBeHidden()
+
+      await mark(cell).hover()
+      await expect(tip(cell, reason)).toBeVisible()
+      const box = await tip(cell, reason).boundingBox()
+      const region = await page.getByRole('region', { name: /client-days over the cap/i }).boundingBox()
+      if (!box || !region) throw new Error('reason or table not on the page')
+      expect(box.x).toBeGreaterThanOrEqual(region.x)
+      expect(box.x + box.width).toBeLessThanOrEqual(region.x + region.width)
+      expect(box.y).toBeGreaterThanOrEqual(region.y)
+      await tip(cell, reason).hover()
+      await expect(tip(cell, reason)).toBeVisible()
+      await page.mouse.move(0, 0)
+      await expect(tip(cell, reason)).toBeHidden()
+
+      await mark(cell).hover()
+      await expect(tip(cell, reason)).toBeVisible()
+      await page.keyboard.press('Escape')
+      await expect(tip(cell, reason)).toBeHidden()
+      await page.mouse.move(0, 0)
     }
+
+    await dayButton.focus()
+    for (const [cell, reason] of reasons) {
+      await page.keyboard.press('Tab')
+      await expect(cell.locator('[tabindex="0"]')).toBeFocused()
+      await expect(tip(cell, reason)).toBeVisible()
+    }
+    const [lastCell, lastReason] = reasons[1]
+    await page.keyboard.press('Escape')
+    await expect(tip(lastCell, lastReason)).toBeHidden()
+    await expect(lastCell.locator('[tabindex="0"]')).toBeFocused()
+
     await page.setViewportSize({ width: 375, height: 900 })
     for (const [cell, reason] of reasons) {
       await expect(cell).toHaveAccessibleName(`not counted: ${reason}`)
-      await expect(cell.getByText('not counted', { exact: true })).toBeHidden()
+      await expect(cell.locator('[tabindex]')).toHaveCount(0)
+      await expect(mark(cell)).toBeHidden()
+      await expect(tip(cell, reason)).toBeHidden()
       expect(await fullWidth(cell, reason)).toBeGreaterThan(100)
     }
+  })
+
+  test('Not counted first session at 641 px: the reason opens above the mark inside the table, without scrolling the table', async ({ page }) => {
+    await page.setViewportSize({ width: 641, height: 900 })
+    await chooseFile(page, 'early-cancel.csv', [
+      HEADER,
+      row('U-1', '2026-12-14', 'C-221', 'Bluebonnet Health Plan', 'Direct therapy', '07:00', '08:00', 'Cancelled'),
+      row('U-2', '2026-12-14', 'C-221', 'Bluebonnet Health Plan', 'Direct therapy', '08:00', '16:00'),
+      row('U-3', '2026-12-14', 'C-221', 'Bluebonnet Health Plan', 'Supervision', '10:00', '11:00'),
+    ])
+    await page.getByRole('button', { name: 'Sessions for C-221 on Mon 14 Dec 2026' }).click()
+    const cell = page.getByRole('table', { name: /Sessions for C-221/ }).locator('tbody').getByRole('row').first().getByRole('cell').last()
+    await cell.getByText('not counted', { exact: true }).hover()
+    const tip = cell.getByText('cancelled', { exact: true })
+    await expect(tip).toBeVisible()
+    const regionLocator = page.getByRole('region', { name: /client-days over the cap/i })
+    const region = await regionLocator.boundingBox()
+    const box = await tip.boundingBox()
+    if (!region || !box) throw new Error('table or reason not on the page')
+    expect(box.x).toBeGreaterThanOrEqual(region.x)
+    expect(box.y).toBeGreaterThanOrEqual(region.y)
+    expect(box.x + box.width).toBeLessThanOrEqual(region.x + region.width)
+    expect(await regionLocator.evaluate((element) => element.scrollHeight <= element.clientHeight && element.scrollWidth <= element.clientWidth)).toBe(true)
   })
 
   test('Sort by amount: the heading sorts smallest first, then largest first, and says which; equal amounts keep date order, then client; the plan filter keeps the order', async ({ page }) => {
@@ -537,6 +597,14 @@ test.describe('over-cap-report', () => {
       await expect(page.getByRole('cell', { name: 'not counted: only Direct therapy and Supervision count' })).toBeVisible()
       await expectNoViolationsAndNoSidewaysScroll(page)
       await expectTableFits(page)
+      if (width >= 768) {
+        const notCountedCell = page.getByRole('cell', { name: 'not counted: only Direct therapy and Supervision count' })
+        await notCountedCell.getByText('not counted', { exact: true }).hover()
+        await expect(notCountedCell.getByText('only Direct therapy and Supervision count', { exact: true })).toBeVisible()
+        await expectNoViolationsAndNoSidewaysScroll(page)
+        await expectTableFits(page)
+        await page.mouse.move(0, 0)
+      }
 
       await chooseFile(page, 'quiet-week.csv', nothingOver)
       await expect(page.getByText('No client-day is over the cap.')).toBeVisible()

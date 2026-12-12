@@ -24,13 +24,48 @@ export const notCounted = style({
   textWrap: 'pretty',
 })
 
+// Set while Escape has hidden the reason.
+export const DISMISSED = 'data-dismissed'
+
+export const notCountedMark = style({
+  position: 'relative',
+  cursor: 'help',
+  selectors: {
+    // A bridge up to the reason, so the pointer can move onto it.
+    '&::after': { content: "''", position: 'absolute', right: '0', bottom: '100%', width: '100%', height: '0.375rem' },
+  },
+  '@media': { [narrowScreen]: { cursor: 'auto' } },
+})
+
 // A dotted underline says there is more on hover; the cards show it instead.
 export const notCountedShort = style({
   textDecorationLine: 'underline',
   textDecorationStyle: 'dotted',
   textUnderlineOffset: '0.2em',
-  cursor: 'help',
   '@media': { [narrowScreen]: { display: 'none' } },
+})
+
+// Above the mark and anchored to its right edge: the column is the right-most one, and above it is room inside the panel.
+export const notCountedTip = style({
+  display: 'none',
+  position: 'absolute',
+  right: '0',
+  bottom: 'calc(100% + 0.375rem)',
+  zIndex: 1,
+  width: 'max-content',
+  maxWidth: '16rem',
+  padding: '0.375rem 0.625rem',
+  borderRadius: '6px',
+  background: vars.ink,
+  color: vars.surface,
+  fontSize: '0.8125rem',
+  lineHeight: '1.4',
+  textAlign: 'left',
+  whiteSpace: 'normal',
+})
+
+globalStyle(`${notCountedMark}:is(:hover, :focus-visible):not([${DISMISSED}]) > ${notCountedTip}`, {
+  '@media': { [`not all and ${narrowScreen}`]: { display: 'block' } },
 })
 
 export const notCountedFull = style([
