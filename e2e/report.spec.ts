@@ -808,6 +808,22 @@ test.describe('session-import', () => {
     expect(await warning.evaluate((element, other) => Boolean(other && element.compareDocumentPosition(other) & Node.DOCUMENT_POSITION_FOLLOWING), summary)).toBe(true)
   })
 
+  test('Blank lines in the file: skipped without a warning, and a row left out after them keeps its line number in the file', async ({ page }) => {
+    const fullDayRows = [
+      row('U-1', '2026-12-14', 'C-231', 'Bluebonnet Health Plan', 'Direct therapy', '08:00', '16:00'),
+      row('U-2', '2026-12-14', 'C-231', 'Bluebonnet Health Plan', 'Supervision', '10:00', '11:00'),
+    ]
+    await chooseFile(page, 'blank-lines.csv', [HEADER, fullDayRows[0], '', fullDayRows[1], '', ''])
+    await expect(fileShown(page)).toHaveText('blank-lines.csv · 14 Dec 2026')
+    await expect(page.getByText('left out')).toHaveCount(0)
+    await expect(dayRows(page).getByRole('cell')).toHaveText(['Mon 14 Dec 2026', 'C-231', 'Bluebonnet Health Plan', '9 h', '1 h', '$70.00'])
+
+    const bad = row('U-3', '2026-12-15', 'C-232', 'Pecan Valley Care', 'Direct therapy', '10:00', '09:00')
+    await chooseFile(page, 'blank-then-bad.csv', [HEADER, fullDayRows[0], '', fullDayRows[1], bad, '', ''])
+    const warning = notice(page, '1 row was left out of the check, so client-days over the cap may be missing.')
+    await expect(warning.getByRole('listitem')).toHaveText(['Row 5: End time 09:00 is not later than start time 10:00.'])
+  })
+
   test('Duplicate session: the first row is used and the second is listed as left out', async ({ page }) => {
     await chooseFile(page, 'duplicate.csv', [
       HEADER,

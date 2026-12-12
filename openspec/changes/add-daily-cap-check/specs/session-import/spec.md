@@ -29,7 +29,12 @@ The system SHALL accept a CSV file with the columns `session_id`, `date`, `clien
 
 ### Requirement: Never drop a row silently
 
-The system SHALL exclude a row from the check, and list it with its row number and a plain-language reason, when any of these is true: `date` is not `YYYY-MM-DD`; a time is not `H:MM` or `HH:MM` in 24-hour form; `end_time` is not later than `start_time`; `service` is not one of Direct therapy, Supervision, Group session, Parent training; `client_id` or `plan` is empty; `session_id` repeats an earlier row. When any row is excluded, the system SHALL show above the results how many rows were left out and that client-days over the cap may be missing.
+The system SHALL exclude a row from the check, and list it with its row number and a plain-language reason, when any of these is true: `date` is not `YYYY-MM-DD`; a time is not `H:MM` or `HH:MM` in 24-hour form; `end_time` is not later than `start_time`; `service` is not one of Direct therapy, Supervision, Group session, Parent training; `client_id` or `plan` is empty; `session_id` repeats an earlier row. When any row is excluded, the system SHALL show above the results how many rows were left out and that client-days over the cap may be missing. A line with no values (empty, or only commas and spaces) is not a row: it SHALL be skipped without a warning, and every other row SHALL keep its line number in the file.
+
+#### Scenario: Blank lines in the file
+
+- **WHEN** a file has an empty line between two rows and two more at the end
+- **THEN** the blank lines are skipped without a warning, and a row left out after them is still listed with its line number in the file
 
 #### Scenario: Bad row among good rows
 
