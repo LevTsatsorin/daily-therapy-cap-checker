@@ -18,7 +18,11 @@ import { visuallyHidden } from '@/report/styles/theme.css'
 
 // Escape hides the reason until the pointer or focus leaves the mark.
 const dismissWhileHovered = ({ currentTarget: mark }: MouseEvent<HTMLElement>) => {
-  const onEscape = (event: KeyboardEvent) => event.key === 'Escape' && mark.setAttribute(DISMISSED, '')
+  const onEscape = (event: KeyboardEvent) => {
+    // The day closed under the pointer, so mouseleave never came.
+    if (!mark.isConnected) document.removeEventListener('keydown', onEscape)
+    else if (event.key === 'Escape') mark.setAttribute(DISMISSED, '')
+  }
   document.addEventListener('keydown', onEscape)
   mark.addEventListener(
     'mouseleave',
