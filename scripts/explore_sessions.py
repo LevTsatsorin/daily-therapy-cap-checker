@@ -20,6 +20,7 @@ PLAN_RULES = {  # plan -> (daily cap in minutes or None, services that count)
     "Hill Country Commercial": (None, COUNTED),
     "Prairie Employer Health": (None, COUNTED),
 }
+CANONICAL_PLAN = {name.lower(): name for name in PLAN_RULES}  # plan matched ignoring case and outer spaces
 RATE_CENTS_PER_HOUR = 7000
 ALL = COUNTED | {"Group session", "Parent training"}
 ROWS = list(csv.DictReader((pathlib.Path(__file__).parent.parent / "data/sessions.csv").open()))
@@ -55,6 +56,7 @@ def live(sessions, services, with_cancelled=False):
 
 for r in ROWS:
     r["s"], r["e"] = minutes(r["start_time"]), minutes(r["end_time"])
+    r["plan"] = CANONICAL_PLAN.get(r["plan"].strip().lower(), r["plan"].strip())
 days = collections.defaultdict(list)  # client-day = client + date + plan
 for r in ROWS:
     days[(r["client_id"], r["date"], r["plan"])].append(r)

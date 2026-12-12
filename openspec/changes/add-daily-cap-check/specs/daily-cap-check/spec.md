@@ -6,12 +6,17 @@ Decide, for each client on each day, how much time counts toward the plan's dail
 
 ### Requirement: Per-plan cap rule
 
-Each known plan SHALL have one cap rule: a daily cap in minutes, or no daily cap, and the services that count. Bluebonnet Health Plan, Pecan Valley Care and Gulf Coast Kids Plan SHALL have a daily cap of 480 minutes with Direct therapy and Supervision counting. Texas Standard Medicaid, Hill Country Commercial and Prairie Employer Health SHALL have no daily cap. A plan with no cap rule SHALL NOT be checked and SHALL be reported by name as not checked.
+Each known plan SHALL have one cap rule: a daily cap in minutes, or no daily cap, and the services that count. Bluebonnet Health Plan, Pecan Valley Care and Gulf Coast Kids Plan SHALL have a daily cap of 480 minutes with Direct therapy and Supervision counting. Texas Standard Medicaid, Hill Country Commercial and Prairie Employer Health SHALL have no daily cap. A plan's name SHALL be matched to its cap rule ignoring letter case and spaces at either end, and results SHALL show the plan under the name written in the cap rule. A plan with no cap rule SHALL NOT be checked and SHALL be reported by name as not checked.
 
 #### Scenario: Plan with no daily cap
 
 - **WHEN** a client of Texas Standard Medicaid has 10 hours of Direct therapy on one date
 - **THEN** that client-day is not over the cap
+
+#### Scenario: Plan name typed differently
+
+- **WHEN** a client of "bluebonnet health plan" has 10 hours of Direct therapy on one date
+- **THEN** that client-day is over the cap by 120 minutes and is shown under Bluebonnet Health Plan
 
 #### Scenario: Plan without a cap rule
 
