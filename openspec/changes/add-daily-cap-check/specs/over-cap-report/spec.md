@@ -6,7 +6,7 @@ Let a scheduler see, without training, which clients are over their plan's daily
 
 ### Requirement: Over-the-cap list
 
-The system SHALL list every client-day over the cap in one table, earliest date first, with date, client, plan, counted time, time over the cap and amount over the cap. Above it, the system SHALL show the number of client-days over the cap, the total time over the cap and the total amount, and SHALL say that the amount is what the plans will refuse, at the hourly rate used. Next to the heading of the results the system SHALL say in one sentence what a daily cap is. Durations SHALL be shown as hours and minutes, amounts as dollars and cents. The scheduler SHALL be able to narrow the list to one plan.
+The system SHALL list every client-day over the cap in one table, earliest date first by default, with date, client, plan, counted time, time over the cap and amount over the cap. Above it, the system SHALL show the number of client-days over the cap, the total time over the cap and the total amount, and SHALL say that the amount is what the plans will refuse, at the hourly rate used. Next to the heading of the results the system SHALL say in one sentence what a daily cap is. Durations SHALL be shown as hours and minutes, amounts as dollars and cents. The scheduler SHALL be able to narrow the list to one plan.
 
 #### Scenario: Sample data
 

@@ -10,7 +10,7 @@ export const LABEL = {
   amountOverTheCap: 'Amount over the cap',
 } as const
 
-const CENTS_PER_DOLLAR = 100
+export const CENTS_PER_DOLLAR = 100
 
 const dateFormat = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
 const dayMonthFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })
