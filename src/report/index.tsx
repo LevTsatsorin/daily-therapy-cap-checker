@@ -9,6 +9,7 @@ import { RuleStatement } from '@/report/components/RuleStatement'
 import { Summary } from '@/report/components/Summary'
 import {
   fileNotRead,
+  formatDateRange,
   leftOutWarning,
   missingColumnsMessage,
   noSessionsInFile,
@@ -21,7 +22,7 @@ import {
 import { readScheduleExport, type ScheduleExport } from '@/sessions'
 
 import '@/report/styles/theme.css'
-import { intro, masthead, nothingOver, page, results, resultsHead, source } from '@/report/styles/Report.css'
+import { intro, nothingOver, page, results, resultsHead, source } from '@/report/styles/Report.css'
 
 const rules = ruleStatement(PLAN_RULES, RATE_CENTS_PER_HOUR)
 const note = supervisionNote(PLAN_RULES)
@@ -41,6 +42,7 @@ export const Report: FC<ReportProps> = ({ sampleData }) => {
   const plans = useMemo(() => [...new Set(daysOver.map((day) => day.plan))].sort(), [daysOver])
   const shown = useMemo(() => (plan === ALL_PLANS ? daysOver : daysOver.filter((day) => day.plan === plan)), [daysOver, plan])
   const totals = useMemo(() => totalsOverCap(shown), [shown])
+  const sampleDates = useMemo(() => (file.name === null ? formatDateRange(file.scheduleExport.sessions.map((session) => session.date)) : ''), [file])
 
   const latestRead = useRef(0)
   const chooseFile = async (chosen: File) => {
@@ -74,10 +76,7 @@ export const Report: FC<ReportProps> = ({ sampleData }) => {
 
   return (
     <main className={page}>
-      <header className={masthead}>
-        <h1>Daily cap checker</h1>
-        <p>Every client-day over its plan’s daily cap, with the time and amount the plan will refuse.</p>
-      </header>
+      <h1>Daily cap checker</h1>
 
       <div className={intro}>
         <FileChoice error={notRead} onChoose={chooseFile} />
@@ -96,13 +95,9 @@ export const Report: FC<ReportProps> = ({ sampleData }) => {
             <div>
               <h2 id="results-heading">Over the cap</h2>
               <p className={source} role="status">
-                {file.name === null ? (
+                {file.name ?? (
                   <>
-                    <strong>Sample data.</strong> Four weeks of past sessions, showing what the check would have caught.
-                  </>
-                ) : (
-                  <>
-                    Showing the schedule export <strong>{file.name}</strong>.
+                    Sample data <span aria-hidden="true">·</span> {sampleDates}
                   </>
                 )}
               </p>

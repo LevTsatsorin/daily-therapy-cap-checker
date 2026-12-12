@@ -1,12 +1,17 @@
-import type { FC } from 'react'
+import type { FC, MouseEvent } from 'react'
 
 import type { DayResult } from '@/daily-cap'
 import { DayDetail } from '@/report/components/DayDetail'
 import { formatAmount, formatDate, formatDuration } from '@/report/format'
 
-import { dayButton, detailCell, num, scroll, table } from '@/report/styles/OverCapTable.css'
+import { dayButton, dayRow, detailCell, num, openDay, scroll, table } from '@/report/styles/OverCapTable.css'
+import { visuallyHidden } from '@/report/styles/theme.css'
 
 const dayKey = (day: DayResult): string => `${day.date} ${day.clientId} ${day.plan}`
+
+// A click that ends a text selection in the row is not a toggle; the button always is.
+const isToggle = (event: MouseEvent): boolean =>
+  (event.target instanceof Element && event.target.closest('button') !== null) || window.getSelection()?.isCollapsed !== false
 
 type OverCapTableProps = {
   days: readonly DayResult[]
@@ -18,7 +23,9 @@ type OverCapTableProps = {
 export const OverCapTable: FC<OverCapTableProps> = ({ days, caption, openDays, onToggle }) => (
   <div className={scroll} role="region" aria-labelledby="days-caption" tabIndex={0}>
     <table className={table}>
-      <caption id="days-caption">{caption}, earliest date first</caption>
+      <caption id="days-caption" className={visuallyHidden}>
+        {caption}, earliest date first
+      </caption>
       <thead>
         <tr>
           <th scope="col">Date</th>
@@ -34,8 +41,8 @@ export const OverCapTable: FC<OverCapTableProps> = ({ days, caption, openDays, o
         const open = openDays.has(key)
         const detailId = `day-detail-${index}`
         return (
-          <tbody key={key}>
-            <tr>
+          <tbody key={key} className={open ? openDay : undefined}>
+            <tr className={dayRow} onClick={(event) => isToggle(event) && onToggle(key)}>
               <td>
                 <button
                   type="button"
@@ -43,7 +50,6 @@ export const OverCapTable: FC<OverCapTableProps> = ({ days, caption, openDays, o
                   aria-expanded={open}
                   aria-controls={detailId}
                   aria-label={`Sessions for ${day.clientId} on ${formatDate(day.date)}`}
-                  onClick={() => onToggle(key)}
                 >
                   <time dateTime={day.date}>{formatDate(day.date)}</time>
                 </button>

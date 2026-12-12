@@ -1,4 +1,4 @@
-import { globalStyle, style } from '@vanilla-extract/css'
+import { style } from '@vanilla-extract/css'
 
 import { vars, wideScreen } from '@/report/styles/theme.css'
 
@@ -6,14 +6,6 @@ export const page = style({
   maxWidth: '68rem',
   margin: '0 auto',
   padding: '1.5rem 1rem 3rem',
-})
-
-export const masthead = style({})
-
-globalStyle(`${masthead} p`, {
-  marginTop: '0.25rem',
-  color: vars.muted,
-  maxWidth: '65ch',
 })
 
 export const intro = style({
@@ -46,12 +38,7 @@ export const resultsHead = style({
 
 export const source = style({
   marginTop: '0.125rem',
-  maxWidth: '65ch',
-  fontSize: '0.9375rem',
+  fontSize: '0.875rem',
   color: vars.muted,
   overflowWrap: 'anywhere',
-})
-
-globalStyle(`${source} strong`, {
-  color: vars.ink,
 })
