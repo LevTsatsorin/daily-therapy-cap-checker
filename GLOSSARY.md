@@ -79,7 +79,7 @@ One client on one date under one plan; the thing a daily cap applies to.
 _Avoid_: Daily total, patient-day
 
 **Counted time**:
-The summed length of a client-day's sessions that count under the cap rule. Each session counts in full, because each is billed.
+The summed length of a client-day's sessions that count under the cap rule. Each session counts in full, because each is billed. For one session: the length it adds to that sum.
 _Avoid_: Billable hours, units, total hours
 
 **Overlap**:

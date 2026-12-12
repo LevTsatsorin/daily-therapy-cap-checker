@@ -4,7 +4,6 @@ import { narrowScreen, vars, wideScreen } from '@/report/styles/theme.css'
 
 export const action = style({
   maxWidth: '65ch',
-  fontWeight: '600',
 })
 
 export const sessions = style({
@@ -18,8 +17,10 @@ export const sessions = style({
   '@media': { [narrowScreen]: { display: 'block' } },
 })
 
+export const countedTime = style({})
+
 export const notCounted = style({
-  fontWeight: '600',
+  color: vars.muted,
 })
 
 globalStyle(`${sessions} caption`, {
@@ -38,6 +39,11 @@ globalStyle(`${sessions} th, ${sessions} td`, {
   '@media': { [wideScreen]: { padding: '0.375rem 0.75rem' } },
 })
 
+globalStyle(`${sessions} ${countedTime}`, {
+  textAlign: 'right',
+  '@media': { [narrowScreen]: { textAlign: 'left' } },
+})
+
 globalStyle(`${sessions} thead th`, {
   verticalAlign: 'bottom',
   fontSize: '0.8125rem',
@@ -48,6 +54,38 @@ globalStyle(`${sessions} thead th`, {
 
 globalStyle(`${sessions} tbody tr + tr`, {
   borderTop: `1px solid ${vars.line}`,
+})
+
+globalStyle(`${sessions} td:nth-child(3), ${sessions} td:nth-child(4)`, {
+  whiteSpace: 'nowrap',
+})
+
+globalStyle(`${sessions} tfoot tr:first-child`, {
+  borderTop: `1px solid ${vars.lineStrong}`,
+})
+
+globalStyle(`${sessions} tfoot th`, {
+  textAlign: 'right',
+  fontWeight: '400',
+  color: vars.muted,
+})
+
+globalStyle(`${sessions} tfoot tr:first-child > *`, {
+  paddingTop: '0.5rem',
+})
+
+globalStyle(`${sessions} tfoot tr:last-child > *`, {
+  paddingBottom: '0.5rem',
+  fontWeight: '600',
+  color: vars.ink,
+})
+
+globalStyle(`${sessions} tfoot tr:not(:first-child) > *`, {
+  paddingTop: '0.125rem',
+})
+
+globalStyle(`${sessions} tfoot tr:not(:last-child) > *`, {
+  paddingBottom: '0.125rem',
 })
 
 globalStyle(`${sessions} thead`, {
@@ -63,7 +101,7 @@ globalStyle(`${sessions} thead`, {
   },
 })
 
-globalStyle(`${sessions} tbody`, {
+globalStyle(`${sessions} tbody, ${sessions} tfoot`, {
   '@media': { [narrowScreen]: { display: 'block' } },
 })
 
@@ -78,15 +116,26 @@ globalStyle(`${sessions} tbody tr`, {
   },
 })
 
-globalStyle(`${sessions} td`, {
+globalStyle(`${sessions} tfoot tr`, {
+  '@media': {
+    [narrowScreen]: {
+      display: 'flex',
+      justifyContent: 'space-between',
+      gap: '1rem',
+      padding: '0 0.75rem',
+    },
+  },
+})
+
+globalStyle(`${sessions} td, ${sessions} tfoot th`, {
   '@media': { [narrowScreen]: { padding: '0', whiteSpace: 'normal' } },
 })
 
-globalStyle(`${sessions} td:first-child, ${sessions} td:nth-child(2), ${sessions} td:nth-child(n + 6)`, {
+globalStyle(`${sessions} tbody td:first-child, ${sessions} tbody td:nth-child(2), ${sessions} tbody td:nth-child(n + 5)`, {
   '@media': { [narrowScreen]: { flexBasis: '100%' } },
 })
 
-globalStyle(`${sessions} td:first-child`, {
+globalStyle(`${sessions} tbody td:first-child`, {
   '@media': { [narrowScreen]: { fontWeight: '600' } },
 })
 
@@ -98,8 +147,4 @@ globalStyle(`${sessions} td[data-label]::before`, {
       color: vars.muted,
     },
   },
-})
-
-globalStyle(`${sessions} td:nth-child(n + 3):nth-child(-n + 5)`, {
-  whiteSpace: 'nowrap',
 })

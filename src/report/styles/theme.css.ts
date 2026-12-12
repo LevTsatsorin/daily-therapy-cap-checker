@@ -16,6 +16,7 @@ export const vars = createGlobalTheme(':root', {
   lineStrong: '#b9bcb5',
   accent: '#1d5a85',
   accentWash: '#e6eef4',
+  openRow: '#d5e2ec',
   selection: '#cfe0ec',
   accentLine: '#c4d5e2',
   warning: '#a15c00',

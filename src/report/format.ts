@@ -82,15 +82,19 @@ export type DaySession = DayResult['sessions'][number]
 export const sessionsInTimeOrder = (day: DayResult): DaySession[] =>
   day.sessions.toSorted((left, right) => left.session.start - right.session.start || left.session.end - right.session.end)
 
-export const timeToComeOff = (day: DayResult): string => {
+export const timeToComeOff = (day: DayResult): [lead: string, time: string, rest: string] => {
   const services = [...new Set(day.sessions.filter(({ notCounted }) => notCounted === null).map(({ session }) => session.service))].sort()
-  return `Daily cap ${formatDuration(day.capMinutes)}. Take ${formatDuration(day.overMinutes)} off ${either.format(services)}.`
+  return ['Take ', formatDuration(day.overMinutes), ` off ${either.format(services)}.`]
 }
 
-export const countsTowardCap = (notCounted: DaySession['notCounted']): string => {
-  if (notCounted === null) return 'Yes'
-  return `No, ${notCounted === 'cancelled' ? 'cancelled' : 'service not counted'}`
-}
+export const sessionCountedTime = ({ session, notCounted }: DaySession): string =>
+  notCounted === null ? formatDuration(session.end - session.start) : `not counted: ${notCounted === 'cancelled' ? 'cancelled' : 'service'}`
+
+export const dayTotals = (day: DayResult): [label: string, value: string][] => [
+  ['Counted time', formatDuration(day.countedMinutes)],
+  ['Daily cap', formatDuration(day.capMinutes)],
+  ['Over the cap', formatDuration(day.overMinutes)],
+]
 
 const counted = (amount: number, one: string, many: string): string => `${amount} ${amount === 1 ? one : many}`
 
