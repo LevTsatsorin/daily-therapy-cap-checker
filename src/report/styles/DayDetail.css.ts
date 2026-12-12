@@ -1,37 +1,15 @@
 import { globalStyle, style } from '@vanilla-extract/css'
 
-import { narrowScreen, vars } from '@/report/styles/theme.css'
-
-export const detail = style({})
-
-export const result = style({
-  display: 'flex',
-  flexWrap: 'wrap',
-  alignItems: 'baseline',
-  gap: '0.125rem 1rem',
-})
-
-export const over = style({
-  fontSize: '1.375rem',
-  fontWeight: '650',
-  lineHeight: '1.25',
-  letterSpacing: '-0.01em',
-})
-
-export const figures = style({
-  fontSize: '0.875rem',
-  color: vars.muted,
-  fontVariantNumeric: 'tabular-nums',
-})
+import { narrowScreen, vars, wideScreen } from '@/report/styles/theme.css'
 
 export const action = style({
-  marginTop: '0.25rem',
   maxWidth: '65ch',
+  fontWeight: '600',
 })
 
 export const sessions = style({
   width: '100%',
-  marginTop: '1rem',
+  marginTop: '0.75rem',
   borderCollapse: 'collapse',
   border: `1px solid ${vars.line}`,
   background: vars.surface,
@@ -54,13 +32,16 @@ globalStyle(`${sessions} caption`, {
 })
 
 globalStyle(`${sessions} th, ${sessions} td`, {
-  padding: '0.375rem 0.75rem',
+  padding: '0.375rem 0.5rem',
   textAlign: 'left',
   verticalAlign: 'top',
   whiteSpace: 'nowrap',
+  '@media': { [wideScreen]: { padding: '0.375rem 0.75rem' } },
 })
 
 globalStyle(`${sessions} thead th`, {
+  whiteSpace: 'normal',
+  verticalAlign: 'bottom',
   fontSize: '0.8125rem',
   fontWeight: '600',
   color: vars.muted,

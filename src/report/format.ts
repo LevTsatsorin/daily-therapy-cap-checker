@@ -1,6 +1,8 @@
 import type { CapRule, DayResult } from '@/daily-cap'
 
 const dateFormat = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+const dayMonthFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })
+const dayMonthYearFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
 const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
 const dollarsNoZeroCents = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', trailingZeroDisplay: 'stripIfInteger' })
 const list = new Intl.ListFormat('en', { type: 'conjunction' })
@@ -19,7 +21,21 @@ export const formatTime = (minuteOfDay: number): string => `${twoDigits(Math.flo
 
 export const formatAmount = (cents: number): string => dollars.format(cents / 100)
 
-export const formatDate = (isoDate: string): string => dateFormat.format(new Date(`${isoDate}T00:00:00Z`)).replace(',', '')
+const utcDate = (isoDate: string): Date => new Date(`${isoDate}T00:00:00Z`)
+
+export const formatDate = (isoDate: string): string => dateFormat.format(utcDate(isoDate)).replace(',', '')
+
+export const formatDateRange = (isoDates: readonly string[]): string => {
+  const sorted = isoDates.toSorted()
+  const first = sorted.at(0)
+  const last = sorted.at(-1)
+  if (first === undefined || last === undefined) return ''
+  const lastText = dayMonthYearFormat.format(utcDate(last))
+  if (first === last) return lastText
+  if (first.slice(0, 7) === last.slice(0, 7)) return `${Number(first.slice(8))}–${lastText}`
+  if (first.slice(0, 4) === last.slice(0, 4)) return `${dayMonthFormat.format(utcDate(first))} – ${lastText}`
+  return `${dayMonthYearFormat.format(utcDate(first))} – ${lastText}`
+}
 
 export const ruleStatement = (rules: Readonly<Record<string, CapRule>>, rateCentsPerHour: number): string[] => {
   const groups = new Map<string, { plans: string[]; rule: CapRule }>()
@@ -66,19 +82,14 @@ export type DaySession = DayResult['sessions'][number]
 export const sessionsInTimeOrder = (day: DayResult): DaySession[] =>
   day.sessions.toSorted((left, right) => left.session.start - right.session.start || left.session.end - right.session.end)
 
-export const overTheCap = (day: DayResult): string => `${formatDuration(day.overMinutes)} over the cap`
-
-export const countedTimeAndCap = (day: DayResult): string =>
-  `Counted time ${formatDuration(day.countedMinutes)} · Daily cap ${formatDuration(day.capMinutes)}`
-
 export const timeToComeOff = (day: DayResult): string => {
   const services = [...new Set(day.sessions.filter(({ notCounted }) => notCounted === null).map(({ session }) => session.service))].sort()
-  return `Take ${formatDuration(day.overMinutes)} off ${either.format(services)}.`
+  return `Daily cap ${formatDuration(day.capMinutes)}. Take ${formatDuration(day.overMinutes)} off ${either.format(services)}.`
 }
 
 export const countsTowardCap = (notCounted: DaySession['notCounted']): string => {
   if (notCounted === null) return 'Yes'
-  return `No, ${notCounted === 'cancelled' ? 'cancelled' : 'service not counted for this plan'}`
+  return `No, ${notCounted === 'cancelled' ? 'cancelled' : 'service not counted'}`
 }
 
 const counted = (amount: number, one: string, many: string): string => `${amount} ${amount === 1 ? one : many}`

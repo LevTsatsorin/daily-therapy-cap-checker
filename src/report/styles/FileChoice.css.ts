@@ -11,14 +11,9 @@ export const fileChoice = style({
   '@media': { [wideScreen]: { maxWidth: 'none' } },
 })
 
-export const help = style({
-  marginTop: '0.25rem',
-})
-
-globalStyle(`${fileChoice} label`, {
+export const label = style({
   display: 'block',
-  marginTop: '0.75rem',
-  fontWeight: '600',
+  marginTop: '0.5rem',
 })
 
 export const input = style({

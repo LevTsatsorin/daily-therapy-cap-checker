@@ -2,11 +2,11 @@ import { describe, expect, it } from 'vitest'
 
 import { type CapRule, checkDailyCap } from '@/daily-cap'
 import {
-  countedTimeAndCap,
   countsTowardCap,
   fileNotRead,
   formatAmount,
   formatDate,
+  formatDateRange,
   formatDuration,
   formatTime,
   leftOutWarning,
@@ -15,7 +15,6 @@ import {
   noSessionsInFile,
   noSessionsRead,
   nothingOverTheCap,
-  overTheCap,
   plansNotCheckedNotice,
   ruleStatement,
   sessionsInTimeOrder,
@@ -57,6 +56,19 @@ describe('formatDate', () => {
     ['2027-01-01', 'Fri 1 Jan 2027'],
   ])('%s: %s', (date, text) => {
     expect(formatDate(date)).toBe(text)
+  })
+})
+
+describe('formatDateRange', () => {
+  it.each([
+    [['2026-11-27', '2026-11-02', '2026-11-13'], '2–27 Nov 2026'],
+    [['2026-11-30', '2026-12-04'], '30 Nov – 4 Dec 2026'],
+    [['2027-01-03', '2026-12-28'], '28 Dec 2026 – 3 Jan 2027'],
+    [['2026-11-03', '2026-11-03'], '3 Nov 2026'],
+    [['2026-11-03'], '3 Nov 2026'],
+    [[], ''],
+  ])('%j: %s', (dates, text) => {
+    expect(formatDateRange(dates)).toBe(text)
   })
 })
 
@@ -135,24 +147,6 @@ const session = (service: Service, start: string, end: string, status = 'Complet
 
 const dayOf = (sessions: Session[]) => checkDailyCap(sessions).days[0]
 
-describe('day result', () => {
-  it('Supervision on a full day: 1 h over, counted time 9 h against a daily cap of 8 h', () => {
-    const day = dayOf([
-      session('Group session', '16:00', '17:00'),
-      session('Direct therapy', '08:00', '16:00'),
-      session('Supervision', '10:00', '11:00'),
-    ])
-    expect(overTheCap(day)).toBe('1 h over the cap')
-    expect(countedTimeAndCap(day)).toBe('Counted time 9 h · Daily cap 8 h')
-  })
-
-  it('hours and minutes', () => {
-    const day = dayOf([session('Direct therapy', '08:00', '17:15'), session('Supervision', '12:00', '13:15')])
-    expect(overTheCap(day)).toBe('2 h 30 min over the cap')
-    expect(countedTimeAndCap(day)).toBe('Counted time 10 h 30 min · Daily cap 8 h')
-  })
-})
-
 describe('timeToComeOff', () => {
   it('Supervision on a full day: names both counted services, not the Group session', () => {
     const day = dayOf([
@@ -160,7 +154,7 @@ describe('timeToComeOff', () => {
       session('Direct therapy', '08:00', '16:00'),
       session('Supervision', '10:00', '11:00'),
     ])
-    expect(timeToComeOff(day)).toBe('Take 1 h off Direct therapy or Supervision.')
+    expect(timeToComeOff(day)).toBe('Daily cap 8 h. Take 1 h off Direct therapy or Supervision.')
   })
 
   it('only Direct therapy counted: names Direct therapy alone, in hours and minutes', () => {
@@ -169,7 +163,17 @@ describe('timeToComeOff', () => {
       session('Supervision', '12:00', '13:00', 'Cancelled'),
       session('Parent training', '17:15', '18:00'),
     ])
-    expect(timeToComeOff(day)).toBe('Take 1 h 15 min off Direct therapy.')
+    expect(timeToComeOff(day)).toBe('Daily cap 8 h. Take 1 h 15 min off Direct therapy.')
+  })
+
+  it('states the day’s own daily cap', () => {
+    const day = {
+      ...dayOf([session('Direct therapy', '08:00', '16:00')]),
+      capMinutes: 360,
+      countedMinutes: 480,
+      overMinutes: 120,
+    }
+    expect(timeToComeOff(day)).toBe('Daily cap 6 h. Take 2 h off Direct therapy.')
   })
 })
 
@@ -194,7 +198,7 @@ describe('countsTowardCap', () => {
   it.each([
     [null, 'Yes'],
     ['cancelled', 'No, cancelled'],
-    ['service', 'No, service not counted for this plan'],
+    ['service', 'No, service not counted'],
   ] as const)('%s: %s', (reason, text) => {
     expect(countsTowardCap(reason)).toBe(text)
   })
@@ -208,7 +212,7 @@ describe('countsTowardCap', () => {
     expect(sessionsInTimeOrder(day).map(({ notCounted }) => countsTowardCap(notCounted))).toEqual([
       'Yes',
       'No, cancelled',
-      'No, service not counted for this plan',
+      'No, service not counted',
     ])
   })
 })

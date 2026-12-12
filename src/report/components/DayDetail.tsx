@@ -1,21 +1,22 @@
 import type { FC } from 'react'
 
 import type { DayResult } from '@/daily-cap'
-import { countedTimeAndCap, countsTowardCap, formatDate, formatDuration, formatTime, overTheCap, sessionsInTimeOrder, timeToComeOff } from '@/report/format'
+import { countsTowardCap, formatDate, formatDuration, formatTime, sessionsInTimeOrder, timeToComeOff } from '@/report/format'
 
-import { action, detail, figures, notCounted, over, result, sessions } from '@/report/styles/DayDetail.css'
+import { action, notCounted, sessions } from '@/report/styles/DayDetail.css'
+import { visuallyHidden } from '@/report/styles/theme.css'
 
 type DayDetailProps = { day: DayResult }
 
 export const DayDetail: FC<DayDetailProps> = ({ day }) => (
-  <div className={detail}>
-    <p className={result}>
-      <strong className={over}>{overTheCap(day)}</strong> <span className={figures}>{countedTimeAndCap(day)}</span>
-    </p>
+  <div>
     <p className={action}>{timeToComeOff(day)}</p>
     <table className={sessions}>
       <caption>
-        Sessions for {day.clientId} on {formatDate(day.date)}, in time order
+        <span aria-hidden="true">Sessions</span>
+        <span className={visuallyHidden}>
+          Sessions for {day.clientId} on {formatDate(day.date)}, in time order
+        </span>
       </caption>
       <thead>
         <tr>

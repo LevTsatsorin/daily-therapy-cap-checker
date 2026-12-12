@@ -1,4 +1,4 @@
-import { createGlobalTheme, globalStyle } from '@vanilla-extract/css'
+import { createGlobalTheme, globalStyle, style } from '@vanilla-extract/css'
 
 export const narrowScreen = '(max-width: 40rem)'
 
@@ -7,7 +7,7 @@ export const wideScreen = '(min-width: 64rem)'
 export const vars = createGlobalTheme(':root', {
   paper: '#f6f6f3',
   surface: '#ffffff',
-  stripe: '#f3f4f1',
+  hover: '#f3f4f1',
   ink: '#1b1f23',
   muted: '#4f565e',
   line: '#d8dad5',
@@ -70,4 +70,13 @@ globalStyle('h2', {
 
 globalStyle('p', {
   margin: '0',
+})
+
+export const visuallyHidden = style({
+  position: 'absolute',
+  width: '1px',
+  height: '1px',
+  overflow: 'hidden',
+  clipPath: 'inset(50%)',
+  whiteSpace: 'nowrap',
 })
