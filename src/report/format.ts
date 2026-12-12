@@ -1,15 +1,14 @@
 import { type CapRule, type DayResult, NOT_COUNTED, type NotCounted } from '@/daily-cap'
-import { MINUTES_PER_HOUR, SERVICE } from '@/sessions'
+import { MINUTES_PER_HOUR, SERVICE, type Service } from '@/sessions'
 
 export const LABEL = {
   plan: 'Plan',
   countedTime: 'Counted time',
+  dailyCap: 'Daily cap',
   clientDaysOverTheCap: 'Client-days over the cap',
   timeOverTheCap: 'Time over the cap',
   amountOverTheCap: 'Amount over the cap',
 } as const
-
-const NOT_COUNTED_LABEL: Record<NotCounted, string> = { [NOT_COUNTED.cancelled]: 'cancelled', [NOT_COUNTED.service]: 'service' }
 
 const CENTS_PER_DOLLAR = 100
 
@@ -50,6 +49,10 @@ export const formatDateRange = (isoDates: readonly string[]): string => {
   return `${dayMonthYearFormat.format(utcDate(first))} – ${lastText}`
 }
 
+const onlyServicesCount = (services: readonly Service[]): string => `only ${list.format(services)} ${services.length === 1 ? 'counts' : 'count'}`
+
+const hourlyRate = (rateCentsPerHour: number): string => `${dollarsNoZeroCents.format(rateCentsPerHour / CENTS_PER_DOLLAR)} an hour`
+
 export const ruleStatement = (rules: Readonly<Record<string, CapRule>>, rateCentsPerHour: number): string[] => {
   const groups = new Map<string, { plans: string[]; rule: CapRule }>()
   for (const [plan, rule] of Object.entries(rules)) {
@@ -65,7 +68,7 @@ export const ruleStatement = (rules: Readonly<Record<string, CapRule>>, rateCent
     const one = plans.length === 1
     sentences.push(
       `${list.format(plans)} ${one ? 'has' : 'have'} a daily cap of ${formatDuration(rule.capMinutes ?? 0)}: the most therapy time the plan pays for one client on one date.`,
-      `On ${one ? 'this plan' : 'these plans'} only ${list.format(rule.countedServices)} ${rule.countedServices.length === 1 ? 'counts' : 'count'} toward the daily cap.`,
+      `On ${one ? 'this plan' : 'these plans'} ${onlyServicesCount(rule.countedServices)} toward the daily cap.`,
     )
   }
   if (capped.some((group) => group.rule.countedServices.includes(SERVICE.supervision))) {
@@ -77,8 +80,7 @@ export const ruleStatement = (rules: Readonly<Record<string, CapRule>>, rateCent
       `${list.format(uncapped)} ${uncapped.length === 1 ? 'has' : 'have'} no daily cap, so client-days on ${uncapped.length === 1 ? 'it' : 'them'} are never listed, however long.`,
     )
   }
-  const rate = dollarsNoZeroCents.format(rateCentsPerHour / CENTS_PER_DOLLAR)
-  sentences.push(`Time over the cap is valued at the hourly rate, ${rate} an hour.`)
+  sentences.push(`Time over the cap is valued at the hourly rate, ${hourlyRate(rateCentsPerHour)}.`)
   return sentences
 }
 
@@ -90,6 +92,15 @@ export const supervisionNote = (rules: Readonly<Record<string, CapRule>>): strin
   return `${where}, a supervisor’s time inside a therapist’s session counts on top of the therapist’s time, so a client-day can count more hours than passed on the clock.`
 }
 
+export const dailyCapDefinition = (rules: Readonly<Record<string, CapRule>>): string => {
+  const caps = new Set(Object.values(rules).flatMap((rule) => (rule.capMinutes === null ? [] : [rule.capMinutes])))
+  const [cap] = caps
+  const sameCap = caps.size === 1 && cap !== undefined ? ` (${formatDuration(cap)})` : ''
+  return `${LABEL.dailyCap}: the most therapy time a plan pays for one client on one date${sameCap}.`
+}
+
+export const amountNote = (rateCentsPerHour: number): string => `what the plans will refuse, at ${hourlyRate(rateCentsPerHour)}`
+
 export type DaySession = DayResult['sessions'][number]
 
 export const sessionsFor = (day: DayResult): string => `Sessions for ${day.clientId} on ${formatDate(day.date)}`
@@ -97,17 +108,22 @@ export const sessionsFor = (day: DayResult): string => `Sessions for ${day.clien
 export const sessionsInTimeOrder = (day: DayResult): DaySession[] =>
   day.sessions.toSorted((left, right) => left.session.start - right.session.start || left.session.end - right.session.end)
 
-export const timeToComeOff = (day: DayResult): [lead: string, time: string, rest: string] => {
+export const timeToComeOff = (day: DayResult): [time: string, rest: string] => {
   const services = [...new Set(day.sessions.filter(({ notCounted }) => notCounted === null).map(({ session }) => session.service))].sort()
-  return ['Take ', formatDuration(day.overMinutes), ` off ${either.format(services)}.`]
+  return [formatDuration(day.overMinutes), ` must come off this day: shorten or move ${either.format(services)}.`]
 }
 
-export const sessionCountedTime = ({ session, notCounted }: DaySession): string =>
-  notCounted === null ? formatDuration(session.end - session.start) : `not counted: ${NOT_COUNTED_LABEL[notCounted]}`
+const NOT_COUNTED_LABEL: Record<NotCounted, (countedServices: readonly Service[]) => string> = {
+  [NOT_COUNTED.cancelled]: () => 'cancelled',
+  [NOT_COUNTED.service]: onlyServicesCount,
+}
+
+export const sessionCountedTime = ({ session, notCounted }: DaySession, countedServices: readonly Service[]): string =>
+  notCounted === null ? formatDuration(session.end - session.start) : `not counted: ${NOT_COUNTED_LABEL[notCounted](countedServices)}`
 
 export const dayTotals = (day: DayResult): [label: string, value: string][] => [
   [LABEL.countedTime, formatDuration(day.countedMinutes)],
-  ['Daily cap', formatDuration(day.capMinutes)],
+  [LABEL.dailyCap, `\u2212 ${formatDuration(day.capMinutes)}`],
   ['Over the cap', formatDuration(day.overMinutes)],
 ]
 

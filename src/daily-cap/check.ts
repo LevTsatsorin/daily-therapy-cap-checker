@@ -4,7 +4,7 @@ import { MINUTES_PER_HOUR, type Session } from '@/sessions'
 
 export type OverCapTotals = { daysOver: number; overMinutes: number; overCents: number; daysOverByPlan: Record<string, number> }
 
-const ruleFor = (plan: string): CapRule | undefined => (Object.hasOwn(PLAN_RULES, plan) ? PLAN_RULES[plan] : undefined)
+export const ruleFor = (plan: string): CapRule | undefined => (Object.hasOwn(PLAN_RULES, plan) ? PLAN_RULES[plan] : undefined)
 
 const cents = (minutes: number): number => Math.floor((minutes * RATE_CENTS_PER_HOUR + MINUTES_PER_HOUR / 2) / MINUTES_PER_HOUR)
 

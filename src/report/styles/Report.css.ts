@@ -36,6 +36,12 @@ export const resultsHead = style({
   gap: '0.75rem 1.5rem',
 })
 
+export const definition = style({
+  marginTop: '0.25rem',
+  fontSize: '0.875rem',
+  color: vars.muted,
+})
+
 export const source = style({
   marginTop: '0.125rem',
   fontSize: '0.875rem',

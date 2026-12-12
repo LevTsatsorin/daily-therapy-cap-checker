@@ -21,6 +21,7 @@ export const countedTime = style({})
 
 export const notCounted = style({
   color: vars.muted,
+  textWrap: 'pretty',
 })
 
 globalStyle(`${sessions} caption`, {
@@ -86,6 +87,33 @@ globalStyle(`${sessions} tfoot tr:not(:first-child) > *`, {
 
 globalStyle(`${sessions} tfoot tr:not(:last-child) > *`, {
   paddingBottom: '0.125rem',
+})
+
+globalStyle(`${sessions} tfoot td`, {
+  whiteSpace: 'nowrap',
+})
+
+// The time over the cap is the result of the subtraction above it: a rule over its value.
+globalStyle(`${sessions} tfoot tr:last-child > *`, {
+  paddingTop: '0.375rem',
+})
+
+globalStyle(`${sessions} tfoot tr:last-child > td`, {
+  position: 'relative',
+})
+
+globalStyle(`${sessions} tfoot tr:last-child > td::before`, {
+  content: "''",
+  position: 'absolute',
+  top: '0',
+  right: '0.5rem',
+  width: '6rem',
+  borderTop: `1px solid ${vars.ink}`,
+  '@media': { [wideScreen]: { right: '0.75rem' }, [narrowScreen]: { right: '0' } },
+})
+
+globalStyle(`${sessions} tfoot tr:nth-last-child(2) > *`, {
+  paddingBottom: '0.375rem',
 })
 
 globalStyle(`${sessions} thead`, {

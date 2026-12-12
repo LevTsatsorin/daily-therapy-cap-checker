@@ -19,9 +19,10 @@ globalStyle(`${summary} div`, {
   '@media': {
     [narrowScreen]: {
       display: 'flex',
+      flexWrap: 'wrap',
       alignItems: 'baseline',
       justifyContent: 'space-between',
-      gap: '1rem',
+      gap: '0 1rem',
       padding: '0.625rem 0.875rem',
     },
   },
@@ -54,4 +55,17 @@ globalStyle(`${summary} dd`, {
       margin: '0',
     },
   },
+})
+
+export const note = style({})
+
+globalStyle(`${summary} dd${note}`, {
+  margin: '0.25rem 0 0',
+  fontSize: '0.8125rem',
+  fontWeight: '400',
+  lineHeight: '1.5',
+  letterSpacing: 'normal',
+  color: vars.muted,
+  textWrap: 'balance',
+  '@media': { [narrowScreen]: { flexBasis: '100%', margin: '0' } },
 })

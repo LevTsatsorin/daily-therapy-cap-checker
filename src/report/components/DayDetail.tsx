@@ -1,6 +1,6 @@
 import type { FC, ReactNode } from 'react'
 
-import type { DayResult } from '@/daily-cap'
+import { type DayResult, ruleFor } from '@/daily-cap'
 import {
   type DaySession,
   dayTotals,
@@ -11,11 +11,12 @@ import {
   sessionsInTimeOrder,
   timeToComeOff,
 } from '@/report/format'
+import type { Service } from '@/sessions'
 
 import { action, countedTime, notCounted, sessions } from '@/report/styles/DayDetail.css'
 import { visuallyHidden } from '@/report/styles/theme.css'
 
-type SessionColumn = { label: string; numeric?: true; cell: (daySession: DaySession) => ReactNode }
+type SessionColumn = { label: string; numeric?: true; cell: (daySession: DaySession, countedServices: readonly Service[]) => ReactNode }
 
 // The first cell is the session card's title on a narrow screen, so it carries no data-label.
 const SESSION_COLUMNS: readonly SessionColumn[] = [
@@ -39,11 +40,11 @@ const numericClass = (daySession: DaySession): string => (daySession.notCounted 
 type DayDetailProps = { day: DayResult }
 
 export const DayDetail: FC<DayDetailProps> = ({ day }) => {
-  const [lead, time, rest] = timeToComeOff(day)
+  const [time, rest] = timeToComeOff(day)
+  const countedServices = ruleFor(day.plan)?.countedServices ?? []
   return (
     <div>
       <p className={action}>
-        {lead}
         <strong>{time}</strong>
         {rest}
       </p>
@@ -66,7 +67,7 @@ export const DayDetail: FC<DayDetailProps> = ({ day }) => {
             <tr key={`${index} ${daySession.session.sessionId}`}>
               {SESSION_COLUMNS.map(({ label, numeric, cell }, column) => (
                 <td key={label} data-label={column === 0 ? undefined : label} className={numeric ? numericClass(daySession) : undefined}>
-                  {cell(daySession)}
+                  {cell(daySession, countedServices)}
                 </td>
               ))}
             </tr>

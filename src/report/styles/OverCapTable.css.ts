@@ -30,19 +30,20 @@ export const dayButton = style({
   font: 'inherit',
   textAlign: 'left',
   color: vars.accent,
-  textDecoration: 'underline',
-  textUnderlineOffset: '0.2em',
   cursor: 'pointer',
   selectors: {
-    '&::after': {
+    // An 11 px corner turned 45° spans about 16 px.
+    '&::before': {
       content: "''",
-      width: '0.4em',
-      height: '0.4em',
+      flexShrink: 0,
+      width: '0.6875rem',
+      height: '0.6875rem',
+      margin: '0 0.125rem',
       borderRight: '2px solid currentColor',
       borderBottom: '2px solid currentColor',
-      transform: 'rotate(-45deg)',
+      transform: 'translateX(-0.125rem) rotate(-45deg)',
     },
-    '&[aria-expanded="true"]::after': { transform: 'rotate(45deg)' },
+    '&[aria-expanded="true"]::before': { transform: 'translateY(-0.125rem) rotate(45deg)' },
   },
 })
 
@@ -94,6 +95,11 @@ globalStyle(`${table} > * > tr > ${num}`, {
 // A width hint, never below the cell's content: the long headers wrap so dates and plans keep their line.
 globalStyle(`${table} > thead > tr > th${num}`, {
   '@media': { [belowWideScreen]: { width: '6.5rem' } },
+})
+
+// Asks for the chevron and the date on one line; the column still narrows, and the date wraps, when the table needs the room.
+globalStyle(`${table} > thead > tr > th:first-child`, {
+  '@media': { [belowWideScreen]: { width: '11rem' } },
 })
 
 globalStyle(`${table}, ${table} > tbody, ${table} > tbody > tr, ${table} > tbody > tr > td`, {
