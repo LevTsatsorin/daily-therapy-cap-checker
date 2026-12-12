@@ -328,6 +328,14 @@ test.describe('over-cap-report', () => {
     await expect(overCapTable(page)).not.toContainText('Lone Star Health')
   })
 
+  test('Plan name typed differently: "bluebonnet health plan" is checked and shown under Bluebonnet Health Plan, with no plan named as not checked', async ({ page }) => {
+    await chooseFile(page, 'lower-case-plan.csv', [HEADER, row('U-1', '2026-12-14', 'C-602', 'bluebonnet health plan', 'Direct therapy', '08:00', '18:00')])
+    await expect(fileShown(page)).toHaveText('lower-case-plan.csv · 14 Dec 2026')
+    await expect(dayRows(page).getByRole('cell')).toHaveText(['Mon 14 Dec 2026', 'C-602', 'Bluebonnet Health Plan', '10 h', '2 h', '$140.00'])
+    await expect(page.getByRole('combobox', { name: 'Plan' }).locator('option')).toHaveText(['All plans', 'Bluebonnet Health Plan'])
+    await expect(page.getByText('no cap rule')).toHaveCount(0)
+  })
+
   for (const width of [375, 768, 1024, 1280]) {
     test(`Automated accessibility check: ${width} px wide, sample data, columns and rules closed and open, then one day and two neighbouring days open`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 })

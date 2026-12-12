@@ -37,6 +37,33 @@ describe('per-plan cap rule', () => {
     ])
     expect(result).toEqual({ days: [], plansNotChecked: ['Alpha Plan', 'Zeta Plan'] })
   })
+
+  it('plan name typed differently: "bluebonnet health plan" with 10 hours of Direct therapy is over the cap by 120 minutes, shown under Bluebonnet Health Plan', () => {
+    const result = checkDailyCap([session('Direct therapy', '08:00', '18:00', { plan: 'bluebonnet health plan' })])
+    expect(result.days.map((day) => [day.plan, day.countedMinutes, day.overMinutes])).toEqual([['Bluebonnet Health Plan', 600, 120]])
+    expect(result.plansNotChecked).toEqual([])
+  })
+
+  it('plan name typed differently: sessions spelling the same plan differently form one client-day', () => {
+    const result = checkDailyCap([
+      session('Direct therapy', '08:00', '16:00', { plan: '  BLUEBONNET health plan ' }),
+      session('Supervision', '10:00', '11:00'),
+    ])
+    expect(result.days.map((day) => [day.plan, day.countedMinutes, day.overMinutes])).toEqual([['Bluebonnet Health Plan', 540, 60]])
+  })
+
+  it('plan name typed differently: a plan with no daily cap in another case is neither listed nor reported as not checked', () => {
+    expect(checkDailyCap([session('Direct therapy', '08:00', '18:00', { plan: ' texas STANDARD medicaid' })])).toEqual({
+      days: [],
+      plansNotChecked: [],
+    })
+  })
+
+  it('plan name typed differently: a plan without a cap rule is reported as not checked under its name as typed, without spaces at either end', () => {
+    expect(checkDailyCap([session('Direct therapy', '08:00', '18:00', { plan: ' Lone Star Family Plan ' })]).plansNotChecked).toEqual([
+      'Lone Star Family Plan',
+    ])
+  })
 })
 
 describe('counted time for a client-day', () => {

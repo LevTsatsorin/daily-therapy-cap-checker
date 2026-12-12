@@ -4,7 +4,15 @@ import { MINUTES_PER_HOUR, type Session } from '@/sessions'
 
 export type OverCapTotals = { daysOver: number; overMinutes: number; overCents: number; daysOverByPlan: Record<string, number> }
 
-export const ruleFor = (plan: string): CapRule | undefined => (Object.hasOwn(PLAN_RULES, plan) ? PLAN_RULES[plan] : undefined)
+const planName = (plan: string): string => {
+  const typed = plan.trim()
+  return Object.keys(PLAN_RULES).find((name) => name.toLowerCase() === typed.toLowerCase()) ?? typed
+}
+
+export const ruleFor = (plan: string): CapRule | undefined => {
+  const name = planName(plan)
+  return Object.hasOwn(PLAN_RULES, name) ? PLAN_RULES[name] : undefined
+}
 
 const cents = (minutes: number): number => Math.floor((minutes * RATE_CENTS_PER_HOUR + MINUTES_PER_HOUR / 2) / MINUTES_PER_HOUR)
 
@@ -12,14 +20,15 @@ export const checkDailyCap = (sessions: readonly Session[]): CheckResult => {
   const days = new Map<string, DayResult>()
   const plansNotChecked = new Set<string>()
   for (const session of sessions) {
-    const rule = ruleFor(session.plan)
-    if (!rule) plansNotChecked.add(session.plan)
+    const plan = planName(session.plan)
+    const rule = ruleFor(plan)
+    if (!rule) plansNotChecked.add(plan)
     if (!rule || rule.capMinutes === null) continue
-    const key = `${session.date}\t${session.clientId}\t${session.plan}`
+    const key = `${session.date}\t${session.clientId}\t${plan}`
     const day = days.get(key) ?? {
       date: session.date,
       clientId: session.clientId,
-      plan: session.plan,
+      plan,
       capMinutes: rule.capMinutes,
       countedMinutes: 0,
       overMinutes: 0,
