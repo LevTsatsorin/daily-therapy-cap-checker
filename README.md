@@ -56,9 +56,9 @@ Computed from commit times by `python3 scripts/time_log.py`, by task group in `t
     1  0 h 24 min
     2  0 h 18 min
     3  0 h 44 min
-    5  0 h 09 min
+    5  0 h 14 min
 other  3 h 08 min
-total  4 h 43 min  (work before the first commit is not included)
+total  4 h 48 min  (work before the first commit is not included)
 ```
 
-Plus 1 h of preparation before the first commit (brief, data exploration, specs): 5 h 43 min in all.
+Plus 1 h of preparation before the first commit (brief, data exploration, specs): 5 h 48 min in all.
