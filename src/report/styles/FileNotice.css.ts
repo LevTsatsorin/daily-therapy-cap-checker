@@ -26,9 +26,15 @@ globalStyle(`${notice} > p`, {
   marginTop: '0.25rem',
 })
 
+// A chip behind file and column names; no vertical padding beyond the line gap, so lines keep their height and chips never touch.
 globalStyle(`${notice} code`, {
   fontFamily: vars.mono,
   fontSize: '0.875em',
+  padding: '0.0625em 0.3em',
+  borderRadius: '3px',
+  background: vars.codeChip,
+  WebkitBoxDecorationBreak: 'clone',
+  boxDecorationBreak: 'clone',
 })
 
 globalStyle(`${notice} ul`, {

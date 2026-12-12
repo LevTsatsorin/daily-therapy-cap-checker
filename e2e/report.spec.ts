@@ -78,6 +78,15 @@ const expectTableFits = async (page: Page) => {
   expect(await region.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true)
 }
 
+// Chips on neighbouring lines of a wrapped message neither touch nor overlap.
+const expectChipsApart = async (text: Locator) => {
+  const boxes = await text.locator('code').evaluateAll((codes) => codes.flatMap((code) => [...code.getClientRects()].map(({ top, bottom }) => ({ top, bottom }))))
+  for (const upper of boxes) {
+    for (const lower of boxes.filter((box) => box.top > upper.top + 1)) expect(lower.top).toBeGreaterThan(upper.bottom)
+  }
+  expect(new Set(boxes.map((box) => Math.round(box.top))).size).toBeGreaterThan(1)
+}
+
 const expectNoViolationsAndNoSidewaysScroll = async (page: Page) => {
   const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice']).analyze()
   expect(violations).toEqual([])
@@ -514,6 +523,11 @@ test.describe('over-cap-report', () => {
       await expectTwoColumnsAlignedToTable(page, width)
       await expectNoViolationsAndNoSidewaysScroll(page)
 
+      await chooseFile(page, 'a-long-name-for-a-file-that-is-not-a-schedule-export.csv', ['name,amount', 'x,1'])
+      await expect(fileChoice(page).getByRole('alert').locator('p code')).toHaveCount(11)
+      await expectNoViolationsAndNoSidewaysScroll(page)
+      await expectChipsApart(fileChoice(page).getByRole('alert').locator('p'))
+
       await chooseFile(page, 'partly-bad.csv', partlyBad)
       await expect(page.getByText('1 row was left out')).toBeVisible()
       await expect(page.getByRole('alert')).toHaveCount(0)
@@ -647,6 +661,7 @@ test.describe('session-import', () => {
     await expect(error.getByRole('heading', { level: 3 })).toHaveText('File not read')
     await expect(error.locator('p')).toHaveText('no-plan.csv has no plan column. The results shown have not changed.')
     await expect(error.locator('p code')).toHaveText(['no-plan.csv', 'plan'])
+    await expect(error.locator('p code').first()).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
     await expect(error.locator('p')).toHaveCSS('font-weight', '400')
     await expect(fileShown(page)).toHaveText(SAMPLE_LABEL)
     await expect(page.getByRole('definition')).toHaveText(SAMPLE_TOTALS)
