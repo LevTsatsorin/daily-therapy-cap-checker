@@ -10,7 +10,7 @@ The checker, https://daily-therapy-cap-checker.vercel.app, is a web page for sch
 
 - A block in the scheduling tool. We lack access; a check beside it works on Monday.
 - Which session to cut. Each counted session counts in full, so any can give up the time.
-- Filters by client or date, a download, time left on days under the cap. The table copies into a spreadsheet.
+- Filters by client or date, time left on days under the cap. The list filters by plan, sorts and downloads as CSV.
 - Rounding to billing increments. Every session in the data is on a quarter hour.
 - Rates per plan or service, weekly caps, claim status. One hourly rate, $70; the problem was the daily cap.
 - Accounts, saved history, a server. The page needs no set-up and stores nothing.
