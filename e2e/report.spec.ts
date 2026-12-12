@@ -1,0 +1,491 @@
+import AxeBuilder from '@axe-core/playwright'
+import { expect, type Page, test } from '@playwright/test'
+
+const COLUMNS = ['session_id', 'date', 'client_id', 'plan', 'service', 'provider_id', 'provider_role', 'start_time', 'end_time', 'status']
+const HEADER = COLUMNS.join(',')
+const FILE_LABEL = 'CSV export from the scheduling tool'
+const SAMPLE_LABEL = 'Sample data · 2–27 Nov 2026'
+const SAMPLE_TOTALS = ['26', '34 h 45 min', '$2,432.50']
+
+const row = (id: string, date: string, client: string, plan: string, service: string, start: string, end: string, status = 'Scheduled'): string => {
+  const provider = service.toLowerCase() === 'supervision' ? 'B-01,Supervisor' : 'T-01,Therapist'
+  return [id, date, client, plan, service, provider, start, end, status].join(',')
+}
+
+const chooseFile = (page: Page, name: string, lines: readonly string[]) =>
+  page.getByLabel(FILE_LABEL, { exact: true }).setInputFiles({ name, mimeType: 'text/csv', buffer: Buffer.from(`${lines.join('\n')}\n`) })
+
+const fileChoice = (page: Page) => page.getByRole('region', { name: 'Check an upcoming schedule' })
+const results = (page: Page) => page.getByRole('region', { name: 'Over the cap', exact: true })
+// The label for the data shown is the first status in the results, before any warning or notice.
+const fileShown = (page: Page) => results(page).getByRole('status').first()
+const noDataLabel = async (page: Page) => {
+  await expect(results(page)).toHaveCount(0)
+  await expect(page.getByText('Sample data')).toHaveCount(0)
+}
+const overCapTable = (page: Page) => page.getByRole('table', { name: /client-days over the cap/i })
+const dayRows = (page: Page) => overCapTable(page).locator('tbody').getByRole('row')
+
+const expectTwoColumnsAlignedToTable = async (page: Page, width: number) => {
+  const file = await fileChoice(page).boundingBox()
+  const rules = await page.getByRole('region', { name: 'How the check counts' }).boundingBox()
+  const table = await page.getByRole('region', { name: /client-days over the cap/i }).boundingBox()
+  if (!file || !rules || !table) throw new Error('file choice, rules or table not on the page')
+  if (width >= 1024) {
+    expect(file.y).toBeCloseTo(rules.y, 0)
+    expect(file.x).toBeCloseTo(table.x, 0)
+    expect(rules.x + rules.width).toBeCloseTo(table.x + table.width, 0)
+  } else {
+    expect(rules.y).toBeGreaterThanOrEqual(file.y + file.height)
+  }
+}
+
+// The table of client-days, with an open day and its seven-column sessions table, fits its box without scrolling sideways.
+const expectTableFits = async (page: Page) => {
+  const region = page.getByRole('region', { name: /client-days over the cap/i })
+  expect(await region.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true)
+}
+
+const expectNoViolationsAndNoSidewaysScroll = async (page: Page) => {
+  const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice']).analyze()
+  expect(violations).toEqual([])
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true)
+}
+
+const fullDay = [
+  HEADER,
+  row('U-1', '2026-12-14', 'C-201', 'Bluebonnet Health Plan', 'Direct therapy', '08:00', '16:00'),
+  row('U-2', '2026-12-14', 'C-201', 'Bluebonnet Health Plan', 'Supervision', '10:00', '11:00'),
+  row('U-3', '2026-12-14', 'C-201', 'Bluebonnet Health Plan', 'Group session', '16:00', '17:00'),
+  row('U-4', '2026-12-14', 'C-201', 'Bluebonnet Health Plan', 'Direct therapy', '17:00', '18:00', 'Cancelled'),
+]
+
+const partlyBad = [
+  ...fullDay,
+  row('U-5', '2026-12-14', 'C-202', 'Lone Star Health', 'Direct therapy', '08:00', '18:00'),
+  row('U-6', '2026-12-15', 'C-203', 'Pecan Valley Care', 'Direct therapy', '10:00', '09:00'),
+]
+
+const nothingOver = [
+  HEADER,
+  row('U-1', '2026-12-14', 'C-601', 'Bluebonnet Health Plan', 'Direct therapy', '08:00', '15:00'),
+  row('U-2', '2026-12-14', 'C-601', 'Bluebonnet Health Plan', 'Supervision', '10:00', '11:00'),
+  row('U-3', '2026-12-15', 'C-602', 'Pecan Valley Care', 'Direct therapy', '08:00', '16:00'),
+  row('U-4', '2026-12-15', 'C-603', 'Texas Standard Medicaid', 'Direct therapy', '08:00', '18:00'),
+]
+
+const otherDates = [
+  HEADER,
+  row('U-1', '11/2/2026', 'C-701', 'Bluebonnet Health Plan', 'Direct therapy', '08:00', '16:00'),
+  row('U-2', '11/2/2026', 'C-701', 'Bluebonnet Health Plan', 'Supervision', '10:00', '11:00'),
+  row('U-3', '11/3/2026', 'C-702', 'Pecan Valley Care', 'Direct therapy', '08:00', '17:00'),
+]
+
+const noPlanColumn = [
+  COLUMNS.filter((column) => column !== 'plan').join(','),
+  'U-1,2026-12-14,C-801,Direct therapy,T-01,Therapist,08:00,16:00,Scheduled',
+]
+
+const twoPlans = [
+  HEADER,
+  row('U-1', '2026-11-03', 'C-007', 'Bluebonnet Health Plan', 'Direct therapy', '08:30', '16:30'),
+  row('U-2', '2026-11-03', 'C-007', 'Bluebonnet Health Plan', 'Supervision', '11:00', '13:00'),
+  row('U-3', '2026-12-15', 'C-902', 'Pecan Valley Care', 'Direct therapy', '08:00', '16:30'),
+]
+
+test.beforeEach(async ({ page }) => {
+  await page.goto('/')
+})
+
+test.describe('over-cap-report', () => {
+  test('Sample data: labelled as sample data with the dates it covers, summary and table of every client-day over the cap', async ({ page }) => {
+    await expect(page.getByRole('heading', { name: 'Daily cap checker' })).toBeVisible()
+    await expect(fileShown(page)).toHaveText(SAMPLE_LABEL)
+    await expect(page.getByRole('definition')).toHaveText(SAMPLE_TOTALS)
+
+    const table = overCapTable(page)
+    const rows = table.getByRole('row')
+    await expect(rows).toHaveCount(27)
+    const dates = await table.locator('tbody time').evaluateAll((els) => els.map((el) => el.getAttribute('datetime') ?? ''))
+    expect(dates).toHaveLength(26)
+    expect(dates).toEqual([...dates].sort())
+    await expect(rows.nth(1).getByRole('cell').first()).toHaveText('Mon 2 Nov 2026')
+  })
+
+  test('One plan: table and summary cover that plan only', async ({ page }) => {
+    await page.getByRole('combobox', { name: 'Plan' }).selectOption({ label: 'Bluebonnet Health Plan' })
+    const table = page.getByRole('table', { name: /Bluebonnet Health Plan client-days over the cap/ })
+    await expect(table.locator('tbody').getByRole('row')).toHaveCount(14)
+    await expect(table.locator('tbody td:nth-child(3)')).toHaveText(Array(14).fill('Bluebonnet Health Plan'))
+    await expect(page.getByRole('definition')).toHaveText(['14', '21 h 30 min', '$1,505.00'])
+
+    await page.getByRole('combobox', { name: 'Plan' }).selectOption({ label: 'All plans' })
+    await expect(page.getByRole('definition')).toHaveText(SAMPLE_TOTALS)
+  })
+
+  test('Nothing over the cap: says so in words with the number of client-days on plans with a daily cap checked, and shows no table', async ({ page }) => {
+    await chooseFile(page, 'quiet-week.csv', nothingOver)
+    await expect(fileShown(page)).toHaveText('quiet-week.csv')
+    await expect(page.getByText('No client-day is over the cap. 2 client-days on plans with a daily cap were checked.')).toBeVisible()
+    await expect(page.getByRole('table')).toHaveCount(0)
+    await expect(page.getByRole('definition')).toHaveCount(0)
+  })
+
+  test('Nothing to check: a file with no client-day on a plan with a daily cap gets no all-clear', async ({ page }) => {
+    await chooseFile(page, 'no-daily-cap.csv', [
+      HEADER,
+      row('U-1', '2026-12-14', 'C-611', 'Texas Standard Medicaid', 'Direct therapy', '08:00', '18:00'),
+      row('U-2', '2026-12-14', 'C-612', 'Lone Star Health', 'Direct therapy', '08:00', '18:00'),
+    ])
+    await expect(fileShown(page)).toHaveText('no-daily-cap.csv')
+    await expect(page.getByText('No client-day on a plan with a daily cap was in the file, so nothing was checked against a daily cap.')).toBeVisible()
+    await expect(page.getByText('No client-day is over the cap')).toHaveCount(0)
+    await expect(page.getByText('Lone Star Health has no cap rule, so its sessions were not checked.')).toBeVisible()
+    await expect(page.getByRole('table')).toHaveCount(0)
+  })
+
+  test('Supervision on a full day: the detail states the daily cap of 8 h, marks the Group session and the cancelled session as not counted, and says 1 h must come off Direct therapy or Supervision', async ({ page }) => {
+    await chooseFile(page, 'full-day.csv', fullDay)
+    await expect(dayRows(page)).toHaveCount(1)
+    await expect(dayRows(page).getByRole('cell')).toHaveText(['Mon 14 Dec 2026', 'C-201', 'Bluebonnet Health Plan', '9 h', '1 h', '$70.00'])
+
+    const button = page.getByRole('button', { name: 'Sessions for C-201 on Mon 14 Dec 2026' })
+    await button.click()
+    await expect(button).toHaveAttribute('aria-expanded', 'true')
+    const detail = page.locator(`#${await button.getAttribute('aria-controls')}`)
+    await expect(detail.getByText('Daily cap 8 h. Take 1 h off Direct therapy or Supervision.', { exact: true })).toBeVisible()
+    const table = page.getByRole('table', { name: 'Sessions for C-201 on Mon 14 Dec 2026, in time order' })
+    await expect(table.locator('caption [aria-hidden="true"]')).toHaveText('Sessions')
+    await expect(table.getByRole('columnheader')).toHaveText(['Service', 'Provider', 'Start', 'End', 'Length', 'Status', 'Counts toward the cap'])
+    const sessions = table.locator('tbody').getByRole('row')
+    await expect(sessions).toHaveCount(4)
+    await expect(sessions.nth(0).getByRole('cell')).toHaveText(['Direct therapy', 'T-01, Therapist', '08:00', '16:00', '8 h', 'Scheduled', 'Yes'])
+    await expect(sessions.nth(1).getByRole('cell')).toHaveText(['Supervision', 'B-01, Supervisor', '10:00', '11:00', '1 h', 'Scheduled', 'Yes'])
+    await expect(sessions.nth(2).getByRole('cell')).toHaveText(['Group session', 'T-01, Therapist', '16:00', '17:00', '1 h', 'Scheduled', 'No, service not counted'])
+    await expect(sessions.nth(3).getByRole('cell')).toHaveText(['Direct therapy', 'T-01, Therapist', '17:00', '18:00', '1 h', 'Cancelled', 'No, cancelled'])
+  })
+
+  test('Day detail: C-007 on Tue 3 Nov 2026 opens and closes by keyboard, with the time to come off and its sessions in time order', async ({ page }) => {
+    const button = page.getByRole('button', { name: 'Sessions for C-007 on Tue 3 Nov 2026' })
+    const sessions = page.getByRole('table', { name: 'Sessions for C-007 on Tue 3 Nov 2026, in time order' })
+    await expect(button).toHaveAttribute('aria-expanded', 'false')
+    await expect(sessions).toHaveCount(0)
+
+    await button.focus()
+    await page.keyboard.press('Enter')
+    await expect(button).toHaveAttribute('aria-expanded', 'true')
+    const detail = page.locator(`#${await button.getAttribute('aria-controls')}`)
+    await expect(detail.getByText('Daily cap 8 h. Take 2 h off Direct therapy or Supervision.', { exact: true })).toBeVisible()
+    const rows = sessions.locator('tbody').getByRole('row')
+    await expect(rows).toHaveCount(2)
+    await expect(rows.nth(0).getByRole('cell')).toHaveText(['Direct therapy', 'T-09, Therapist', '08:30', '16:30', '8 h', 'Completed', 'Yes'])
+    await expect(rows.nth(1).getByRole('cell')).toHaveText(['Supervision', 'B-10, Supervisor', '11:00', '13:00', '2 h', 'Completed', 'Yes'])
+
+    await page.keyboard.press('Space')
+    await expect(button).toHaveAttribute('aria-expanded', 'false')
+    await expect(sessions).toHaveCount(0)
+  })
+
+  test('Day detail by row: a click anywhere on the row opens and closes it, the button toggles once per click and by keyboard, and selecting text does not toggle', async ({ page }) => {
+    const button = page.getByRole('button', { name: 'Sessions for C-007 on Tue 3 Nov 2026' })
+    const row = dayRows(page).filter({ has: button })
+    const sessions = page.getByRole('table', { name: 'Sessions for C-007 on Tue 3 Nov 2026, in time order' })
+    await expect(row).not.toHaveAttribute('tabindex')
+    await expect(row).not.toHaveAttribute('role', 'button')
+
+    await row.getByRole('cell', { name: 'Bluebonnet Health Plan' }).click()
+    await expect(button).toHaveAttribute('aria-expanded', 'true')
+    await expect(sessions).toBeVisible()
+    await sessions.getByRole('cell', { name: 'B-10, Supervisor' }).click()
+    await page.getByText('Daily cap 8 h. Take 2 h off Direct therapy or Supervision.', { exact: true }).click()
+    await expect(button).toHaveAttribute('aria-expanded', 'true')
+    await row.getByRole('cell', { name: '$140.00' }).click()
+    await expect(button).toHaveAttribute('aria-expanded', 'false')
+    await expect(sessions).toHaveCount(0)
+
+    await button.click()
+    await expect(button).toHaveAttribute('aria-expanded', 'true')
+    await button.click()
+    await expect(button).toHaveAttribute('aria-expanded', 'false')
+
+    await button.focus()
+    await page.keyboard.press('Enter')
+    await expect(button).toHaveAttribute('aria-expanded', 'true')
+    await page.keyboard.press('Space')
+    await expect(button).toHaveAttribute('aria-expanded', 'false')
+    await page.keyboard.press('Tab')
+    await expect(page.getByRole('button', { name: 'Sessions for C-009 on Tue 3 Nov 2026' })).toBeFocused()
+
+    const plan = await row.getByRole('cell', { name: 'Bluebonnet Health Plan' }).boundingBox()
+    if (!plan) throw new Error('plan cell not on the page')
+    await page.mouse.move(plan.x + 4, plan.y + plan.height / 2)
+    await page.mouse.down()
+    await page.mouse.move(plan.x + plan.width - 4, plan.y + plan.height / 2, { steps: 5 })
+    await page.mouse.up()
+    expect(await page.evaluate(() => window.getSelection()?.toString() ?? '')).not.toBe('')
+    await expect(button).toHaveAttribute('aria-expanded', 'false')
+  })
+
+  test('Reader asks why a day is flagged: the rule statement explains the supervision rule and the plans with no daily cap, which are never listed', async ({ page }) => {
+    const rules = page.getByRole('region', { name: 'How the check counts' })
+    await expect(rules.getByText('a supervisor’s time inside a therapist’s session counts on top of the therapist’s time')).toBeVisible()
+    const fullStatement = rules.getByRole('list')
+    await expect(fullStatement).toBeHidden()
+
+    await rules.getByText('All rules the check uses').focus()
+    await page.keyboard.press('Enter')
+    await expect(fullStatement).toBeVisible()
+    for (const text of [
+      'Bluebonnet Health Plan, Pecan Valley Care, and Gulf Coast Kids Plan have a daily cap of 8 h',
+      'On these plans only Direct therapy and Supervision count toward the daily cap.',
+      'Each session counts in full, so a supervisor’s time inside a therapist’s session counts as well.',
+      'Cancelled sessions do not count.',
+      'Texas Standard Medicaid, Hill Country Commercial, and Prairie Employer Health have no daily cap, so client-days on them are never listed, however long.',
+      '$70 an hour',
+    ]) {
+      await expect(fullStatement).toContainText(text)
+    }
+
+    await chooseFile(page, 'why.csv', [
+      HEADER,
+      row('U-1', '2026-12-14', 'C-501', 'Bluebonnet Health Plan', 'Direct therapy', '08:00', '16:00'),
+      row('U-2', '2026-12-14', 'C-501', 'Bluebonnet Health Plan', 'Supervision', '10:00', '11:00'),
+      row('U-3', '2026-12-14', 'C-502', 'Texas Standard Medicaid', 'Direct therapy', '08:00', '18:00'),
+    ])
+    await expect(fileShown(page)).toHaveText('why.csv')
+    await expect(dayRows(page)).toHaveCount(1)
+    await expect(dayRows(page).getByRole('cell')).toHaveText(['Mon 14 Dec 2026', 'C-501', 'Bluebonnet Health Plan', '9 h', '1 h', '$70.00'])
+    await expect(overCapTable(page)).not.toContainText('Texas Standard Medicaid')
+    await expect(page.getByText('sessions were not checked')).toHaveCount(0)
+  })
+
+  test('New plan in an export: a notice names the plan and says its sessions were not checked', async ({ page }) => {
+    await chooseFile(page, 'new-plan.csv', partlyBad)
+    await expect(page.getByRole('status').filter({ hasText: 'Lone Star Health' })).toHaveText(
+      'Lone Star Health has no cap rule, so its sessions were not checked.',
+    )
+    await expect(overCapTable(page)).not.toContainText('Lone Star Health')
+  })
+
+  for (const width of [375, 768, 1024, 1280]) {
+    test(`Automated accessibility check: ${width} px wide, sample data, columns and rules closed and open, then a day detail open`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 })
+      await expect(page.getByRole('table')).toBeVisible()
+      await expectTwoColumnsAlignedToTable(page, width)
+      for (const open of [false, true]) {
+        if (open) {
+          await page.getByText('Which columns the file needs').click()
+          await page.getByText('All rules the check uses').click()
+        }
+        await expectNoViolationsAndNoSidewaysScroll(page)
+      }
+      await expect(fileChoice(page).getByRole('list')).toBeVisible()
+      await expect(page.getByRole('region', { name: 'How the check counts' }).getByRole('list')).toBeVisible()
+      await expectTwoColumnsAlignedToTable(page, width)
+
+      await page.getByRole('button', { name: 'Sessions for C-007 on Tue 3 Nov 2026' }).click()
+      await expect(page.getByRole('table', { name: /Sessions for C-007 on Tue 3 Nov 2026/ })).toBeVisible()
+      await expectNoViolationsAndNoSidewaysScroll(page)
+      await expectTableFits(page)
+    })
+
+    test(`Automated accessibility check: ${width} px wide, missing column, left-out rows with a plan not checked and a not-counted session, nothing over the cap, unreadable file`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 })
+
+      await chooseFile(page, 'no-plan.csv', noPlanColumn)
+      await expect(fileChoice(page).getByRole('alert')).toBeVisible()
+      await expectTwoColumnsAlignedToTable(page, width)
+      await expectNoViolationsAndNoSidewaysScroll(page)
+
+      await chooseFile(page, 'partly-bad.csv', partlyBad)
+      await expect(page.getByText('1 row was left out')).toBeVisible()
+      await expect(page.getByRole('alert')).toHaveCount(0)
+      await expect(page.getByText('Lone Star Health has no cap rule')).toBeVisible()
+      await expectNoViolationsAndNoSidewaysScroll(page)
+      await page.getByRole('button', { name: 'Sessions for C-201 on Mon 14 Dec 2026' }).click()
+      await expect(page.getByRole('cell', { name: 'No, service not counted' })).toBeVisible()
+      await expectNoViolationsAndNoSidewaysScroll(page)
+      await expectTableFits(page)
+
+      await chooseFile(page, 'quiet-week.csv', nothingOver)
+      await expect(page.getByText('No client-day is over the cap.')).toBeVisible()
+      await expectNoViolationsAndNoSidewaysScroll(page)
+
+      await chooseFile(page, 'other-dates.csv', otherDates)
+      await expect(page.getByRole('alert')).toContainText('No sessions could be read')
+      await expectNoViolationsAndNoSidewaysScroll(page)
+    })
+  }
+
+  test('Wider typeface: the table of client-days with an open day still fits its box at 641 and 768 px', async ({ page }) => {
+    await page.addStyleTag({ content: "html { font-family: Verdana, 'DejaVu Sans', sans-serif !important }" })
+    await page.getByRole('button', { name: 'Sessions for C-007 on Tue 3 Nov 2026' }).click()
+    await expect(page.getByRole('table', { name: /Sessions for C-007 on Tue 3 Nov 2026/ })).toBeVisible()
+    for (const width of [641, 768]) {
+      await page.setViewportSize({ width, height: 900 })
+      await expectTableFits(page)
+    }
+  })
+})
+
+test.describe('session-import', () => {
+  test('First visit: sample label with the results, next to the prompt to choose a schedule export, with the columns it needs behind a control', async ({ page }) => {
+    const prompt = fileChoice(page)
+    await expect(prompt.getByLabel(FILE_LABEL, { exact: true })).toHaveAttribute('type', 'file')
+    await expect(prompt.locator('label')).toHaveText(FILE_LABEL)
+    await expect(prompt).toContainText('The file stays on this computer.')
+    await expect(prompt.getByRole('status')).toHaveCount(0)
+    await expect(fileShown(page)).toHaveText(SAMPLE_LABEL)
+
+    const columns = prompt.getByRole('list')
+    await expect(columns).toBeHidden()
+    await prompt.getByText('Which columns the file needs').click()
+    await expect(columns.getByRole('listitem')).toHaveText(COLUMNS)
+  })
+
+  test('Valid file: results are recalculated from the file and the sample label is removed', async ({ page }) => {
+    await chooseFile(page, 'upcoming.csv', [
+      HEADER,
+      row('U-1', '2026-12-14', 'C-101', 'Bluebonnet Health Plan', 'Direct therapy', '08:00', '16:00'),
+      row('U-2', '2026-12-14', 'C-101', 'Bluebonnet Health Plan', 'Supervision', '10:00', '11:30'),
+      row('U-3', '2026-12-14', 'C-102', 'Pecan Valley Care', 'Direct therapy', '09:00', '16:00'),
+    ])
+
+    await expect(fileShown(page)).toHaveText('upcoming.csv')
+    await expect(page.getByText('Sample data')).toHaveCount(0)
+    await expect(page.getByRole('definition')).toHaveText(['1', '1 h 30 min', '$105.00'])
+    await expect(dayRows(page)).toHaveCount(1)
+    await expect(dayRows(page).getByRole('cell')).toHaveText(['Mon 14 Dec 2026', 'C-101', 'Bluebonnet Health Plan', '9 h 30 min', '1 h 30 min', '$105.00'])
+  })
+
+  test('Valid file: the plan filter and open day details are reset', async ({ page }) => {
+    const plan = page.getByRole('combobox', { name: 'Plan' })
+    const button = page.getByRole('button', { name: 'Sessions for C-007 on Tue 3 Nov 2026' })
+    await plan.selectOption({ label: 'Bluebonnet Health Plan' })
+    await button.click()
+    await expect(button).toHaveAttribute('aria-expanded', 'true')
+
+    await chooseFile(page, 'two-plans.csv', twoPlans)
+    await expect(fileShown(page)).toHaveText('two-plans.csv')
+    await expect(plan).toHaveValue('')
+    await expect(plan.locator('option')).toHaveText(['All plans', 'Bluebonnet Health Plan', 'Pecan Valley Care'])
+    await expect(dayRows(page)).toHaveCount(2)
+    await expect(button).toHaveAttribute('aria-expanded', 'false')
+    await expect(page.getByRole('table', { name: /Sessions for/ })).toHaveCount(0)
+  })
+
+  test('Read a schedule export: columns in another order, quoted fields, an extra column and service in another case still read', async ({ page }) => {
+    await chooseFile(page, 'mixed.csv', [
+      'status,notes,end_time,start_time,provider_role,provider_id,service,plan,client_id,date,session_id',
+      '"Scheduled","called, moved to the morning",16:00,08:00,Therapist,T-01,DIRECT THERAPY,"Bluebonnet Health Plan",C-111,2026-12-14,U-1',
+      ' Scheduled ,,11:00,10:00,Supervisor,B-01,supervision, Bluebonnet Health Plan ,C-111,2026-12-14,"U-2"',
+    ])
+    await expect(fileShown(page)).toHaveText('mixed.csv')
+    await expect(page.getByText('left out')).toHaveCount(0)
+    await expect(dayRows(page).getByRole('cell')).toHaveText(['Mon 14 Dec 2026', 'C-111', 'Bluebonnet Health Plan', '9 h', '1 h', '$70.00'])
+    await page.getByRole('button', { name: 'Sessions for C-111 on Mon 14 Dec 2026' }).click()
+    const sessions = page.getByRole('table', { name: /Sessions for C-111/ }).locator('tbody').getByRole('row')
+    await expect(sessions.nth(0).getByRole('cell').first()).toHaveText('Direct therapy')
+    await expect(sessions.nth(1).getByRole('cell').first()).toHaveText('Supervision')
+  })
+
+  test('Missing column: the previous results stay and a message names the missing column', async ({ page }) => {
+    await chooseFile(page, 'no-plan.csv', noPlanColumn)
+    await expect(fileChoice(page).getByRole('alert')).toHaveText('no-plan.csv was not read: it has no “plan” column. The results shown have not changed.')
+    await expect(fileShown(page)).toHaveText(SAMPLE_LABEL)
+    await expect(page.getByRole('definition')).toHaveText(SAMPLE_TOTALS)
+    await expect(dayRows(page)).toHaveCount(26)
+  })
+
+  test('Bad row among good rows: results from 99 of 100 rows, and a warning above the results says 1 row was left out with its row number and reason', async ({ page }) => {
+    const good = Array.from({ length: 33 }, (_unused, index) => {
+      const client = `C-${301 + index}`
+      return [
+        row(`U-${3 * index + 1}`, '2026-12-14', client, 'Bluebonnet Health Plan', 'Direct therapy', '08:00', '16:00'),
+        row(`U-${3 * index + 2}`, '2026-12-14', client, 'Bluebonnet Health Plan', 'Supervision', '10:00', '11:00'),
+        row(`U-${3 * index + 3}`, '2026-12-14', client, 'Bluebonnet Health Plan', 'Group session', '16:00', '17:00'),
+      ]
+    }).flat()
+    const bad = row('U-BAD', '2026-12-15', 'C-399', 'Bluebonnet Health Plan', 'Direct therapy', '10:00', '09:00')
+    await chooseFile(page, 'hundred.csv', [HEADER, ...good.slice(0, 49), bad, ...good.slice(49)])
+
+    const warning = page.getByRole('status').filter({ hasText: 'left out' })
+    await expect(warning.getByText('1 row was left out of the check, so client-days over the cap may be missing.')).toBeVisible()
+    await expect(warning.getByRole('listitem')).toHaveText(['Row 51: End time 09:00 is not later than start time 10:00.'])
+    await expect(page.getByRole('definition')).toHaveText(['33', '33 h', '$2,310.00'])
+    await expect(dayRows(page)).toHaveCount(33)
+    const summary = await page.locator('dl').elementHandle()
+    expect(await warning.evaluate((element, other) => Boolean(other && element.compareDocumentPosition(other) & Node.DOCUMENT_POSITION_FOLLOWING), summary)).toBe(true)
+  })
+
+  test('Duplicate session: the first row is used and the second is listed as left out', async ({ page }) => {
+    await chooseFile(page, 'duplicate.csv', [
+      HEADER,
+      row('U-1', '2026-12-14', 'C-401', 'Bluebonnet Health Plan', 'Direct therapy', '08:00', '17:00'),
+      row('U-1', '2026-12-14', 'C-401', 'Bluebonnet Health Plan', 'Direct therapy', '17:00', '18:00'),
+    ])
+    const warning = page.getByRole('status').filter({ hasText: 'left out' })
+    await expect(warning.getByText('1 row was left out')).toBeVisible()
+    await expect(warning.getByRole('listitem')).toHaveText(['Row 3: Session U-1 repeats row 2.'])
+    await expect(dayRows(page).getByRole('cell')).toHaveText(['Mon 14 Dec 2026', 'C-401', 'Bluebonnet Health Plan', '9 h', '1 h', '$70.00'])
+  })
+
+  test('Dates in another format: an error says no sessions could be read and gives the expected date format, with no results and no all-clear', async ({ page }) => {
+    await chooseFile(page, 'other-dates.csv', otherDates)
+    const error = page.getByRole('alert')
+    await expect(error.getByText('No sessions could be read from other-dates.csv, so nothing was checked: 3 rows were left out.')).toBeVisible()
+    await expect(error.getByText('Row 2: Date "11/2/2026" is not a date in the form YYYY-MM-DD.')).toBeVisible()
+    await expect(page.getByText('No client-day is over the cap')).toHaveCount(0)
+    await expect(page.getByRole('definition')).toHaveCount(0)
+    await expect(page.getByRole('table')).toHaveCount(0)
+    await noDataLabel(page)
+  })
+
+  test('Empty file: an error says the file has no sessions', async ({ page }) => {
+    await chooseFile(page, 'empty.csv', [HEADER])
+    await expect(page.getByRole('alert')).toHaveText('empty.csv has no sessions: it holds the column names and no rows, so nothing was checked.')
+    await expect(page.getByText('No client-day is over the cap')).toHaveCount(0)
+    await expect(page.getByRole('table')).toHaveCount(0)
+    await noDataLabel(page)
+  })
+
+  test('Choosing a file makes no network request: nothing is sent or stored', async ({ page }) => {
+    const requests: string[] = []
+    page.on('request', (request) => requests.push(request.url()))
+    await chooseFile(page, 'full-day.csv', fullDay)
+    await expect(fileShown(page)).toHaveText('full-day.csv')
+    await expect(dayRows(page)).toHaveCount(1)
+    expect(requests).toEqual([])
+    expect(await page.evaluate(() => [localStorage.length, sessionStorage.length])).toEqual([0, 0])
+    expect(await page.context().cookies()).toEqual([])
+  })
+
+  test('Usable without help: choose a file, narrow to one plan and open a day by keyboard only', async ({ page }) => {
+    await page.keyboard.press('Tab')
+    await expect(page.getByLabel(FILE_LABEL, { exact: true })).toBeFocused()
+    const fileChooser = page.waitForEvent('filechooser')
+    await page.keyboard.press('Space')
+    await (await fileChooser).setFiles({ name: 'two-plans.csv', mimeType: 'text/csv', buffer: Buffer.from(twoPlans.join('\n')) })
+    await expect(fileShown(page)).toHaveText('two-plans.csv')
+
+    await page.keyboard.press('Tab')
+    await expect(page.getByText('Which columns the file needs')).toBeFocused()
+    await page.keyboard.press('Tab')
+    await expect(page.getByText('All rules the check uses')).toBeFocused()
+    await page.keyboard.press('Tab')
+    const plan = page.getByRole('combobox', { name: 'Plan' })
+    await expect(plan).toBeFocused()
+    await page.keyboard.type('Pecan')
+    await expect(plan).toHaveValue('Pecan Valley Care')
+    await expect(page.getByRole('definition')).toHaveText(['1', '30 min', '$35.00'])
+
+    await page.keyboard.press('Tab')
+    await expect(page.getByRole('region', { name: /Pecan Valley Care client-days over the cap/ })).toBeFocused()
+    await page.keyboard.press('Tab')
+    const button = page.getByRole('button', { name: 'Sessions for C-902 on Tue 15 Dec 2026' })
+    await expect(button).toBeFocused()
+    await page.keyboard.press('Enter')
+    await expect(button).toHaveAttribute('aria-expanded', 'true')
+    await expect(page.getByText('Daily cap 8 h. Take 30 min off Direct therapy.', { exact: true })).toBeVisible()
+  })
+})

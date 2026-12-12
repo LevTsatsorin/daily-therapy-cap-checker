@@ -1,4 +1,4 @@
-import type { Service, Session } from '../sessions'
+import type { Service, Session } from '@/sessions'
 
 export type CapRule = { capMinutes: number | null; countedServices: readonly Service[] }
 

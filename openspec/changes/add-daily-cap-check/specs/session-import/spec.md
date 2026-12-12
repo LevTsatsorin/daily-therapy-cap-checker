@@ -6,12 +6,12 @@ Turn a schedule export into sessions the check can trust, and tell a non-enginee
 
 ### Requirement: Sample data on first open
 
-The system SHALL show results for the provided four weeks of sessions when opened, with no file chosen and no sign-in. It SHALL label them as past sessions that show what the check would have caught, and SHALL present choosing a schedule file as the main action, saying that the file is a CSV export of sessions from the scheduling tool and naming the columns it needs.
+The system SHALL show results for the provided four weeks of sessions when opened, with no file chosen and no sign-in. It SHALL label them as sample data and give the dates they cover, and SHALL present choosing a schedule file as the main action, saying that the file is a CSV export from the scheduling tool and naming the columns it needs. The column names MAY sit behind a control the scheduler opens. The label for the data shown (sample data, or the name of the chosen file) SHALL sit with the results.
 
 #### Scenario: First visit
 
 - **WHEN** a scheduler opens the link for the first time
-- **THEN** results for the sample are shown, labelled as past sample data, next to a prompt to check an upcoming schedule that says which file to choose and which columns it must have
+- **THEN** results for the sample are shown, labelled as sample data with the dates it covers, next to a prompt to check an upcoming schedule that says which file to choose and which columns it must have
 
 ### Requirement: Read a schedule export
 

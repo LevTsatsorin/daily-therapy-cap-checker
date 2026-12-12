@@ -1,7 +1,7 @@
-/// <reference types="vite/client" />
-import sampleData from '../../data/sessions.csv?raw'
 import { describe, expect, it } from 'vitest'
-import { readScheduleExport, type Session } from './index'
+
+import { readScheduleExport, type Session } from '@/sessions'
+import sampleData from '@data/sessions.csv?raw'
 
 const ROW = {
   session_id: 'S-1',
@@ -30,8 +30,8 @@ const SESSION: Session = {
   status: 'Completed',
 }
 
-function scheduleExport(...rows: Partial<typeof ROW>[]): string {
-  const lines = rows.map((row, i) => Object.values({ ...ROW, session_id: `S-${i + 1}`, ...row }).join(','))
+const scheduleExport = (...rows: Partial<typeof ROW>[]): string => {
+  const lines = rows.map((row, index) => Object.values({ ...ROW, session_id: `S-${index + 1}`, ...row }).join(','))
   return [HEADER, ...lines].join('\n') + '\n'
 }
 
@@ -109,7 +109,7 @@ describe('readScheduleExport', () => {
   })
 
   it('bad row among good rows: 99 sessions and 1 left-out row with its row number', () => {
-    const rows = Array.from({ length: 100 }, (_, i) => (i === 41 ? { end_time: '07:00' } : {}))
+    const rows = [...Array(100).keys()].map((index) => (index === 41 ? { end_time: '07:00' } : {}))
     const result = readScheduleExport(scheduleExport(...rows))
     expect(result.sessions).toHaveLength(99)
     expect(result.leftOutRows).toEqual([{ row: 43, reason: 'End time 07:00 is not later than start time 08:00.' }])
@@ -118,7 +118,7 @@ describe('readScheduleExport', () => {
   it('dates in another format: no usable session', () => {
     const result = readScheduleExport(scheduleExport({ date: '11/2/2026' }, { date: '11/3/2026' }))
     expect(result.sessions).toEqual([])
-    expect(result.leftOutRows.map((r) => r.row)).toEqual([2, 3])
+    expect(result.leftOutRows.map((leftOutRow) => leftOutRow.row)).toEqual([2, 3])
   })
 
   it('empty file: ten columns and no sessions', () => {
@@ -129,7 +129,7 @@ describe('readScheduleExport', () => {
     const text = `${HEADER}\n${Object.values({ ...ROW, plan: '"Pecan\nValley Care"' }).join(',')}\n`
     const result = readScheduleExport(text)
     expect(result.sessions).toEqual([])
-    expect(result.leftOutRows.map((r) => r.row)).toEqual([2, 3])
+    expect(result.leftOutRows.map((leftOutRow) => leftOutRow.row)).toEqual([2, 3])
   })
 
   it('sample data gives 1,501 sessions and no left-out rows', () => {

@@ -1,10 +1,14 @@
-import type { Session } from '../sessions'
-import { PLAN_RULES, RATE_CENTS_PER_HOUR } from './rules'
-import type { CapRule, CheckResult, DayResult } from './types'
+import { PLAN_RULES, RATE_CENTS_PER_HOUR } from '@/daily-cap/rules'
+import type { CapRule, CheckResult, DayResult } from '@/daily-cap/types'
+import type { Session } from '@/sessions'
 
 export type OverCapTotals = { daysOver: number; overMinutes: number; overCents: number; daysOverByPlan: Record<string, number> }
 
-export function checkDailyCap(sessions: readonly Session[]): CheckResult {
+const ruleFor = (plan: string): CapRule | undefined => (Object.hasOwn(PLAN_RULES, plan) ? PLAN_RULES[plan] : undefined)
+
+const cents = (minutes: number): number => Math.floor((minutes * RATE_CENTS_PER_HOUR + 30) / 60)
+
+export const checkDailyCap = (sessions: readonly Session[]): CheckResult => {
   const days = new Map<string, DayResult>()
   const plansNotChecked = new Set<string>()
   for (const session of sessions) {
@@ -30,23 +34,17 @@ export function checkDailyCap(sessions: readonly Session[]): CheckResult {
     days.set(key, day)
   }
   return {
-    days: [...days].sort(([a], [b]) => (a < b ? -1 : 1)).map(([, day]) => day),
+    days: [...days].sort(([leftKey], [rightKey]) => (leftKey < rightKey ? -1 : 1)).map(([, day]) => day),
     plansNotChecked: [...plansNotChecked].sort(),
   }
 }
 
-export function totalsOverCap(days: readonly DayResult[]): OverCapTotals {
-  const over = days.filter((d) => d.overMinutes > 0)
-  const overMinutes = over.reduce((sum, d) => sum + d.overMinutes, 0)
+export const daysOverCap = (days: readonly DayResult[]): DayResult[] => days.filter((day) => day.overMinutes > 0)
+
+export const totalsOverCap = (days: readonly DayResult[]): OverCapTotals => {
+  const over = daysOverCap(days)
+  const overMinutes = over.reduce((sum, day) => sum + day.overMinutes, 0)
   const daysOverByPlan: Record<string, number> = {}
-  for (const d of over) daysOverByPlan[d.plan] = (daysOverByPlan[d.plan] ?? 0) + 1
+  for (const day of over) daysOverByPlan[day.plan] = (daysOverByPlan[day.plan] ?? 0) + 1
   return { daysOver: over.length, overMinutes, overCents: cents(overMinutes), daysOverByPlan }
-}
-
-function ruleFor(plan: string): CapRule | undefined {
-  return Object.hasOwn(PLAN_RULES, plan) ? PLAN_RULES[plan] : undefined
-}
-
-function cents(minutes: number): number {
-  return Math.floor((minutes * RATE_CENTS_PER_HOUR + 30) / 60)
 }

@@ -30,6 +30,8 @@ src/
 
 `report` → `daily-cap` → `sessions`, through each module's `index.ts` only, enforced by a lint rule. Alternative: layers (`utils/`, `components/`). Rejected: layers hide the business boundary and make an agent load the whole tree.
 
+Imports are absolute through the `@/` alias for `src` (`@/sessions`, `@/daily-cap`, `@/report`); relative imports are banned by the same lint rule. Inside a module, unit tests sit in `tests/`. `report` keeps `index.tsx` as its entry, one component per file in `components/`, and styles in `styles/` as vanilla-extract `*.css.ts` files with the theme in `styles/theme.css.ts` (`docs/adr/0005`).
+
 **D2. Data shapes.**
 
 ```ts
@@ -56,7 +58,7 @@ Alternative: `Date` objects. Rejected: time-zone behaviour differs by machine, a
 
 | Layer | Tool | Proves |
 |---|---|---|
-| Unit, test-first | Vitest (node) | every scenario in `daily-cap-check`, including the golden file; every parsing and row scenario in `session-import` |
+| Unit, test-first, in each module's `tests/` | Vitest (node) | every scenario in `daily-cap-check`, including the golden file; every parsing and row scenario in `session-import` |
 | End-to-end | Playwright + axe on `vite preview` | every scenario in `over-cap-report`; first-visit label and prompt; choosing a good, a partly bad, an unreadable, an empty and a missing-column file; no network request when a file is chosen |
 
 **D8. One gate.** `pnpm verify` (lint, type-check, unit tests) is what the stop hook, CI and a human all run.

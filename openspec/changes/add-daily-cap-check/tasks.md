@@ -17,10 +17,10 @@ Working rules: `CLAUDE.md` → Workflow. Budget: 8 h of own time, 1 h already sp
 
 ## 3. Screen (budget 2 h)
 
-- [ ] 3.1 Summary with amounts, table, plan filter and rule statement on sample data, with the `impeccable` skill. Check: human accepts the screen on the preview link before 3.2.
-- [ ] 3.2 Day detail.
-- [ ] 3.3 File choice: sample label, left-out-rows warning, plans-not-checked notice, missing-column message, unreadable-file error, nothing-over-the-cap message.
-- [ ] 3.4 Check for 3.1–3.3: the end-to-end test from D7 passes; `strict-reviewer` returns APPROVED on the pull request.
+- [x] 3.1 Summary with amounts, table, plan filter and rule statement on sample data, with the `impeccable` skill. Check: human accepts the screen on the preview link before 3.2.
+- [x] 3.2 Day detail.
+- [x] 3.3 File choice: sample label, left-out-rows warning, plans-not-checked notice, missing-column message, unreadable-file error, nothing-over-the-cap message.
+- [x] 3.4 Check for 3.1–3.3: the end-to-end test from D7 passes; `strict-reviewer` returns APPROVED on the pull request.
 
 ## 4. Review and release (budget 0.75 h)
 

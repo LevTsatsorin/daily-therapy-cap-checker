@@ -33,6 +33,8 @@ All 307 delivered supervision sessions sit inside a direct-therapy session for t
 
 Time over the cap is between 30 minutes and 2 hours. On 20 client-days, moving the supervision to a day with shorter direct therapy removes the time over the cap without cutting any therapy. Only a scheduler can do that, and only before the day happens.
 
+One client is close to half of it. C-007 is over the cap on 8 of the 26 client-days: every Tuesday and Thursday of the four weeks, each time 8 hours of direct therapy with 2 hours of supervision inside, 2 hours over the cap, $140. That is $1,120 of the $2,432.50 (46%). No other client has more than 2 client-days over the cap. This is a recurring schedule, not eight accidents: changing the recurring sessions in the scheduling tool once removes it, where fixing days one at a time would not.
+
 ## 5. Things that would make the check wrong
 
 - Counting the 45 cancelled sessions flags 8 extra client-days.
