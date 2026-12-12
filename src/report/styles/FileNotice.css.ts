@@ -15,7 +15,7 @@ export const kinds = {
   warning: style({ borderColor: vars.warning, background: vars.warningWash }),
 }
 
-globalStyle(`${notice} > h3`, {
+globalStyle(`${notice} > :is(h2, h3)`, {
   margin: '0',
   fontSize: '1rem',
   fontWeight: '600',

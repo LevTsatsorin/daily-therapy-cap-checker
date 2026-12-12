@@ -18,15 +18,14 @@ import { visuallyHidden } from '@/report/styles/theme.css'
 
 // Screen readers get the full text once; the short text shows the reason on hover; a narrow screen shows the full text.
 const countedTimeCell = (daySession: DaySession, countedServices: readonly Service[]): ReactNode => {
-  const [text, reason] = sessionCountedTime(daySession, countedServices)
-  if (reason === null) return text
-  const full = `${text}: ${reason}`
+  const [text, withReason] = sessionCountedTime(daySession, countedServices)
+  if (withReason === null) return text
   return (
     <>
-      <span className={notCountedShort} title={full} aria-hidden="true">
+      <span className={notCountedShort} title={withReason} aria-hidden="true">
         {text}
       </span>
-      <span className={notCountedFull}>{full}</span>
+      <span className={notCountedFull}>{withReason}</span>
     </>
   )
 }

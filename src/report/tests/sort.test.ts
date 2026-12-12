@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import type { DayResult } from '@/daily-cap'
-import { sortDays } from '@/report/components/OverCapTable'
-import { DAY_COLUMN, type DayColumnId, DEFAULT_SORT, nextSort, SORT_DIRECTION, type SortDirection } from '@/report/sort'
+import { DAY_COLUMN, type DayColumnId, DEFAULT_SORT, nextSort, SORT_DIRECTION, sortDays,type SortDirection } from '@/report/sort'
 
 const day = (date: string, clientId: string, plan: string, capMinutes: number, countedMinutes: number, overCents: number): DayResult => ({
   date,

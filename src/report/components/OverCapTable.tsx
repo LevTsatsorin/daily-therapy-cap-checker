@@ -3,7 +3,7 @@ import { type FC, type MouseEvent, type ReactNode, useSyncExternalStore } from '
 import type { DayResult } from '@/daily-cap'
 import { DayDetail } from '@/report/components/DayDetail'
 import { formatAmount, formatDate, formatDuration, LABEL, sessionsFor } from '@/report/format'
-import { compareDays, DAY_COLUMN, type DayColumnId, type DaySort, DEFAULT_SORT, SORT_DIRECTION, type SortValue } from '@/report/sort'
+import { DAY_COLUMN, type DayColumnId, type DaySort, DEFAULT_SORT, SORT_DIRECTION, sortDays } from '@/report/sort'
 
 import { dayButton, dayRow, detailCell, num, openDay, scroll, sortButton, sortMark, table } from '@/report/styles/OverCapTable.css'
 import { narrowScreen, visuallyHidden } from '@/report/styles/theme.css'
@@ -13,30 +13,24 @@ const CAPTION_ID = 'days-caption'
 type DayRow = { open: boolean; detailId: string }
 
 // A numeric cell is right-aligned and shows its label on a narrow screen.
-type DayColumn = { id: DayColumnId; label: string; numeric?: true; sortBy: (day: DayResult) => SortValue; cell: (day: DayResult, row: DayRow) => ReactNode }
+type DayColumn = { id: DayColumnId; label: string; numeric?: true; cell: (day: DayResult, row: DayRow) => ReactNode }
 
 const DAY_COLUMNS: readonly DayColumn[] = [
   {
     id: DAY_COLUMN.date,
     label: 'Date',
-    sortBy: (day) => day.date,
     cell: (day, { open, detailId }) => (
       <button type="button" className={dayButton} aria-expanded={open} aria-controls={detailId} aria-label={sessionsFor(day)}>
         <time dateTime={day.date}>{formatDate(day.date)}</time>
       </button>
     ),
   },
-  { id: DAY_COLUMN.client, label: 'Client', sortBy: (day) => day.clientId, cell: (day) => day.clientId },
-  { id: DAY_COLUMN.plan, label: LABEL.plan, sortBy: (day) => day.plan, cell: (day) => day.plan },
-  { id: DAY_COLUMN.countedTime, label: LABEL.countedTime, numeric: true, sortBy: (day) => day.countedMinutes, cell: (day) => formatDuration(day.countedMinutes) },
-  { id: DAY_COLUMN.timeOverTheCap, label: LABEL.timeOverTheCap, numeric: true, sortBy: (day) => day.overMinutes, cell: (day) => formatDuration(day.overMinutes) },
-  { id: DAY_COLUMN.amountOverTheCap, label: LABEL.amountOverTheCap, numeric: true, sortBy: (day) => day.overCents, cell: (day) => formatAmount(day.overCents) },
+  { id: DAY_COLUMN.client, label: 'Client', cell: (day) => day.clientId },
+  { id: DAY_COLUMN.plan, label: LABEL.plan, cell: (day) => day.plan },
+  { id: DAY_COLUMN.countedTime, label: LABEL.countedTime, numeric: true, cell: (day) => formatDuration(day.countedMinutes) },
+  { id: DAY_COLUMN.timeOverTheCap, label: LABEL.timeOverTheCap, numeric: true, cell: (day) => formatDuration(day.overMinutes) },
+  { id: DAY_COLUMN.amountOverTheCap, label: LABEL.amountOverTheCap, numeric: true, cell: (day) => formatAmount(day.overCents) },
 ]
-
-export const sortDays = (days: readonly DayResult[], { column, direction }: DaySort): DayResult[] => {
-  const sortBy = DAY_COLUMNS.find(({ id }) => id === column)?.sortBy
-  return sortBy ? days.toSorted(compareDays(sortBy, direction)) : [...days]
-}
 
 const dayKey = (day: DayResult): string => `${day.date} ${day.clientId} ${day.plan}`
 

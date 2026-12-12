@@ -228,9 +228,9 @@ describe('sessionCountedTime', () => {
     ])
     expect(sessionsInTimeOrder(day).map((daySession) => sessionCountedTime(daySession, ['Direct therapy', 'Supervision']))).toEqual([
       ['1 h', null],
-      ['not counted', 'cancelled'],
+      ['not counted', 'not counted: cancelled'],
       ['1 h 15 min', null],
-      ['not counted', 'only Direct therapy and Supervision count'],
+      ['not counted', 'not counted: only Direct therapy and Supervision count'],
     ])
   })
 
@@ -238,7 +238,7 @@ describe('sessionCountedTime', () => {
     const day = dayOf([session('Direct therapy', '08:00', '16:00'), session('Parent training', '16:00', '17:00')])
     expect(sessionsInTimeOrder(day).map((daySession) => sessionCountedTime(daySession, ['Direct therapy']))).toEqual([
       ['8 h', null],
-      ['not counted', 'only Direct therapy counts'],
+      ['not counted', 'not counted: only Direct therapy counts'],
     ])
   })
 })
