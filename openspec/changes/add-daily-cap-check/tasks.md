@@ -21,6 +21,7 @@ Working rules: `CLAUDE.md` → Workflow. Budget: 8 h of own time, 1 h already sp
 - [x] 3.2 Day detail.
 - [x] 3.3 File choice: sample label, left-out-rows warning, plans-not-checked notice, missing-column message, unreadable-file error, nothing-over-the-cap message.
 - [x] 3.4 Check for 3.1–3.3: the end-to-end test from D7 passes; `strict-reviewer` returns APPROVED on the pull request.
+- [x] 3.5 Sort the table of client-days by a click on a column heading, per `over-cap-report` "Sorting the list". The comparison is a pure function with a unit test. Check: an end-to-end test clicks a heading twice and reads `aria-sort` and the row order.
 
 ## 4. Review and release (budget 0.75 h)
 

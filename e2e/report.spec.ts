@@ -27,6 +27,17 @@ const noDataLabel = async (page: Page) => {
 }
 const overCapTable = (page: Page) => page.getByRole('table', { name: /client-days over the cap/i })
 const dayRows = (page: Page) => overCapTable(page).locator('tbody').getByRole('row')
+const columnHeader = (page: Page, name: string) => overCapTable(page).getByRole('columnheader', { name, exact: true })
+const SORT_HEADINGS = ['Date', 'Client', 'Plan', 'Counted time', 'Time over the cap', 'Amount over the cap']
+
+// Date, client, plan and amount in cents of each listed client-day, top to bottom.
+const listedDays = (page: Page) =>
+  dayRows(page).evaluateAll((rows) =>
+    rows.map((row) => {
+      const cells = [...row.children].map((cell) => cell.textContent ?? '')
+      return { date: row.querySelector('time')?.getAttribute('datetime') ?? '', client: cells[1], plan: cells[2], cents: Math.round(Number(cells[5]?.replace(/[$,]/g, '')) * 100) }
+    }),
+  )
 
 const expectTwoColumnsAlignedToTable = async (page: Page, width: number) => {
   const file = await fileChoice(page).boundingBox()
@@ -328,6 +339,72 @@ test.describe('over-cap-report', () => {
     await expect(overCapTable(page)).not.toContainText('Lone Star Health')
   })
 
+  test('Sort by amount: the heading sorts smallest first, then largest first, and says which; equal amounts keep date order, then client; the plan filter keeps the order', async ({ page }) => {
+    const sorted = page.locator('thead th[aria-sort]')
+    const amount = columnHeader(page, 'Amount over the cap')
+    await expect(sorted).toHaveCount(1)
+    await expect(columnHeader(page, 'Date')).toHaveAttribute('aria-sort', 'ascending')
+    await expect(columnHeader(page, 'Date').locator('[aria-hidden="true"]')).toBeVisible()
+    await expect(amount.locator('[aria-hidden="true"]')).toBeHidden()
+    const inDateOrder = await listedDays(page)
+    expect(inDateOrder).toHaveLength(26)
+    const headingBoxes = () => overCapTable(page).locator('thead th').evaluateAll((cells) => cells.map((cell) => cell.getBoundingClientRect().toJSON()))
+    const boxesBefore = await headingBoxes()
+
+    await amount.getByRole('button').click()
+    await expect(amount).toHaveAttribute('aria-sort', 'ascending')
+    await expect(sorted).toHaveCount(1)
+    await expect(amount.locator('[aria-hidden="true"]')).toHaveText('↑')
+    await expect(amount.locator('[aria-hidden="true"]')).toBeVisible()
+    await expect(columnHeader(page, 'Date').locator('[aria-hidden="true"]')).toBeHidden()
+    await expect.poll(() => listedDays(page)).toEqual(inDateOrder.toSorted((left, right) => left.cents - right.cents))
+    expect(await headingBoxes()).toEqual(boxesBefore)
+
+    await amount.getByRole('button').click()
+    await expect(amount).toHaveAttribute('aria-sort', 'descending')
+    await expect(sorted).toHaveCount(1)
+    await expect(amount.locator('[aria-hidden="true"]')).toHaveText('↓')
+    const largestFirst = inDateOrder.toSorted((left, right) => right.cents - left.cents)
+    await expect.poll(() => listedDays(page)).toEqual(largestFirst)
+    expect(await headingBoxes()).toEqual(boxesBefore)
+
+    await page.getByRole('combobox', { name: 'Plan' }).selectOption({ label: 'Bluebonnet Health Plan' })
+    await expect(amount).toHaveAttribute('aria-sort', 'descending')
+    await expect.poll(() => listedDays(page)).toEqual(largestFirst.filter((day) => day.plan === 'Bluebonnet Health Plan'))
+  })
+
+  test('Open day survives sorting: a day detail open before sorting by another column is still open', async ({ page }) => {
+    const button = page.getByRole('button', { name: 'Sessions for C-007 on Tue 3 Nov 2026' })
+    await button.click()
+    await expect(button).toHaveAttribute('aria-expanded', 'true')
+    const dayButtons = () => page.getByRole('button', { name: /^Sessions for / }).evaluateAll((buttons) => buttons.map((each) => each.getAttribute('aria-label')))
+    const placeBefore = (await dayButtons()).indexOf('Sessions for C-007 on Tue 3 Nov 2026')
+
+    await columnHeader(page, 'Client').getByRole('button').click()
+    await expect(columnHeader(page, 'Client')).toHaveAttribute('aria-sort', 'ascending')
+    await expect.poll(async () => (await dayButtons()).indexOf('Sessions for C-007 on Tue 3 Nov 2026')).not.toBe(placeBefore)
+    await expect(button).toHaveAttribute('aria-expanded', 'true')
+    const detail = page.locator(`#${await button.getAttribute('aria-controls')}`)
+    await expect(detail.getByRole('table', { name: 'Sessions for C-007 on Tue 3 Nov 2026, in time order' })).toBeVisible()
+  })
+
+  test('Sorting at 375 px: the cards offer no sorting, are in date order, and Tab goes from the list straight to the first day', async ({ page }) => {
+    const inDateOrder = await listedDays(page)
+    await columnHeader(page, 'Amount over the cap').getByRole('button').click()
+    await expect(columnHeader(page, 'Amount over the cap')).toHaveAttribute('aria-sort', 'ascending')
+
+    await page.setViewportSize({ width: 375, height: 900 })
+    await expect(overCapTable(page).locator('thead').getByRole('button')).toHaveCount(0)
+    await expect(overCapTable(page).getByRole('columnheader')).toHaveText(SORT_HEADINGS)
+    await expect(columnHeader(page, 'Date')).toHaveAttribute('aria-sort', 'ascending')
+    await expect(page.locator('thead th[aria-sort]')).toHaveCount(1)
+    await expect.poll(() => listedDays(page)).toEqual(inDateOrder)
+
+    await page.getByRole('region', { name: /client-days over the cap/i }).focus()
+    await page.keyboard.press('Tab')
+    await expect(dayRows(page).first().getByRole('button')).toBeFocused()
+  })
+
   test('Plan name typed differently: "bluebonnet health plan" is checked and shown under Bluebonnet Health Plan, with no plan named as not checked', async ({ page }) => {
     await chooseFile(page, 'lower-case-plan.csv', [HEADER, row('U-1', '2026-12-14', 'C-602', 'bluebonnet health plan', 'Direct therapy', '08:00', '18:00')])
     await expect(fileShown(page)).toHaveText('lower-case-plan.csv · 14 Dec 2026')
@@ -456,14 +533,18 @@ test.describe('session-import', () => {
     await expect(dayRows(page).getByRole('cell')).toHaveText(['Mon 14 Dec 2026', 'C-101', 'Bluebonnet Health Plan', '9 h 30 min', '1 h 30 min', '$105.00'])
   })
 
-  test('Valid file: the plan filter and open day details are reset', async ({ page }) => {
+  test('Valid file: the plan filter, the sort and open day details are reset', async ({ page }) => {
     const plan = page.getByRole('combobox', { name: 'Plan' })
     const button = page.getByRole('button', { name: 'Sessions for C-007 on Tue 3 Nov 2026' })
     await plan.selectOption({ label: 'Bluebonnet Health Plan' })
     await button.click()
     await expect(button).toHaveAttribute('aria-expanded', 'true')
+    await columnHeader(page, 'Amount over the cap').getByRole('button').click()
+    await expect(columnHeader(page, 'Amount over the cap')).toHaveAttribute('aria-sort', 'ascending')
 
     await chooseFile(page, 'two-plans.csv', twoPlans)
+    await expect(columnHeader(page, 'Date')).toHaveAttribute('aria-sort', 'ascending')
+    await expect(page.locator('thead th[aria-sort]')).toHaveCount(1)
     await expect(fileShown(page)).toHaveText('two-plans.csv · 3 Nov – 15 Dec 2026')
     await expect(plan).toHaveValue('')
     await expect(plan.locator('option')).toHaveText(['All plans', 'Bluebonnet Health Plan', 'Pecan Valley Care'])
@@ -579,6 +660,12 @@ test.describe('session-import', () => {
 
     await page.keyboard.press('Tab')
     await expect(page.getByRole('region', { name: /Pecan Valley Care client-days over the cap/ })).toBeFocused()
+    for (const heading of SORT_HEADINGS) {
+      await page.keyboard.press('Tab')
+      await expect(columnHeader(page, heading).getByRole('button')).toBeFocused()
+    }
+    await page.keyboard.press('Enter')
+    await expect(columnHeader(page, 'Amount over the cap')).toHaveAttribute('aria-sort', 'ascending')
     await page.keyboard.press('Tab')
     const button = page.getByRole('button', { name: 'Sessions for C-902 on Tue 15 Dec 2026' })
     await expect(button).toBeFocused()
