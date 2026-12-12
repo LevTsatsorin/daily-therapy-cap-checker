@@ -35,12 +35,10 @@ globalStyle(`${sessions} th, ${sessions} td`, {
   padding: '0.375rem 0.5rem',
   textAlign: 'left',
   verticalAlign: 'top',
-  whiteSpace: 'nowrap',
   '@media': { [wideScreen]: { padding: '0.375rem 0.75rem' } },
 })
 
 globalStyle(`${sessions} thead th`, {
-  whiteSpace: 'normal',
   verticalAlign: 'bottom',
   fontSize: '0.8125rem',
   fontWeight: '600',
@@ -102,6 +100,6 @@ globalStyle(`${sessions} td[data-label]::before`, {
   },
 })
 
-globalStyle(`${sessions} td:last-child`, {
-  whiteSpace: 'normal',
+globalStyle(`${sessions} td:nth-child(n + 3):nth-child(-n + 5)`, {
+  whiteSpace: 'nowrap',
 })

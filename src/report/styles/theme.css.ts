@@ -4,6 +4,8 @@ export const narrowScreen = '(max-width: 40rem)'
 
 export const wideScreen = '(min-width: 64rem)'
 
+export const belowWideScreen = '(width < 64rem)'
+
 export const vars = createGlobalTheme(':root', {
   paper: '#f6f6f3',
   surface: '#ffffff',
