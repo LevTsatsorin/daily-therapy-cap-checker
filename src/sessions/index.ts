@@ -1,2 +1,2 @@
-export type { Service, Session } from '@/sessions/types'
+export { MINUTES_PER_HOUR, type Service, SERVICE, type Session } from '@/sessions/types'
 export { COLUMNS, readScheduleExport, type LeftOutRow, type ScheduleExport } from '@/sessions/schedule-export'

@@ -1,12 +1,12 @@
 import { PLAN_RULES, RATE_CENTS_PER_HOUR } from '@/daily-cap/rules'
-import type { CapRule, CheckResult, DayResult } from '@/daily-cap/types'
-import type { Session } from '@/sessions'
+import { type CapRule, type CheckResult, type DayResult, NOT_COUNTED } from '@/daily-cap/types'
+import { MINUTES_PER_HOUR, type Session } from '@/sessions'
 
 export type OverCapTotals = { daysOver: number; overMinutes: number; overCents: number; daysOverByPlan: Record<string, number> }
 
 const ruleFor = (plan: string): CapRule | undefined => (Object.hasOwn(PLAN_RULES, plan) ? PLAN_RULES[plan] : undefined)
 
-const cents = (minutes: number): number => Math.floor((minutes * RATE_CENTS_PER_HOUR + 30) / 60)
+const cents = (minutes: number): number => Math.floor((minutes * RATE_CENTS_PER_HOUR + MINUTES_PER_HOUR / 2) / MINUTES_PER_HOUR)
 
 export const checkDailyCap = (sessions: readonly Session[]): CheckResult => {
   const days = new Map<string, DayResult>()
@@ -26,7 +26,7 @@ export const checkDailyCap = (sessions: readonly Session[]): CheckResult => {
       overCents: 0,
       sessions: [],
     }
-    const notCounted = /^cancel/i.test(session.status) ? 'cancelled' : rule.countedServices.includes(session.service) ? null : 'service'
+    const notCounted = /^cancel/i.test(session.status) ? NOT_COUNTED.cancelled : rule.countedServices.includes(session.service) ? null : NOT_COUNTED.service
     day.sessions.push({ session, notCounted })
     if (!notCounted) day.countedMinutes += session.end - session.start
     day.overMinutes = Math.max(0, day.countedMinutes - day.capMinutes)

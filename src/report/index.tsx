@@ -10,6 +10,7 @@ import { Summary } from '@/report/components/Summary'
 import {
   fileNotRead,
   formatDateRange,
+  LABEL,
   leftOutWarning,
   missingColumnsMessage,
   noSessionsInFile,
@@ -23,6 +24,8 @@ import { readScheduleExport, type ScheduleExport } from '@/sessions'
 
 import '@/report/styles/theme.css'
 import { intro, nothingOver, page, results, resultsHead, source } from '@/report/styles/Report.css'
+
+const RESULTS_HEADING_ID = 'results-heading'
 
 const rules = ruleStatement(PLAN_RULES, RATE_CENTS_PER_HOUR)
 const note = supervisionNote(PLAN_RULES)
@@ -90,10 +93,10 @@ export const Report: FC<ReportProps> = ({ sampleData }) => {
           <FileNotice kind="error" message={noSessionsInFile(fileName)} />
         )
       ) : (
-        <section className={results} aria-labelledby="results-heading">
+        <section className={results} aria-labelledby={RESULTS_HEADING_ID}>
           <div className={resultsHead}>
             <div>
-              <h2 id="results-heading">Over the cap</h2>
+              <h2 id={RESULTS_HEADING_ID}>Over the cap</h2>
               <p className={source} role="status">
                 {file.name ?? (
                   <>
@@ -113,7 +116,7 @@ export const Report: FC<ReportProps> = ({ sampleData }) => {
               <Summary totals={totals} />
               <OverCapTable
                 days={shown}
-                caption={plan === ALL_PLANS ? 'Client-days over the cap' : `${plan} client-days over the cap`}
+                caption={plan === ALL_PLANS ? LABEL.clientDaysOverTheCap : `${plan} ${LABEL.clientDaysOverTheCap.toLowerCase()}`}
                 openDays={openDays}
                 onToggle={toggleDay}
               />

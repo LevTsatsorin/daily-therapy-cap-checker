@@ -1,15 +1,30 @@
 import { parseCsv } from '@/sessions/csv'
-import { SERVICES, type Session } from '@/sessions/types'
+import { MINUTES_PER_HOUR, SERVICES, type Session } from '@/sessions/types'
 
 export type LeftOutRow = { row: number; reason: string }
 export type ScheduleExport = { missingColumns: string[]; sessions: Session[]; leftOutRows: LeftOutRow[] }
 
-export const COLUMNS = ['session_id', 'date', 'client_id', 'plan', 'service', 'provider_id', 'provider_role', 'start_time', 'end_time', 'status']
+const COLUMN = {
+  sessionId: 'session_id',
+  date: 'date',
+  clientId: 'client_id',
+  plan: 'plan',
+  service: 'service',
+  providerId: 'provider_id',
+  providerRole: 'provider_role',
+  start: 'start_time',
+  end: 'end_time',
+  status: 'status',
+} as const satisfies Record<keyof Session, string>
+
+export const COLUMNS: readonly string[] = Object.values(COLUMN)
 const DAYS_IN_MONTH = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+const TIME_LABEL = { start: 'Start time', end: 'End time' } as const
+const SERVICE_LIST = `${SERVICES.slice(0, -1).join(', ')} or ${SERVICES.at(-1)}`
 
 const minuteOfDay = (time: string): number | null => {
   const match = /^([01]?\d|2[0-3]):([0-5]\d)$/.exec(time)
-  return match ? Number(match[1]) * 60 + Number(match[2]) : null
+  return match ? Number(match[1]) * MINUTES_PER_HOUR + Number(match[2]) : null
 }
 
 const isDate = (date: string): boolean => {
@@ -21,29 +36,31 @@ const isDate = (date: string): boolean => {
   return day >= 1 && day <= days
 }
 
+const notATime = (label: string, time: string): string => `${label} "${time}" is not a 24-hour time such as 9:30 or 14:00.`
+
 const toSession = (fields: Record<string, string>, earlierRow: number | undefined): Session | string => {
-  if (!isDate(fields.date)) return `Date "${fields.date}" is not a date in the form YYYY-MM-DD.`
-  const start = minuteOfDay(fields.start_time)
-  if (start === null) return `Start time "${fields.start_time}" is not a 24-hour time such as 9:30 or 14:00.`
-  const end = minuteOfDay(fields.end_time)
-  if (end === null) return `End time "${fields.end_time}" is not a 24-hour time such as 9:30 or 14:00.`
-  if (end <= start) return `End time ${fields.end_time} is not later than start time ${fields.start_time}.`
-  const service = SERVICES.find((knownService) => knownService.toLowerCase() === fields.service.toLowerCase())
-  if (!service) return `Service "${fields.service}" is not Direct therapy, Supervision, Group session or Parent training.`
-  if (!fields.client_id) return 'The client is empty.'
-  if (!fields.plan) return 'The plan is empty.'
-  if (earlierRow !== undefined) return `Session ${fields.session_id} repeats row ${earlierRow}.`
+  if (!isDate(fields[COLUMN.date])) return `Date "${fields[COLUMN.date]}" is not a date in the form YYYY-MM-DD.`
+  const start = minuteOfDay(fields[COLUMN.start])
+  if (start === null) return notATime(TIME_LABEL.start, fields[COLUMN.start])
+  const end = minuteOfDay(fields[COLUMN.end])
+  if (end === null) return notATime(TIME_LABEL.end, fields[COLUMN.end])
+  if (end <= start) return `${TIME_LABEL.end} ${fields[COLUMN.end]} is not later than ${TIME_LABEL.start.toLowerCase()} ${fields[COLUMN.start]}.`
+  const service = SERVICES.find((knownService) => knownService.toLowerCase() === fields[COLUMN.service].toLowerCase())
+  if (!service) return `Service "${fields[COLUMN.service]}" is not ${SERVICE_LIST}.`
+  if (!fields[COLUMN.clientId]) return 'The client is empty.'
+  if (!fields[COLUMN.plan]) return 'The plan is empty.'
+  if (earlierRow !== undefined) return `Session ${fields[COLUMN.sessionId]} repeats row ${earlierRow}.`
   return {
-    sessionId: fields.session_id,
-    date: fields.date,
-    clientId: fields.client_id,
-    plan: fields.plan,
+    sessionId: fields[COLUMN.sessionId],
+    date: fields[COLUMN.date],
+    clientId: fields[COLUMN.clientId],
+    plan: fields[COLUMN.plan],
     service,
-    providerId: fields.provider_id,
-    providerRole: fields.provider_role,
+    providerId: fields[COLUMN.providerId],
+    providerRole: fields[COLUMN.providerRole],
     start,
     end,
-    status: fields.status,
+    status: fields[COLUMN.status],
   }
 }
 
@@ -57,8 +74,9 @@ export const readScheduleExport = (text: string): ScheduleExport => {
   const firstRowOf = new Map<string, number>()
   rows.forEach((fields, index) => {
     const row = index + 2
-    const earlier = firstRowOf.get(fields.session_id)
-    if (fields.session_id && earlier === undefined) firstRowOf.set(fields.session_id, row)
+    const sessionId = fields[COLUMN.sessionId]
+    const earlier = firstRowOf.get(sessionId)
+    if (sessionId && earlier === undefined) firstRowOf.set(sessionId, row)
     const result = toSession(fields, earlier)
     if (typeof result === 'string') leftOutRows.push({ row, reason: result })
     else sessions.push(result)
