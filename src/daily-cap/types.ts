@@ -17,4 +17,4 @@ export type DayResult = {
   sessions: { session: Session; notCounted: NotCounted | null }[]
 }
 
-export type CheckResult = { days: DayResult[]; plansNotChecked: string[] }
+export type CheckResult = { days: DayResult[]; plansNotChecked: string[]; sessionsNotChecked: number }

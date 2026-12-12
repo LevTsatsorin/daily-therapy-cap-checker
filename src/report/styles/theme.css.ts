@@ -23,6 +23,7 @@ export const vars = createGlobalTheme(':root', {
   warningWash: '#fdf4e4',
   error: '#b42318',
   errorWash: '#fdeceb',
+  mono: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
 })
 
 globalStyle(':root', {

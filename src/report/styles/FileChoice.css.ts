@@ -80,6 +80,6 @@ export const columnList = style({
 })
 
 globalStyle(`${columnList} code`, {
-  fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
+  fontFamily: vars.mono,
   fontSize: '0.875rem',
 })

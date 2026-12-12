@@ -19,10 +19,14 @@ const cents = (minutes: number): number => Math.floor((minutes * RATE_CENTS_PER_
 export const checkDailyCap = (sessions: readonly Session[]): CheckResult => {
   const days = new Map<string, DayResult>()
   const plansNotChecked = new Set<string>()
+  let sessionsNotChecked = 0
   for (const session of sessions) {
     const plan = planName(session.plan)
     const rule = ruleFor(plan)
-    if (!rule) plansNotChecked.add(plan)
+    if (!rule) {
+      plansNotChecked.add(plan)
+      sessionsNotChecked += 1
+    }
     if (!rule || rule.capMinutes === null) continue
     const key = `${session.date}\t${session.clientId}\t${plan}`
     const day = days.get(key) ?? {
@@ -45,6 +49,7 @@ export const checkDailyCap = (sessions: readonly Session[]): CheckResult => {
   return {
     days: [...days].sort(([leftKey], [rightKey]) => (leftKey < rightKey ? -1 : 1)).map(([, day]) => day),
     plansNotChecked: [...plansNotChecked].sort(),
+    sessionsNotChecked,
   }
 }
 

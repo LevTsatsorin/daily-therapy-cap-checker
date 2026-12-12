@@ -13,12 +13,22 @@ export const notice = style({
 export const kinds = {
   error: style({ borderColor: vars.error, background: vars.errorWash }),
   warning: style({ borderColor: vars.warning, background: vars.warningWash }),
-  note: style({ borderColor: vars.lineStrong, background: vars.surface }),
 }
 
-globalStyle(`${notice} > p`, {
+globalStyle(`${notice} > h3`, {
+  margin: '0',
+  fontSize: '1rem',
   fontWeight: '600',
-  maxWidth: '65ch',
+  lineHeight: '1.4',
+})
+
+globalStyle(`${notice} > p`, {
+  marginTop: '0.25rem',
+})
+
+globalStyle(`${notice} code`, {
+  fontFamily: vars.mono,
+  fontSize: '0.875em',
 })
 
 globalStyle(`${notice} ul`, {

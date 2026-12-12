@@ -44,7 +44,7 @@ On screens wide enough to show the list as a table, the scheduler SHALL be able 
 
 ### Requirement: Day detail
 
-For a listed client-day the system SHALL show its sessions in time order with service, provider, start, end and status, and SHALL state how much time must come off that client-day to bring it to its daily cap, naming the services that count and saying that their sessions can be shortened or moved. Every session SHALL show the time it adds to the counted time; a session that does not count SHALL instead be marked as not counted with the reason: cancelled, or that only the services named by the cap rule count. Under the sessions the detail SHALL total the counted time and show the daily cap taken away from it, leaving the time over the cap.
+For a listed client-day the system SHALL show its sessions in time order with service, provider, start, end and status, and SHALL state how much time must come off that client-day to bring it to its daily cap, naming the services that count and saying that their sessions can be shortened or moved. Every session SHALL show the time it adds to the counted time; a session that does not count SHALL instead be marked as not counted. The reason (cancelled, or that only the services named by the cap rule count) SHALL be available on hover and to assistive technology, and SHALL be visible where the sessions are shown as cards (narrower than 641 pixels). Under the sessions the detail SHALL total the counted time and show the daily cap taken away from it, leaving the time over the cap.
 
 #### Scenario: Supervision on a full day
 
@@ -62,12 +62,12 @@ The system SHALL state in plain sentences which plans have a daily cap and what 
 
 ### Requirement: Plans that were not checked
 
-The system SHALL name, next to the results, every plan in the schedule export that has no cap rule, and say that its sessions were not checked.
+The system SHALL name, next to the results, every plan in the schedule export that has no cap rule, and say how many sessions were not checked.
 
 #### Scenario: New plan in an export
 
 - **WHEN** a schedule export contains a plan that has no cap rule
-- **THEN** a notice names the plan and says its sessions were not checked
+- **THEN** a notice names the plan and says how many sessions were not checked
 
 ### Requirement: Usable without help
 
