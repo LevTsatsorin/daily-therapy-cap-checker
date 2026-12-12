@@ -30,7 +30,7 @@ CI runs `pnpm verify` and `pnpm e2e` on every pull request. Vercel deploys the s
 src/
   sessions/    reads a schedule export: columns, sessions, left-out rows with reasons
   daily-cap/   cap rules per plan and the hourly rate (rules.ts), counted time and time over the cap per client-day
-  report/      the screen: React components, styles in vanilla-extract
+  report/      the screen: React components, styles in vanilla-extract; the CSV download of the list
   main.tsx     mounts the screen and gives it data/sessions.csv as the sample data
 ```
 
