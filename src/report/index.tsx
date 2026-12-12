@@ -22,6 +22,7 @@ import {
   ruleStatement,
   supervisionNote,
 } from '@/report/format'
+import { DEFAULT_SORT, nextSort } from '@/report/sort'
 import { readScheduleExport, type ScheduleExport } from '@/sessions'
 
 import '@/report/styles/theme.css'
@@ -42,6 +43,7 @@ export const Report: FC<ReportProps> = ({ sampleData }) => {
   const [file, setFile] = useState<ShownFile>(() => ({ name: null, scheduleExport: readScheduleExport(sampleData) }))
   const [notRead, setNotRead] = useState<string | null>(null)
   const [plan, setPlan] = useState(ALL_PLANS)
+  const [sort, setSort] = useState(DEFAULT_SORT)
   const [openDays, setOpenDays] = useState<ReadonlySet<string>>(new Set())
 
   const check = useMemo(() => checkDailyCap(file.scheduleExport.sessions), [file])
@@ -69,6 +71,7 @@ export const Report: FC<ReportProps> = ({ sampleData }) => {
     setNotRead(null)
     setFile({ name: chosen.name, scheduleExport })
     setPlan(ALL_PLANS)
+    setSort(DEFAULT_SORT)
     setOpenDays(new Set())
   }
   const toggleDay = (key: string) =>
@@ -118,6 +121,8 @@ export const Report: FC<ReportProps> = ({ sampleData }) => {
               <OverCapTable
                 days={shown}
                 caption={plan === ALL_PLANS ? LABEL.clientDaysOverTheCap : `${plan} ${LABEL.clientDaysOverTheCap.toLowerCase()}`}
+                sort={sort}
+                onSort={(column) => setSort((current) => nextSort(current, column))}
                 openDays={openDays}
                 onToggle={toggleDay}
               />

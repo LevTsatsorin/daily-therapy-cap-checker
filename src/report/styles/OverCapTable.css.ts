@@ -47,6 +47,27 @@ export const dayButton = style({
   },
 })
 
+// Looks like the heading text it replaces, so the headers wrap as before.
+export const sortButton = style({
+  padding: '0',
+  border: '0',
+  background: 'none',
+  font: 'inherit',
+  color: 'inherit',
+  textAlign: 'inherit',
+  cursor: 'pointer',
+  position: 'relative',
+  selectors: { '&:hover': { color: vars.ink, textDecoration: 'underline' } },
+})
+
+// Sits in the cell padding after the last line, so headings wrap as before and nothing moves when the sorted column changes.
+export const sortMark = style({
+  position: 'absolute',
+  left: '100%',
+  bottom: '0',
+  paddingLeft: '0.125rem',
+})
+
 export const detailCell = style({})
 
 export const dayRow = style({
@@ -78,6 +99,10 @@ globalStyle(`${table} > thead > tr > th`, {
   color: vars.muted,
   borderBottom: `1px solid ${vars.lineStrong}`,
   verticalAlign: 'bottom',
+})
+
+globalStyle(`${table} > thead > tr > th[aria-sort]`, {
+  color: vars.ink,
 })
 
 globalStyle(`${table} > tbody + tbody`, {

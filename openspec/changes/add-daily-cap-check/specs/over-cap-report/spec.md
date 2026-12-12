@@ -28,6 +28,20 @@ The system SHALL list every client-day over the cap in one table, earliest date 
 - **WHEN** sessions were read and none of them is on a plan with a daily cap
 - **THEN** the page says that nothing was checked against a daily cap, and does not say that no client-day is over the cap
 
+### Requirement: Sorting the list
+
+On screens wide enough to show the list as a table, the scheduler SHALL be able to sort it by any column (date, client, plan, counted time, time over the cap, amount over the cap) by activating the column heading, which SHALL be a button; activating the same heading again SHALL reverse the direction. The sorted column and direction SHALL be exposed to assistive technology. The default order is date, earliest first; rows equal in the sorted column SHALL keep date order, then client. Open day details SHALL stay open when the order changes. Where the list is shown as cards (narrower than 641 pixels) it stays in the default order and offers no sorting.
+
+#### Scenario: Sort by amount
+
+- **WHEN** a scheduler activates the "Amount over the cap" heading, then activates it again
+- **THEN** the list is ordered by amount, smallest first, then largest first, and the heading says which
+
+#### Scenario: Open day survives sorting
+
+- **WHEN** a day detail is open and the scheduler sorts by another column
+- **THEN** that day detail is still open
+
 ### Requirement: Day detail
 
 For a listed client-day the system SHALL show its sessions in time order with service, provider, start, end and status, and SHALL state how much time must come off that client-day to bring it to its daily cap, naming the services that count and saying that their sessions can be shortened or moved. Every session SHALL show the time it adds to the counted time; a session that does not count SHALL instead be marked as not counted with the reason: cancelled, or that only the services named by the cap rule count. Under the sessions the detail SHALL total the counted time and show the daily cap taken away from it, leaving the time over the cap.
