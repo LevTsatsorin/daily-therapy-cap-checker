@@ -32,6 +32,6 @@ Working rules: `CLAUDE.md` → Workflow. Budget: 8 h of own time, 1 h already sp
 ## 5. Hand-in (budget 1 h)
 
 - [x] 5.1 `docs/one-pager.md`: what and for whom; what was cut and why (from `proposal.md`); what next (`docs/adr/0001`); what the data showed that was not asked (link `docs/data-findings.md`); how we know in a month: rerun the tool on December's delivered sessions and compare time and amount over the cap with the November baseline in `docs/data-findings.md`. Check: fits one printed page.
-- [ ] 5.2 `docs/announcement.md`: what it is, the link, the one thing to do each week, who to ask. Check: under 120 words.
+- [x] 5.2 `docs/announcement.md`: what it is, the link, the one thing to do each week, who to ask. Check: under 120 words.
 - [ ] 5.3 `README.md`: links to tool, one-pager, announcement, data findings; how to run; repository map. Check: every link resolves.
 - [ ] 5.4 Run the `humanizer` skill on 5.1–5.3; add the output of `python3 scripts/time_log.py` plus the preparation hour to `README.md`. Human: send the four links.
