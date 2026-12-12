@@ -28,6 +28,8 @@ const noDataLabel = async (page: Page) => {
 const overCapTable = (page: Page) => page.getByRole('table', { name: /client-days over the cap/i })
 const dayRows = (page: Page) => overCapTable(page).locator('tbody').getByRole('row')
 const WARNING_WASH = 'rgb(253, 244, 228)'
+// Shown at once: no retrying beyond one frame or two.
+const AT_ONCE = { timeout: 100 }
 const notice = (page: Page, heading: string) => page.locator('[role="status"], [role="alert"]').filter({ has: page.getByRole('heading', { name: heading, exact: true }) })
 const fileNotRead = (page: Page) => page.getByRole('alert').filter({ has: page.getByRole('heading', { name: 'File not read', exact: true }) })
 // A file the browser fails to read as text.
@@ -410,7 +412,7 @@ test.describe('over-cap-report', () => {
       await expect(tip(cell, reason)).toBeHidden()
 
       await mark(cell).hover()
-      await expect(tip(cell, reason)).toBeVisible()
+      await expect(tip(cell, reason)).toBeVisible(AT_ONCE)
       const box = await tip(cell, reason).boundingBox()
       const region = await page.getByRole('region', { name: /client-days over the cap/i }).boundingBox()
       if (!box || !region) throw new Error('reason or table not on the page')
@@ -418,12 +420,12 @@ test.describe('over-cap-report', () => {
       expect(box.x + box.width).toBeLessThanOrEqual(region.x + region.width)
       expect(box.y).toBeGreaterThanOrEqual(region.y)
       await tip(cell, reason).hover()
-      await expect(tip(cell, reason)).toBeVisible()
+      await expect(tip(cell, reason)).toBeVisible(AT_ONCE)
       await page.mouse.move(0, 0)
       await expect(tip(cell, reason)).toBeHidden()
 
       await mark(cell).hover()
-      await expect(tip(cell, reason)).toBeVisible()
+      await expect(tip(cell, reason)).toBeVisible(AT_ONCE)
       await page.keyboard.press('Escape')
       await expect(tip(cell, reason)).toBeHidden()
       await page.mouse.move(0, 0)
@@ -433,7 +435,7 @@ test.describe('over-cap-report', () => {
     for (const [cell, reason] of reasons) {
       await page.keyboard.press('Tab')
       await expect(cell.locator('[tabindex="0"]')).toBeFocused()
-      await expect(tip(cell, reason)).toBeVisible()
+      await expect(tip(cell, reason)).toBeVisible(AT_ONCE)
     }
     const [lastCell, lastReason] = reasons[1]
     await page.keyboard.press('Escape')
@@ -462,7 +464,7 @@ test.describe('over-cap-report', () => {
     const cell = page.getByRole('table', { name: /Sessions for C-221/ }).locator('tbody').getByRole('row').first().getByRole('cell').last()
     await cell.getByText('not counted', { exact: true }).hover()
     const tip = cell.getByText('cancelled', { exact: true })
-    await expect(tip).toBeVisible()
+    await expect(tip).toBeVisible(AT_ONCE)
     const regionLocator = page.getByRole('region', { name: /client-days over the cap/i })
     const region = await regionLocator.boundingBox()
     const box = await tip.boundingBox()
